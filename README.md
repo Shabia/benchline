@@ -4,9 +4,21 @@
 
 ## What I'm testing
 
-Can AI agents do the build work of product design, end to end, while I act as the UX quality gate?
+How far can AI agents go on real product design work, while I steer?
 
-The idea: I write a ticket in **Linear**. An agent picks it up, reads the UX knowledge base and design system in this repo, plans the work, builds the feature from existing components, reviews its own work, and opens a pull request. I review the PR. Where the agent got something wrong, I fix the **rules** in the knowledge base rather than only the code, so the next ticket comes out better.
+The idea: I write a ticket in **Linear**. An agent picks it up, reads the UX knowledge base and design system in this repo, plans the work, builds the feature from existing components, reviews its own work, and opens a pull request. The agents do the work.
+
+**My role** is orchestrator, product manager and UX quality gate. I set the problem and the rules, review every PR, and decide what gets merged. Where an agent gets something wrong, I fix the **rules** in the knowledge base rather than only the code, so the next ticket comes out better.
+
+I'm checking the agent's work against three bars:
+
+| Bar | What I look for |
+| --- | --- |
+| **Product design** | Does it understand the users and the domain? Does it cover the states, roles and edge cases that matter (offline sites, failed checks, permissions)? |
+| **Problem solving** | Does it make sensible decisions where the ticket is silent, and flag the ones it shouldn't make on its own? |
+| **UI craft** | Is the interface clear, consistent, accessible and well written, using the design system properly? |
+
+Each ticket's `review.md` records how the agent did against these bars and what I changed as a result.
 
 ```mermaid
 flowchart LR
@@ -15,12 +27,10 @@ flowchart LR
   C --> D[Build with existing<br/>components only]
   D --> E[Agent runs ux-review<br/>skill and fixes issues]
   E --> F[Pull request with<br/>screenshots, linked<br/>to Linear]
-  F --> G[I review as the<br/>UX quality gate]
+  F --> G[I review as PM and<br/>UX quality gate]
   G -->|update rules| H[Knowledge base]
   H --> B
 ```
-
-The agents do the work; my job is to set the rules, review and decide.
 
 ## The product
 
