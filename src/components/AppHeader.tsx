@@ -9,7 +9,7 @@ import type { User } from "@/lib/types";
 export function AppHeader({ user, current }: { user: User; current: "instruments" }) {
   return (
     <header className="border-b border-line-default bg-surface-raised">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-6 px-6">
+      <div className="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-2 sm:py-0">
         <div className="flex items-center gap-8">
           <Link href="/instruments" className="text-base font-semibold text-brand-strong">
             Benchline
@@ -20,7 +20,7 @@ export function AppHeader({ user, current }: { user: User; current: "instruments
                 <Link
                   href="/instruments"
                   aria-current={current === "instruments" ? "page" : undefined}
-                  className="border-b-2 border-transparent py-4 text-fg-secondary hover:text-fg-primary aria-[current=page]:border-brand-default aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary"
+                  className="block border-b-2 border-transparent py-1 text-fg-secondary sm:py-4 hover:text-fg-primary aria-[current=page]:border-brand-default aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary"
                 >
                   Instruments
                 </Link>

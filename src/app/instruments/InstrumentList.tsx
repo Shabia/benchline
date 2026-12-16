@@ -52,16 +52,16 @@ export async function InstrumentList({ searchParams }: { searchParams: PageProps
         title="Fleet health"
         description={`${siteRows.length} instruments ${site ? `at ${site.name}` : `across ${sites.length} sites`}. Select a state to filter the list.`}
       >
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {statePriority.map((s) => (
             <li key={s}>
               <Link
                 href={href({ site: site?.id, state: s })}
                 aria-current={state === s ? "true" : undefined}
-                className="flex h-full flex-col gap-2 rounded-md border border-line-default p-3 hover:border-line-strong hover:bg-surface-page aria-[current=true]:border-brand-default aria-[current=true]:bg-brand-subtle"
+                className="flex h-full flex-wrap items-center gap-x-3 gap-y-2 rounded-md sm:flex-col sm:flex-nowrap sm:items-start border border-line-default p-3 hover:border-line-strong hover:bg-surface-page aria-[current=true]:border-brand-default aria-[current=true]:bg-brand-subtle"
               >
                 <span className="text-2xl font-semibold text-fg-primary">{counts[s]}</span>
-                <StatusBadge status={badgeStatus[s]} label={stateLabels[s]} className="self-start" />
+                <StatusBadge status={badgeStatus[s]} label={stateLabels[s]} className="sm:self-start" />
                 {state === s && <span className="text-xs font-medium text-fg-secondary">Filter applied</span>}
               </Link>
             </li>
