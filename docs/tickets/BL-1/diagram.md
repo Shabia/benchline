@@ -7,20 +7,19 @@ The list shows an instrument's *effective* state: if its site is offline, it is 
 ```mermaid
 stateDiagram-v2
   direction LR
-  state "Site online?" as check
-  [*] --> check
-  check --> Reported: yes
-  check --> Offline: no (site offline)
-  state Reported {
-    direction LR
-    Error
-    Offline_hb: Offline (no heartbeat)
-    Needs_calibration: Needs calibration
-    Running
-    Idle
-  }
-  Idle --> Idle_due: calibration due within 7 days
-  state "Idle + Calibration due note" as Idle_due
+  state site_check <<choice>>
+  [*] --> site_check
+  site_check --> Offline: site offline
+  site_check --> reported: site online
+  state reported <<choice>>
+  reported --> Error
+  reported --> Offline: no heartbeat 5 min
+  reported --> NeedsCalibration
+  reported --> Running
+  reported --> Idle
+  Idle --> IdleCalibrationDue: due within 7 days
+  NeedsCalibration: Needs calibration
+  IdleCalibrationDue: Idle, with Calibration due note
 ```
 
 Display priority (sort and summary order): **Error, Offline, Needs calibration, Running, Idle**.
