@@ -1,6 +1,6 @@
-# Benchline
+# Optimal
 
-> **Personal test project by Shabia.** Benchline is a fictional product I made up to try out an AI-native product design workflow. It is not affiliated with any company, uses mock data only, and has no backend.
+> **Personal test project by Shabia.** Optimal is a fictional product I made up to try out an AI-native product design workflow. It is not affiliated with any company, uses synthetic data only, has no backend, and is not medical advice.
 
 ## What I'm testing
 
@@ -34,7 +34,7 @@ flowchart LR
 
 ## The product
 
-Benchline is a web app for lab teams managing a fleet of lab instruments (sequencers and liquid handlers) and sample runs across several lab sites: things with states, roles and permissions, sites that go offline, and an audit trail.
+**Optimal**: optimal range, optimal age, optimal biology. A web app where one person sees all their biomarkers in one place, understands how each one is doing, follows trends over time, and gets a biological age estimate calculated **from their biomarkers alone**, with no chronological age or date of birth. It is designed to grow into biomarker mapping and a DNA tool.
 
 ## What's in the repo
 
@@ -42,7 +42,7 @@ Benchline is a web app for lab teams managing a fleet of lab instruments (sequen
 | --- | --- |
 | [`knowledge-base/`](knowledge-base/README.md) | Personas, object model, information architecture, accessibility, content and compliance rules. |
 | [`design-system/`](design-system/README.md) | Tokens (single source of truth for Tailwind) and components with Storybook stories. |
-| [`CLAUDE.md`](CLAUDE.md) | The rules any agent working in this repo must follow. |
+| [`AGENTS.md`](AGENTS.md) | The rules any agent (Claude Code, Codex or other) must follow. [`CLAUDE.md`](CLAUDE.md) imports it. |
 | [`.claude/skills/ux-review`](.claude/skills/ux-review/SKILL.md) | The self-review checklist agents run before opening a PR. |
 | [`docs/tickets/`](docs/tickets/README.md) | One folder per ticket: plan, diagrams, review notes. |
 

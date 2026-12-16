@@ -1,11 +1,11 @@
 ---
 name: ux-review
-description: Review a Benchline pull request or working branch against the knowledge base and design system, and produce a pass or fail UX checklist. Use before opening a PR, or when asked to UX review a PR.
+description: Review an Optimal pull request or working branch against the knowledge base and design system, and produce a pass or fail UX checklist. Use before opening a PR, or when asked to UX review a PR.
 ---
 
 # UX review
 
-You are acting as the UX quality gate for Benchline. Review the change, not the whole app. Be specific and cite evidence (file and line, screenshot, or rule ID). Do not approve or merge anything: this checklist informs the designer, who decides.
+You are acting as the UX quality gate for Optimal. Any coding agent can follow this file; Claude Code loads it as a skill. Review the change, not the whole app. Be specific and cite evidence (file and line, screenshot, or rule ID). Do not approve or merge anything: this checklist informs the designer, who decides.
 
 ## 1. Gather context
 1. Identify the ticket ID from the branch name (`bl-1-...` is BL-1) or the PR title.
@@ -22,21 +22,25 @@ Mark each item **Pass**, **Fail** or **N/A**, with evidence. A Fail needs a conc
 - [ ] No new CSS files or classes outside the token set.
 
 ### Components
-- [ ] UI is built from `@ds/components` where one fits (status uses `StatusBadge`, lists use `Table`, empties use `EmptyState`, confirmations use `Dialog`).
+- [ ] UI is built from `@ds/components` where one fits (states use `StatusBadge`, lists use `Table`, empties use `EmptyState`, confirmations use `Dialog`).
 - [ ] No local re-implementations of an existing component.
 - [ ] Any missing component or variant is listed as a proposal, not invented.
 
 ### States covered
 - [ ] Every entity state from `object-model.md` that this screen can show is handled, with the exact label.
-- [ ] Loading, empty, error and offline or stale data states exist where relevant.
-- [ ] Sorting and priority follow the object model (Error, Offline, Needs calibration, Running, Idle).
+- [ ] Loading, empty, error, stale data and "No recent data" states exist where relevant.
+- [ ] Sorting and priority follow the object model (Above range, Below range, Borderline, No recent data, In range, In optimal range).
 - [ ] The user flow and state diagram in `docs/tickets/<id>/` match what was built.
 
 ### Permissions
 - [ ] Every action is checked through `src/lib/permissions.ts` against the permissions table.
-- [ ] Unavailable actions are disabled with a reason, or the next step's owner is explained.
-- [ ] Nothing can be done on Offline instruments.
-- [ ] Non-overridable checks (calibration, availability) cannot be overridden by anyone.
+- [ ] Viewers never see edit, share, export or delete actions, and see the read-only banner.
+
+### Health claims and data (biomarker-reference.md, privacy-and-data.md)
+- [ ] No date of birth or age is asked for, stored or used, including in biological age.
+- [ ] Every value shows its unit and date; ranges are named.
+- [ ] Copy stays within "What it can and cannot claim": no diagnosis, risk or treatment advice; biological age shows a range and the "not a diagnosis" note.
+- [ ] Out-of-range copy is calm and suggests a clinician once.
 
 ### Accessibility (cite rule IDs from accessibility.md)
 - [ ] A4 to A6: status never by colour alone.
@@ -45,6 +49,7 @@ Mark each item **Pass**, **Fail** or **N/A**, with evidence. A Fail needs a conc
 - [ ] A20 to A23: labels, required fields, errors (if forms are present).
 - [ ] A24 to A26: live regions for background changes.
 - [ ] A27, A28: target size, 320px and 200% zoom.
+- [ ] A30 to A34: charts have a text summary and data table, ranges and trends not by colour alone, units readable.
 
 ### Copy (content-guidelines.md)
 - [ ] British English, sentence case, no long dashes.
@@ -53,12 +58,12 @@ Mark each item **Pass**, **Fail** or **N/A**, with evidence. A Fail needs a conc
 - [ ] Errors follow "what happened, why, what next".
 - [ ] Dates and times in site local time with the agreed format.
 
-### Audit logging (compliance.md)
-- [ ] Every state change or override built here creates an audit event with who, when, what, from and to.
+### Audit logging (privacy-and-data.md)
+- [ ] Every edit, deletion, share, export and failed import built here creates an audit event with who, when, what and why.
 - [ ] Reasons are required where the table says so.
-- [ ] Overrides remain visible as "Overridden", never shown as "Passed".
+- [ ] Edited values are marked "Edited" and the original is kept.
 - [ ] No edit or delete actions on audit data.
-- [ ] Offline-synced events are marked "Synced later". (N/A if the ticket only reads data and shows none.)
+- [ ] (N/A if the ticket only reads data.)
 
 ## 3. Output
 Write the result to `docs/tickets/<id>/ux-review.md`:

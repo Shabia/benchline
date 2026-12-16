@@ -13,9 +13,9 @@ export interface ToastProps {
 }
 
 const tones: Record<ToastTone, { icon: ReactNode; className: string; label: string }> = {
-  info: { icon: <InfoIcon />, className: "border-status-running-border border-l-status-running-fg text-status-running-fg", label: "Information" },
+  info: { icon: <InfoIcon />, className: "border-status-info-border border-l-status-info-fg text-status-info-fg", label: "Information" },
   success: { icon: <CheckCircleIcon />, className: "border-status-success-border border-l-status-success-fg text-status-success-fg", label: "Success" },
-  error: { icon: <AlertIcon />, className: "border-status-error-border border-l-status-error-fg text-status-error-fg", label: "Error" },
+  error: { icon: <AlertIcon />, className: "border-status-danger-border border-l-status-danger-fg text-status-danger-fg", label: "Error" },
 };
 
 /**
