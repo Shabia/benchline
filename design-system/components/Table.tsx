@@ -25,7 +25,7 @@ export interface TableProps<Row> {
   className?: string;
 }
 
-/** Data table for lists of objects (instruments, runs, events). Semantic HTML table. */
+/** Data table for lists of objects (biomarkers, results, events). Semantic HTML table. */
 export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, empty, className }: TableProps<Row>) {
   return (
     <div className={cn("overflow-x-auto rounded-lg border border-line-default bg-surface-raised", className)}>

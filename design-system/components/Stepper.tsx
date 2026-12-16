@@ -39,7 +39,7 @@ export function Stepper({ steps, label, className }: StepperProps) {
                 step.state === "complete" && "border-brand-default bg-brand-default text-fg-inverse",
                 step.state === "current" && "border-brand-default bg-brand-subtle text-brand-strong",
                 step.state === "upcoming" && "border-line-strong bg-surface-raised text-fg-muted",
-                step.state === "error" && "border-status-error-fg bg-status-error-bg text-status-error-fg",
+                step.state === "error" && "border-status-danger-fg bg-status-danger-bg text-status-danger-fg",
               )}
             >
               {step.state === "complete" ? <CheckIcon /> : step.state === "error" ? <AlertIcon /> : i + 1}
@@ -48,7 +48,7 @@ export function Stepper({ steps, label, className }: StepperProps) {
               className={cn(
                 "text-sm",
                 step.state === "current" ? "font-semibold text-fg-primary" : "text-fg-secondary",
-                step.state === "error" && "font-semibold text-status-error-fg",
+                step.state === "error" && "font-semibold text-status-danger-fg",
               )}
             >
               {step.label}

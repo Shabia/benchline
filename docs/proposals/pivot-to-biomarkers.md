@@ -1,6 +1,6 @@
 # Proposal: pivot from lab instruments to a personal biomarker app
 
-**Status:** proposal, waiting for Shabia's review. Nothing has been built or deleted.
+**Status:** approved by Shabia on 16 Dec 2026, with two decisions: the name is Optimal, and biological age uses biomarkers only.
 **Why:** a personal biomarker and biological age app is a better long-term portfolio piece, and it can grow into biomarker mapping and a DNA tool later.
 
 ## 1. The product in one line
@@ -9,15 +9,7 @@ A web app where a person sees all their biomarkers in one place, understands how
 It is about **one person and their own data**, not patients or a clinic. All data is synthetic. It is a design demo, not medical advice, and the app says so.
 
 ## 2. Name
-"Benchline" was about a lab bench, so it no longer fits. Options (none checked for trademarks yet):
-
-| Name | Why |
-| --- | --- |
-| **Markerline** (recommended) | Biomarkers over time; keeps the "-line" continuity with the repo history |
-| Vitalmap | Points at the future biomarker mapping feature |
-| Agewise | Leads with biological age |
-
-The repo can be renamed on GitHub without losing history or the PR.
+**Decided: Optimal.** Optimal range, optimal age, optimal biology. Because "optimal" is also a biomarker state, that state's label is "In optimal range", never just "Optimal".
 
 ## 3. What stays exactly the same
 The workflow is the point of the demo, and it is domain-neutral:
@@ -54,7 +46,7 @@ erDiagram
 
 | Entity | Key fields |
 | --- | --- |
-| Person | name, date of birth, sex (for reference ranges), units preference |
+| Person | display name, optional sex (for reference ranges only), units preference. No date of birth. |
 | Biomarker (catalogue) | name, category (metabolic, lipids, inflammation, blood count, liver, kidney, hormones, vitamins), unit, reference range, optimal range, description |
 | Measurement | biomarker, value, unit, taken at, source, original value if edited |
 | Source | lab report, wearable or manual entry; sync state |
@@ -76,7 +68,7 @@ erDiagram
 Synced, Stale (no new data in its expected interval), Failed (needs reconnecting). This keeps the "things that go offline" problem from the original brief.
 
 ### Biological age
-Based on a published blood-based method (for example PhenoAge, Levine 2018, which uses chronological age and nine blood markers: albumin, creatinine, glucose, CRP, lymphocyte %, MCV, RDW, alkaline phosphatase and white cell count). The app shows the estimate, the gap to chronological age, the inputs used and missing, and how it changed over time, with a clear "estimate, not a diagnosis" note. The calculation runs on mock data only.
+**Decided: biomarkers only, no chronological age or date of birth.** Uses the biomarker-only form of the Klemera-Doubal method. See `knowledge-base/biomarker-reference.md` for the method and what it can and cannot claim.
 
 ## 6. Design system: what carries over
 - **Tokens:** all carry over. The five status colour sets map cleanly onto the five biomarker states (table above); only the names change.

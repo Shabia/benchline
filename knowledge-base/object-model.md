@@ -1,6 +1,6 @@
 # Object model
 
-The entities in Benchline, their states, how they change and who may change them. **Code must follow this file exactly.** If a ticket needs a state, transition or permission that is not here, the agent stops and proposes a change to this file in its plan instead of inventing one.
+The entities in Optimal, their states, how they change and who may change them. **Code must follow this file exactly.** If a ticket needs a state, transition or permission that is not here, the agent stops and proposes a change to this file in its plan instead of inventing one.
 
 State names in code use the `code` value; the UI uses the **Label** exactly as written (see `content-guidelines.md`).
 
@@ -8,189 +8,158 @@ State names in code use the `code` value; the UI uses the **Label** exactly as w
 
 ```mermaid
 erDiagram
-  SITE ||--o{ INSTRUMENT : hosts
-  SITE ||--o{ USER : "has members"
-  USER }o--|| ROLE : has
-  INSTRUMENT ||--o{ RUN : performs
-  RUN }o--|{ SAMPLE : processes
-  RUN ||--o{ QC_CHECK : "is gated by"
-  INSTRUMENT ||--o{ CALIBRATION : "has history of"
-  USER ||--o{ AUDIT_EVENT : "is actor of"
-  AUDIT_EVENT }o--|| INSTRUMENT : "may concern"
-  AUDIT_EVENT }o--|| RUN : "may concern"
-  AUDIT_EVENT }o--|| QC_CHECK : "may concern"
+  PERSON ||--o{ MEASUREMENT : has
+  BIOMARKER ||--o{ MEASUREMENT : "is measured by"
+  CATEGORY ||--o{ BIOMARKER : groups
+  PERSON ||--o{ SOURCE : connects
+  SOURCE ||--o{ MEASUREMENT : provides
+  PERSON ||--o{ BIO_AGE_ESTIMATE : has
+  BIO_AGE_ESTIMATE }o--o{ MEASUREMENT : "uses as inputs"
+  PERSON ||--o{ SHARE : grants
+  PERSON ||--o{ AUDIT_EVENT : "is subject of"
 ```
 
-## Site
+## Person
 
-A physical lab location.
-
-| Field | Notes |
-| --- | --- |
-| `id`, `name`, `city` | For example "Basel". |
-| `timezone` | IANA name. Times are shown in the site's local time. |
-| `connectivity` | `online` or `offline`. |
-| `lastSyncedAt` | When the site last reported to Benchline. |
-
-**Offline sites.** When a site is `offline`, every instrument at that site is shown as **Offline** and its data is the last known data, labelled with "Last updated" time. No actions can be taken on offline instruments. Events that happen at the site while offline are synced later with their original timestamps (see `compliance.md`).
-
-## Instrument
+The owner of the data. There is one person per account.
 
 | Field | Notes |
 | --- | --- |
-| `id`, `name` | Name is a plain description, for example "Sequencer Bay 2". |
-| `type` | `sequencer` or `liquid_handler`. |
-| `siteId` | One site. |
-| `state` | See below. |
-| `currentRunId` | Set only when `state` is `running`. |
-| `lastCalibratedAt`, `calibrationDueAt` | Calibration is due every 90 days. |
-| `lastSeenAt` | Last heartbeat from the instrument. |
+| `id`, `displayName` | |
+| `sex` | `female`, `male` or `not_set`. Optional. Used **only** to choose sex-specific reference ranges where they exist. |
+| `unitSystem` | `si` (mmol/L, µmol/L) or `conventional` (mg/dL). Defaults to `si`. |
 
-### States
+**Optimal never stores or asks for date of birth or age.** Nothing in the product, including biological age, depends on chronological age. See `biomarker-reference.md`.
 
-| code | Label | Meaning | Can start a run? |
+## Category
+
+`metabolic`, `lipids`, `inflammation`, `blood_count`, `liver`, `kidney`, `cardiovascular`, `vitamins_minerals`, `hormones`. Labels in `biomarker-reference.md`.
+
+## Biomarker (catalogue)
+
+A definition, not a result. The catalogue lives in `biomarker-reference.md` and in mock data.
+
+| Field | Notes |
+| --- | --- |
+| `id`, `name`, `shortName` | For example "Glycated haemoglobin", "HbA1c". |
+| `category` | One category. |
+| `unit` | Canonical SI unit; conversion factor for conventional units. |
+| `referenceRange` | `low`, `high` (either may be open). Sex-specific where noted. |
+| `optimalRange` | Optional, narrower than the reference range. |
+| `retestIntervalDays` | After this, the latest result counts as old. Default 365. |
+| `description` | One or two plain sentences: what it measures and why it matters. |
+| `usedInBiologicalAge` | Whether it is an input to the biological age estimate. |
+
+## Measurement
+
+One result for one biomarker.
+
+| Field | Notes |
+| --- | --- |
+| `id`, `biomarkerId`, `personId`, `sourceId` | |
+| `value`, `unit` | Stored in the canonical unit. |
+| `takenAt` | When the sample was taken (not when it was imported). |
+| `originalValue` | Set when a person edits a value by hand. The original is never overwritten. |
+| `editedAt`, `editReason` | Required together with `originalValue`. |
+
+### Biomarker state (derived from the latest measurement)
+
+| code | Label | Rule | Badge tone |
 | --- | --- | --- | --- |
-| `idle` | Idle | Available and calibrated. | Yes |
-| `running` | Running | A run is in progress. | No |
-| `needs_calibration` | Needs calibration | Calibration is overdue or required after an error. | No (hard block, cannot be overridden) |
-| `error` | Error | A fault stopped the instrument. Needs attention. | No |
-| `offline` | Offline | No heartbeat for 5 minutes, or the site is offline. | No |
+| `optimal` | In optimal range | Inside the optimal range. (Label is never just "Optimal", to avoid confusion with the product name.) | success |
+| `in_range` | In range | Inside the reference range but outside the optimal range, or no optimal range defined. | info |
+| `borderline` | Borderline | Inside the reference range, within 10% of the range width from a limit. | warning |
+| `above_range` | Above range | Above the reference range. | danger |
+| `below_range` | Below range | Below the reference range. | danger |
+| `no_recent_data` | No recent data | Never measured, or latest result older than `retestIntervalDays`. | neutral |
 
-**Priority for display and sorting** (most urgent first): Error, Offline, Needs calibration, Running, Idle.
+Rules:
+- `borderline` takes priority over `optimal` and `in_range`.
+- `no_recent_data` takes priority over every other state. The last value is still shown, labelled with its date.
+- **Display priority** (most attention first): Above range, Below range, Borderline, No recent data, In range, In optimal range.
 
-**Calibration due soon** is not a state. It is a warning shown on Idle instruments whose `calibrationDueAt` is within 7 days.
+### Trend (derived, not a state)
 
-### Transitions
+Compares the latest two measurements: `up`, `down` or `stable` (change under 3%). Shown as an arrow **and** text ("Up 8% since 12 Jun 2026"). Trend never says "better" or "worse" on its own; whether up is good depends on the marker and is explained in words.
 
-```mermaid
-stateDiagram-v2
-  [*] --> idle
-  idle --> running: run started
-  running --> idle: run completed or cancelled
-  running --> error: fault reported
-  idle --> error: fault reported
-  idle --> needs_calibration: calibration due date passes
-  error --> needs_calibration: error cleared, recalibration required
-  error --> idle: error cleared
-  needs_calibration --> idle: calibration recorded
-  idle --> offline: no heartbeat 5 min
-  running --> offline: no heartbeat 5 min
-  error --> offline: no heartbeat 5 min
-  needs_calibration --> offline: no heartbeat 5 min
-  offline --> idle: heartbeat returns (reports state)
-  offline --> running: heartbeat returns (reports state)
-  offline --> error: heartbeat returns (reports state)
-  offline --> needs_calibration: heartbeat returns (reports state)
-```
+## Source
 
-Every transition creates an Audit Event. Transitions caused by the instrument or the system record the actor as `instrument` or `system`.
-
-## Sample
+Where measurements come from.
 
 | Field | Notes |
 | --- | --- |
-| `id`, `label` | Label is the tube or plate barcode, for example "S-2291". |
-| `type` | `dna`, `rna` or `library`. |
-| `project` | Free text project code. |
-| `siteId` | Samples can only be run at the site where they are stored. |
-| `status` | `registered`, `queued`, `in_run`, `complete`, `failed`. |
+| `id`, `name` | For example "Annual blood panel (lab upload)", "Home blood pressure cuff". |
+| `type` | `lab_report`, `device` or `manual`. |
+| `expectedIntervalDays` | How often new data is expected. |
+| `syncState` | See below. |
+| `lastSyncedAt` | |
 
-Only `registered` samples can be added to a new run.
+### Source sync states
 
-## Run
+| code | Label | Meaning | Badge tone |
+| --- | --- | --- | --- |
+| `synced` | Up to date | New data within the expected interval. | success |
+| `stale` | Stale | No new data within the expected interval. | inactive |
+| `failed` | Needs reconnecting | The last import or sync failed. | danger |
 
-A batch of samples processed on one instrument.
+Measurements from a stale or failed source are still shown, with their date. Never present old data as current.
+
+## Biological age estimate
 
 | Field | Notes |
 | --- | --- |
-| `id` | For example "R-1042". |
-| `instrumentId`, `sampleIds` | One instrument; 1 to 96 samples. |
-| `state` | See below. |
-| `preparedBy`, `startedBy` | Users. |
-| `progress` | 0 to 100, only while `running`. |
+| `id`, `calculatedAt` | |
+| `method` | `kdm_biomarker_only` (see `biomarker-reference.md`). |
+| `value` | Years, one decimal place. |
+| `interval` | Lower and upper bound of the uncertainty range, in years. |
+| `inputsUsed` | Measurement IDs, one per input biomarker. |
+| `inputsMissing` | Input biomarkers with no measurement in the last 365 days. |
+| `drivers` | Each input's contribution in years (positive adds, negative subtracts). |
 
-### States
+### Estimate states
 
-| code | Label | Meaning |
+| code | Label | Rule |
 | --- | --- | --- |
-| `draft` | Draft | Being prepared. Samples and instrument may change. |
-| `ready` | Ready to start | Prepared and all checks passed or overridden. Waiting for someone allowed to start it. |
-| `blocked` | Blocked by checks | At least one check failed and has not been overridden. |
-| `running` | Running | Started on the instrument. |
-| `completed` | Completed | Finished successfully. |
-| `failed` | Failed | Stopped by an instrument error. Samples return to `registered` unless marked failed. |
-| `cancelled` | Cancelled | Stopped by a user before completion. |
+| `available` | Estimate available | At least 7 of the 9 inputs have a measurement within 365 days. |
+| `insufficient_data` | Not enough data | Fewer than 7 inputs. Show which are missing. Never show a number. |
 
-### Transitions
+A new estimate is calculated whenever an input measurement is added or edited. Past estimates are kept so the person can see change over time.
 
-```mermaid
-stateDiagram-v2
-  [*] --> draft: technician or above prepares
-  draft --> blocked: checks run, one or more failed
-  draft --> ready: checks run, all passed
-  blocked --> ready: lab manager overrides failed QC (reason required)
-  blocked --> draft: preparer changes samples or instrument
-  ready --> running: scientist or lab manager starts
-  ready --> draft: preparer edits
-  running --> completed
-  running --> failed: instrument error
-  running --> cancelled: scientist or lab manager cancels (reason required)
-  draft --> cancelled: preparer discards
-```
+## Share and roles
 
-## QC Check
-
-Automatic checks run when a run moves out of `draft`.
-
-| type | What it checks | Can be overridden? |
+| Role | Who | Can |
 | --- | --- | --- |
-| `sample_qc` | Sample concentration and quality are within range. | Yes, by a lab manager, with a reason. |
-| `calibration` | Instrument calibration is in date. | **No.** Recalibrate first. |
-| `instrument_available` | Instrument is Idle and online. | No. |
-| `reagents` | Reagent kit on the instrument is in date. | Yes, by a lab manager, with a reason. |
+| Owner | The person | Everything: view, add and edit results, manage sources, share, export, delete. |
+| Viewer | Someone the owner invites | View results, trends and biological age. Cannot edit, share, export or delete. |
 
-| Field | Notes |
+| Share field | Notes |
 | --- | --- |
-| `result` | `passed`, `failed`, `overridden`. |
-| `detail` | Human readable, for example "2 of 24 samples below 2 ng/µL". |
-| `overriddenBy`, `overriddenAt`, `overrideReason` | Required together when `result` is `overridden`. Reason is at least 10 characters. |
-
-## User and Role
-
-| Field | Notes |
-| --- | --- |
-| `id`, `name` | |
-| `role` | `technician`, `scientist`, `lab_manager`. One role per user. |
-| `siteIds` | Sites the user can act on. Users can view all sites. |
+| `viewerName`, `viewerEmail` | |
+| `grantedAt`, `expiresAt` | Shares expire after 90 days by default. |
+| `state` | `active`, `expired`, `revoked`. |
 
 ### Permissions
 
-✓ = allowed, blank = not allowed. Actions on another site need membership of that site. Nobody can act on an Offline instrument.
+| Action | Owner | Viewer |
+| --- | :-: | :-: |
+| View biomarkers, trends, biological age | ✓ | ✓ |
+| Add results (upload or manual) | ✓ | |
+| Edit a value (reason required) | ✓ | |
+| Connect or reconnect a source | ✓ | |
+| Share or revoke access | ✓ | |
+| Export or delete data | ✓ | |
 
-| Action | Technician | Scientist | Lab manager |
-| --- | :-: | :-: | :-: |
-| View instruments, runs, samples and audit log | ✓ | ✓ | ✓ |
-| Prepare a run (create, edit or discard a draft) | ✓ | ✓ | ✓ |
-| Start a run that is Ready to start |  | ✓ | ✓ |
-| Override a failed overridable QC check (reason required) |  |  | ✓ |
-| Override calibration or availability checks |  |  |  |
-| Cancel a running run (reason required) |  | ✓ | ✓ |
-| Record a calibration | ✓ | ✓ | ✓ |
-| Clear an instrument error |  | ✓ | ✓ |
+**UI rule:** viewers never see edit, share, export or delete actions. A banner says "You are viewing <name>'s results (read only)".
 
-**UI rule for permissions:** if the user cannot do an action, show it disabled with a reason ("Only scientists and lab managers can start runs"), or explain who can do the next step. Do not hide actions that are part of the user's workflow, because hiding them makes the next step invisible. Actions that are never part of the role's workflow (for example override for a technician) may be replaced by an explanation instead of a disabled button.
+## Audit event
 
-## Audit Event
-
-See `compliance.md` for what must be recorded.
+See `privacy-and-data.md` for what must be recorded.
 
 | Field | Notes |
 | --- | --- |
-| `id`, `occurredAt` | `occurredAt` is when it happened at the site, not when it was synced. |
-| `syncedAt` | Set when the event arrived later from an offline site. |
-| `actor` | A user id, or `instrument` or `system`. |
-| `action` | For example `instrument.state_changed`, `run.started`, `qc_check.overridden`. |
-| `objectType`, `objectId` | What it concerns. |
-| `fromState`, `toState` | For state changes. |
-| `reason` | Required for overrides, cancellations and error clears. |
-| `siteId` | Where it happened. |
+| `id`, `occurredAt` | |
+| `actor` | Owner, a viewer, or `system`. |
+| `action` | For example `measurement.edited`, `share.granted`, `share.revoked`, `source.import_failed`, `data.exported`. |
+| `objectType`, `objectId` | |
+| `from`, `to` | For edits: the original and new value. |
+| `reason` | Required for edits and deletions. |

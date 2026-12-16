@@ -6,14 +6,14 @@ const meta = preview.meta({
   title: "Components/Card",
   component: Card,
   args: {
-    title: "Current run",
-    description: "Run R-1042 on Sequencer Bay 2",
-    children: <p className="text-sm text-fg-secondary">48 of 96 samples sequenced. About 3 hours remaining.</p>,
+    title: "Biological age estimate",
+    description: "Calculated 3 Dec 2026 from 9 blood markers",
+    children: <p className="text-sm text-fg-secondary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>,
   },
 });
 
 export const Default = meta.story({});
 export const WithAction = meta.story({
-  args: { actions: <Button variant="ghost" size="sm">View run</Button> },
+  args: { actions: <Button variant="ghost" size="sm">See what drove it</Button> },
 });
 export const BodyOnly = meta.story({ args: { title: undefined, description: undefined } });

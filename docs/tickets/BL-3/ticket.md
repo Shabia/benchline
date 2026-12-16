@@ -1,38 +1,37 @@
-# BL-3 Start sample run flow with role-based permissions and QC override
+# BL-3 Biological age estimate from biomarkers only
 
-**Project:** Benchline
+**Project:** Optimal · **Linear:** PLA-4
 **Priority:** High
 **Depends on:** BL-1, BL-2
 **Status:** Backlog
 
 ## Goal
-Let lab teams prepare and start a sample run safely: the right samples on a calibrated instrument, with checks enforced, the right person starting it, and every exception recorded.
+Give a person a biological age estimate that comes **only from their biology**, never from their birthday, and make it explainable: what drove it, how confident it is, what is missing and how it has changed.
 
 ## User stories
-- As **Amara, a technician**, I want to prepare a run (samples, instrument, checks) so that a scientist can start it without sending it back.
-- As **a scientist**, I want to review a prepared run and start it.
-- As **Tom, a lab manager**, I want to override a failed QC check when the science justifies it, with my reason recorded, so that work is not blocked by a rule that does not fit the case.
+As **Leila**, I want a biological age estimate calculated only from my blood markers, with the markers that pushed it up or down, so that I know what to focus on and can trust it is not just my age dressed up.
+
+As **Sam**, I want to know what I would need to test to get an estimate, so that I can ask for the right tests next time.
 
 ## Acceptance criteria
-1. `/runs/new` is a four-step flow using `Stepper`: Choose samples, Choose instrument, QC and calibration, Approve. Back keeps all entered data; focus moves to each step's heading.
-2. **Choose samples:** only Registered samples at the user's site, 1 to 96, with a count of selected samples.
-3. **Choose instrument:** instruments at the same site; only Idle instruments can be chosen, and others say why not (for example "Needs calibration").
-4. **QC and calibration:** runs the checks from the object model and shows each as Passed, Failed or Overridden with detail. Calibration and availability failures are hard blocks and cannot be overridden by anyone.
-5. **Override:** only a lab manager sees "Override QC check" on overridable failures. It opens a `Dialog` (`alertdialog`) with a required reason of at least 10 characters, a statement that it will be recorded, and who is overriding. Overridden checks stay labelled Overridden.
-6. **Approve:** a summary of samples, instrument and checks. Scientists and lab managers see "Start run". Technicians see "Submit for start", which sets the run to Ready to start, and are told a scientist will start it.
-7. **Confirmation:** starting asks for confirmation in a `Dialog` naming the run and instrument.
-8. **Progress:** after starting, the run detail page shows Running with progress, and a success `Toast`.
-9. **Failure states:** if the instrument goes offline or errors before start, show the error pattern message, keep the selections, and offer to choose another instrument. A failed run shows Failed with the reason.
-10. Every state change, check result, override and start creates an audit event per compliance.md.
-11. Permissions are enforced in `src/lib/permissions.ts` and match the permissions table. The demo role switcher changes what is allowed.
+1. `/biological-age` shows the latest estimate to one decimal place, its uncertainty range ("range 46 to 51"), the date calculated, and "Estimated from 9 blood markers. For interest, not a diagnosis."
+2. The calculation uses the **biomarker-only Klemera-Doubal method** in biomarker-reference.md, with the 9 inputs listed there and **illustrative coefficients** in `src/mocks/`, labelled as illustrative in code and UI.
+3. **No chronological age**: no date of birth or age is asked for, stored or used, and the page never compares the estimate with an age.
+4. **What drove it**: each input's contribution in years (adds or subtracts), largest first, as text and a simple visual, each linking to its biomarker (BL-2).
+5. **Inputs**: which results were used (value, unit, date) and which are missing or older than 365 days.
+6. **Not enough data**: with fewer than 7 of 9 inputs, no number is shown; the page explains which markers to add (content-guidelines.md pattern).
+7. **Change over time**: previous estimates with dates, as a list or table at minimum.
+8. **How this is calculated**: a short plain-language explanation of the method and the "can and cannot claim" limits, plus the honest caveat that the method is calibrated on how markers change with age across a population.
+9. The calculation is a pure, unit-tested function in `src/lib/`, so its behaviour can be checked independently of the UI.
 
 ## Out of scope
-- Editing a run after it starts, scheduling, notifications by email.
+- Other methods, personal advice, risk scores, life expectancy.
+- Adding results to fill missing inputs (later ticket); link to the biomarker instead.
 
 ## Knowledge base
-- [object-model.md](../../../knowledge-base/object-model.md): Run and QC Check states, transitions, permissions
-- [personas.md](../../../knowledge-base/personas.md)
-- [information-architecture.md](../../../knowledge-base/information-architecture.md): Start sample run structure
-- [compliance.md](../../../knowledge-base/compliance.md): overrides, reasons, confirmation
-- [accessibility.md](../../../knowledge-base/accessibility.md): A9, A14, A20 to A24
-- [content-guidelines.md](../../../knowledge-base/content-guidelines.md): confirmations, error pattern, button labels
+- [biomarker-reference.md](../../../knowledge-base/biomarker-reference.md): method, inputs, minimum data, what it can and cannot claim
+- [object-model.md](../../../knowledge-base/object-model.md): Biological age estimate and its states
+- [personas.md](../../../knowledge-base/personas.md): Leila's scepticism of age-based numbers
+- [content-guidelines.md](../../../knowledge-base/content-guidelines.md): biological age copy, words to avoid
+- [privacy-and-data.md](../../../knowledge-base/privacy-and-data.md): no date of birth or age
+- [accessibility.md](../../../knowledge-base/accessibility.md): A30 to A33 for the drivers visual

@@ -19,41 +19,40 @@ function DialogDemo(props: Omit<DialogProps, "open" | "onClose"> & { trigger: st
 const meta = preview.meta({
   title: "Components/Dialog",
   component: Dialog,
-  args: { open: false, onClose: () => {}, title: "Start this run?" },
+  args: { open: false, onClose: () => {}, title: "Share your results?" },
 });
 
 export const Confirmation = meta.story({
   render: () => (
     <DialogDemo
       trigger="Open confirmation"
-      title="Start run R-1042?"
-      description="96 samples on Sequencer Bay 2. The instrument will be unavailable for about 6 hours."
+      title="Share your results with Dr Priya Nair?"
+      description="They will be able to view your biomarkers and biological age, read only, for 90 days. You can revoke access at any time."
       footer={
         <>
           <Button variant="secondary">Cancel</Button>
-          <Button>Start run</Button>
+          <Button>Share results</Button>
         </>
       }
     />
   ),
 });
 
-export const OverrideWithReason = meta.story({
+export const EditWithReason = meta.story({
   render: () => (
     <DialogDemo
-      trigger="Open QC override"
-      role="alertdialog"
-      title="Override failed QC check?"
-      description="This is recorded in the audit log with your name, the time and your reason."
+      trigger="Open edit with reason"
+            title="Edit this result?"
+      description="The original value is kept. This change is recorded with the time and your reason."
       footer={
         <>
           <Button variant="secondary">Cancel</Button>
-          <Button variant="danger">Override QC check</Button>
+          <Button>Save edit</Button>
         </>
       }
     >
       <label htmlFor="reason" className="mb-1 block text-sm font-medium text-fg-primary">
-        Reason for override (required)
+        Reason for edit (required)
       </label>
       <textarea
         id="reason"
