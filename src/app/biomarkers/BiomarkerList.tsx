@@ -49,7 +49,7 @@ export async function BiomarkerList({ searchParams }: { searchParams: PageProps<
     <>
       <Card
         title="Summary"
-        description={`${categoryRows.length} biomarkers${category ? ` in ${categoryLabels[category]}` : ""}. Select a state to see only those.`}
+        description={`${categoryRows.length} ${categoryRows.length === 1 ? "biomarker" : "biomarkers"}${category ? ` in the ${categoryLabels[category]} category` : ""}. Select a state to see only those.`}
       >
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {statePriority.map((s) => (
