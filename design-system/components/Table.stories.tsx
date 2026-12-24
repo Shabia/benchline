@@ -29,6 +29,7 @@ const meta = preview.meta({
 
 export const Default = meta.story({});
 export const HiddenCaption = meta.story({ args: { captionHidden: true } });
+export const Flush = meta.story({ args: { captionHidden: true, flush: true } });
 export const Empty = meta.story({
   args: {
     rows: [],

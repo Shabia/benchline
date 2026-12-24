@@ -25,7 +25,7 @@ function Tokens() {
           {colourGroups.map(([group, values]) => (
             <div key={group} className="flex flex-col gap-2">
               <h3 className="text-sm font-semibold">{group}</h3>
-              {Object.entries(values).map(([k, v]) => (
+              {Object.entries(values).filter(([k]) => !k.startsWith("$")).map(([k, v]) => (
                 <Swatch key={k} name={`${group}-${k}`} value={v} />
               ))}
             </div>
@@ -50,7 +50,7 @@ function Tokens() {
         <div className="flex flex-col gap-2">
           {Object.entries(tokens.font.size).map(([k, v]) => (
             <p key={k} style={{ fontSize: v.size, lineHeight: v.lineHeight }}>
-              text-{k}: Sequencer Sequencer Bay 2 is running
+              text-{k}: LDL cholesterol 3.6 mmol/L
             </p>
           ))}
         </div>

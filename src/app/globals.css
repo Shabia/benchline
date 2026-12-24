@@ -18,6 +18,15 @@
     background: var(--color-surface-overlay);
   }
 
+  /* Solid panels for people who ask for less transparency. */
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --color-glass-panel: var(--color-surface-raised);
+      --color-glass-card: var(--color-surface-raised);
+      --color-glass-tile: var(--color-surface-raised);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

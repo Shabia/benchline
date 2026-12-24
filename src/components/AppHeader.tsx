@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HelixMark } from "@ds/components";
 import type { Person } from "@/lib/types";
 
 /**
@@ -7,19 +8,20 @@ import type { Person } from "@/lib/types";
  */
 export function AppHeader({ person, current }: { person: Person; current: "biomarkers" }) {
   return (
-    <header className="border-b border-line-default bg-surface-raised">
-      <div className="mx-auto flex min-h-14 w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-2 sm:py-0">
-        <div className="flex items-center gap-8">
-          <Link href="/biomarkers" className="text-base font-semibold text-brand-strong">
+    <header className="relative">
+      <div className="mx-auto flex min-h-18 w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3 lg:px-10">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-1">
+          <Link href="/biomarkers" className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-fg-primary">
+            <HelixMark />
             Optimal
           </Link>
           <nav aria-label="Primary">
-            <ul className="flex gap-6 text-sm">
+            <ul className="flex gap-6 text-base">
               <li>
                 <Link
                   href="/biomarkers"
                   aria-current={current === "biomarkers" ? "page" : undefined}
-                  className="block border-b-2 border-transparent py-1 text-fg-secondary hover:text-fg-primary sm:py-4 aria-[current=page]:border-brand-default aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary"
+                  className="block border-b-2 border-transparent py-1 text-fg-secondary hover:text-brand-hover aria-[current=page]:border-brand-default aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary"
                 >
                   Biomarkers
                 </Link>
@@ -27,7 +29,7 @@ export function AppHeader({ person, current }: { person: Person; current: "bioma
             </ul>
           </nav>
         </div>
-        <p className="text-sm font-medium text-fg-primary">
+        <p className="text-base font-medium text-fg-primary">
           <span className="sr-only">Results for </span>
           {person.displayName}
         </p>

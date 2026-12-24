@@ -8,7 +8,7 @@ import { formatNumber } from "@/lib/format";
 export function Value({ value, unit, unitSpoken }: { value: number; unit: string; unitSpoken: string }) {
   return (
     <>
-      <span aria-hidden="true">
+      <span aria-hidden="true" className="whitespace-nowrap">
         {formatNumber(value)} <span className="text-fg-muted">{unit}</span>
       </span>
       <span className="sr-only">

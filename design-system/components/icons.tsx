@@ -109,3 +109,9 @@ export const LinkBrokenIcon = (p: IconProps) => (
     <path d="M6.5 9.5 5 11a2 2 0 0 1-2.8-2.8L3.7 6.7M9.5 6.5 11 5a2 2 0 0 1 2.8 2.8l-1.5 1.5M2 2l12 12" />
   </Base>
 );
+/** Product mark: one turn of a helix. */
+export const HelixMark = (p: IconProps) => (
+  <Base viewBox="0 0 28 28" width="28" height="28" strokeWidth="2" {...p}>
+    <path d="M8 2.5C8 10 20 10 20 14S8 18 8 25.5M20 2.5C20 10 8 10 8 14S20 18 20 25.5M9.5 5.5h9M9.5 22.5h9M10 14h8" />
+  </Base>
+);
