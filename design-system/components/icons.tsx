@@ -88,3 +88,24 @@ export const InboxIcon = (p: IconProps) => (
     <path d="M2 9h3.5l1 2h3l1-2H14M2 9l1.8-5.5h8.4L14 9v4H2z" />
   </Base>
 );
+export const ArrowUpIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M8 13V3M4 7l4-4 4 4" />
+  </Base>
+);
+export const ArrowDownIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M8 3v10M4 9l4 4 4-4" />
+  </Base>
+);
+export const ClockIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="8" cy="8" r="6" />
+    <path d="M8 5v3.2l2 1.3" />
+  </Base>
+);
+export const LinkBrokenIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M6.5 9.5 5 11a2 2 0 0 1-2.8-2.8L3.7 6.7M9.5 6.5 11 5a2 2 0 0 1 2.8 2.8l-1.5 1.5M2 2l12 12" />
+  </Base>
+);

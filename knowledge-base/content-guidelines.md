@@ -1,40 +1,65 @@
 # Content guidelines
 
 ## Voice and tone
-- **Clear, calm, specific.** Lab work has real consequences. Write like a competent colleague: state facts, say what to do next, no drama and no jokes.
-- **British English** spelling and conventions (colour, cancelled, organise, licence as a noun).
-- **Plain words.** "Start", not "Initiate". "Can't", not "Unable to". Avoid jargon the user didn't introduce, but use correct lab terms (calibration, QC, run, sample, reagent).
+- **Calm, clear, specific.** People read their results alone, sometimes anxious. Write like a knowledgeable friend who is careful with words: state facts, explain them, never alarm.
+- **Not a clinician.** Optimal explains; it never diagnoses, prescribes or predicts disease. When a result is outside the reference range, suggest talking to a clinician, once, without drama.
+- **British English** spelling and conventions (haemoglobin, colour, organise).
+- **Plain words first, the technical term second:** "Glycated haemoglobin (HbA1c) shows your average blood sugar over about 3 months."
 - **No long dashes.** Use a full stop, comma, colon or brackets instead.
 
 ## Capitalisation and punctuation
-- **Sentence case everywhere:** page titles, buttons, headings, table headers, tabs. "Start sample run", not "Start Sample Run".
-- No full stop on labels, buttons, headings or single-sentence toasts. Use full stops in descriptions and messages with more than one sentence.
-- Use numerals for all numbers ("3 instruments").
+- **Sentence case everywhere:** page titles, buttons, headings, table headers.
+- No full stop on labels, buttons, headings or single-sentence toasts.
+- Numerals for all numbers. One decimal place for biological age; units' usual precision for results.
+
+## The product name
+- The product is **Optimal**. Write it as a proper noun: "Optimal shows...", "Welcome to Optimal".
+- Because "optimal" is also a state, the state label is always **In optimal range**, never "Optimal" on its own. In running text, say "in your optimal range", not "optimal".
 
 ## Naming things
 Use these terms exactly. Do not introduce synonyms.
 
 | Use | Do not use |
 | --- | --- |
-| Instrument | Device, machine, asset |
-| Run | Job, batch, experiment |
-| Sample | Specimen, tube |
-| Site | Lab, location, facility (in the UI) |
-| QC check | Quality check, validation |
-| Override | Bypass, skip, ignore |
-| Audit log | History, activity feed |
+| Biomarker (or marker in running text) | Metric, indicator, test |
+| Result | Reading, score, data point |
+| Reference range | Normal range |
+| Optimal range | Target, goal |
+| Source | Integration, feed |
+| Biological age estimate | Real age, true age, body age |
+| Viewer | Follower, user (for someone you share with) |
 
-State labels come from `object-model.md` and are always written exactly: **Idle, Running, Needs calibration, Error, Offline**. Run states: **Draft, Ready to start, Blocked by checks, Running, Completed, Failed, Cancelled**.
+State labels come from `object-model.md` and are always written exactly: **In optimal range, In range, Borderline, Above range, Below range, No recent data**. Source states: **Up to date, Stale, Needs reconnecting**.
+
+## Words to avoid
+| Avoid | Why | Use instead |
+| --- | --- | --- |
+| Abnormal, bad, dangerous, alarming, critical | Alarming and judgemental | Above range, Below range |
+| Good, healthy, perfect | Implies a diagnosis | In optimal range, In range |
+| "Your body is X years old" | Overclaims | "Your biomarkers look most like those of a typical X-year-old" |
+| Normal | Ambiguous | In range |
+| Risk, disease, diagnosis (about the person) | Out of scope | Talk to a clinician |
+
+## Showing values
+- Always value, unit and date together: "37 mmol/mol on 3 Dec 2026".
+- Ranges: "Reference range 20 to 41 mmol/mol. Optimal range 28 to 36."
+- Trends: arrow plus words: "Down 10% since 4 Jun 2026".
+- Old data: "Last result 14 months ago (12 Oct 2025)".
+
+## Explanations
+Every biomarker has:
+1. **What it measures** (one sentence).
+2. **Why it matters** (one sentence, no disease prediction).
+3. **What can move it** in general terms (optional, never personal advice).
 
 ## Buttons and links
-- Buttons are verbs plus object: "Start run", "Override QC check", "Record calibration", "Clear filters".
-- Never "OK", "Submit", "Yes" or "Confirm" on their own. A confirmation dialog's primary button repeats the action from its title.
-- Links describe their destination: "View Sequencer Bay 2", "See audit log".
+- Verb plus object: "Add results", "Reconnect source", "Revoke access", "Clear filters".
+- Never "OK", "Submit", "Yes" or "Confirm" on their own.
+- Links describe their destination: "View HbA1c", "See how this is calculated".
 
 ## Dates and times
-- Absolute: `15 Dec 2026, 14:32`, in the **site's local time**, with the site name when sites differ ("14:32 Basel time").
-- Relative for recent events in lists: "2 min ago", "3 h ago", "Yesterday". Always provide the absolute time in a tooltip or `title`, or next to it on detail pages.
-- Durations: "About 3 h remaining".
+- Dates: `3 Dec 2026`. Date and time: `3 Dec 2026, 08:15`, in the person's local time.
+- Relative times for recency: "Today", "3 days ago", "2 months ago", with the absolute date available.
 
 ## Messages
 
@@ -43,21 +68,22 @@ State labels come from `object-model.md` and are always written exactly: **Idle,
 
 | Situation | Write |
 | --- | --- |
-| Instrument went offline mid-flow | "Sequencer Bay 2 went offline. Your selections are saved. Choose another instrument or try again when it reconnects." |
-| Permission | "Only scientists and lab managers can start runs. Submit it for start and a scientist will be notified." |
-| Calibration blocks run | "Sequencer 4 needs calibration (overdue since 12 Dec 2026). Calibrate it before starting a run." |
-| Unknown failure | "The run couldn't start because of an unexpected error. Nothing was changed. Try again, and if it happens again contact your lab manager." |
+| Source failed | "We couldn't import results from Home blood pressure cuff. The connection expired. Reconnect it to bring in new readings." |
+| Not enough data for biological age | "We need at least 7 of the 9 markers to estimate your biological age. You have 5. Add results for albumin and RDW to complete it." |
+| Unknown failure | "Your results couldn't be saved because of an unexpected error. Nothing was changed. Try again." |
 
-Never: "Something went wrong", "Error 500", "Invalid input", or blame ("You entered...").
+Never: "Something went wrong", "Invalid input", or blame.
+
+### Out-of-range results
+"Your LDL cholesterol is above the reference range (3.6 mmol/L; range up to 3.0). One result on its own doesn't tell the whole story. If you're unsure what it means for you, talk to a clinician."
 
 ### Empty states
-Say what is empty and what to do: "No instruments match these filters. Try another site or clear the state filter."
+"No biomarkers match these filters. Try another category or clear the state filter."
 
-### Confirmations
-Title as a question naming the action and object: "Override failed QC check?". Description states consequences and what will be recorded: "This will be recorded in the audit log with your name, the time and your reason."
+### Biological age
+- Headline: "Your biological age estimate is 48.6 (range 46 to 51)."
+- Always followed by: "Estimated from 9 blood markers. For interest, not a diagnosis."
+- Never compare it with the person's age: Optimal doesn't know it.
 
-### Success
-Short and specific, in past tense: "Run R-1042 started", "Calibration recorded for Sequencer 4".
-
-### Offline and stale data
-"Boston is offline. Showing data from 14:05 Boston time." Never present stale data as current.
+### Disclaimer
+Footer on every page: "Optimal is a design demo with synthetic data. It is not medical advice."

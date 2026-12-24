@@ -3,7 +3,7 @@ import { cn } from "./cn";
 import { InboxIcon } from "./icons";
 
 export interface EmptyStateProps {
-  /** What is empty, stated plainly: "No instruments match these filters". */
+  /** What is empty, stated plainly: "No biomarkers match these filters". */
   title: string;
   /** Why it is empty or what to do next. */
   description?: ReactNode;

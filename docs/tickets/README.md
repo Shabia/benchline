@@ -1,12 +1,14 @@
 # Tickets
 
-Tickets would normally live in Linear. In this repo they are kept as markdown (`<id>/ticket.md`) because the Linear connection was not available when the project was set up; the workflow is the same either way.
+Tickets live in Linear (team Playground). The markdown copy in `<id>/ticket.md` is what agents read when Linear is not connected; the workflow is the same either way.
 
-| Ticket | Title | Status | Plan | PR |
-| --- | --- | --- | --- | --- |
-| [BL-1](BL-1/ticket.md) | Instrument list with states, site filter and health summary | Ready for agent | | |
-| [BL-2](BL-2/ticket.md) | Instrument detail view | Backlog | | |
-| [BL-3](BL-3/ticket.md) | Start sample run flow with role-based permissions and QC override | Backlog | | |
+| Ticket | Linear | Title | Status | Plan | PR |
+| --- | --- | --- | --- | --- | --- |
+| [BL-1](BL-1/ticket.md) | PLA-2 | Biomarker list with states, category filter and summary | Ready for agent | | |
+| [BL-2](BL-2/ticket.md) | PLA-3 | Biomarker detail with trend, ranges and result history | Backlog | | |
+| [BL-3](BL-3/ticket.md) | PLA-4 | Biological age estimate from biomarkers only | Backlog | | |
+
+The first run of the workflow (BL-1 on the earlier lab instrument version of the product) is kept as a closed, unmerged pull request for reference.
 
 Each folder collects, over the ticket's life:
 
@@ -14,6 +16,6 @@ Each folder collects, over the ticket's life:
 | --- | --- | --- |
 | `ticket.md` | Designer (PM) | Before work starts |
 | `plan.md`, `user-flow.md`, `diagram.md` | Agent | Before building |
-| `ux-review.md` | Agent (ux-review skill) | Before opening the PR |
+| `ux-review.md` | Agent (ux-review checklist) | Before opening the PR |
 | `screenshots/` | Agent | Before opening the PR |
 | `review.md` | Designer | After reviewing the PR |
