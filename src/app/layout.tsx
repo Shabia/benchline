@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppFooter } from "@/components/AppFooter";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className="h-full antialiased">
+    <html lang="en-GB" className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-surface-page text-fg-primary">
         <a
           href="#main"

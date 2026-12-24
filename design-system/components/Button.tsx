@@ -16,14 +16,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-brand-default text-fg-inverse hover:bg-brand-hover",
-  secondary: "bg-surface-raised text-fg-primary border border-line-strong hover:bg-surface-sunken",
+  secondary: "bg-surface-raised text-fg-primary border border-brand-default hover:bg-brand-subtle",
   ghost: "bg-transparent text-fg-link hover:bg-brand-subtle",
   danger: "bg-danger-default text-fg-inverse hover:bg-danger-hover",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-sm gap-1.5",
-  md: "h-10 px-4 text-sm gap-2",
+  sm: "h-8 px-4 text-xs gap-1.5",
+  md: "h-10 px-5 text-sm gap-2",
 };
 
 /**
@@ -47,7 +47,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap transition-colors",
+        "inline-flex items-center justify-center rounded-full font-mono font-semibold whitespace-nowrap transition-colors",
         "disabled:cursor-not-allowed disabled:opacity-50",
         variants[variant],
         sizes[size],

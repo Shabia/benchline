@@ -18,7 +18,7 @@ export function TrendText({ trend }: { trend?: TrendInfo }) {
         </span>
         {words}
       </span>
-      <span className="text-xs text-fg-muted">since {formatDate(trend.since)}</span>
+      <span className="text-xs whitespace-nowrap text-fg-muted">since {formatDate(trend.since)}</span>
     </span>
   );
 }

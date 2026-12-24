@@ -14,7 +14,7 @@ const add = (name, value) => lines.push(`  --${name}: ${value};`);
 lines.push("  --color-*: initial;", "  --text-*: initial;", "  --radius-*: initial;", "  --shadow-*: initial;", "  --font-*: initial;");
 
 for (const [group, values] of Object.entries(t.color)) {
-  for (const [k, v] of Object.entries(values)) add(`color-${group}-${k}`, v);
+  for (const [k, v] of Object.entries(values)) if (!skip(k)) add(`color-${group}-${k}`, v);
 }
 for (const [status, values] of Object.entries(t.status)) {
   if (skip(status)) continue;
@@ -24,11 +24,14 @@ for (const [k, v] of Object.entries(t.font.family)) add(`font-${k}`, v);
 for (const [k, v] of Object.entries(t.font.size)) {
   add(`text-${k}`, v.size);
   add(`text-${k}--line-height`, v.lineHeight);
+  if (v.letterSpacing) add(`text-${k}--letter-spacing`, v.letterSpacing);
 }
 for (const [k, v] of Object.entries(t.font.weight)) add(`font-weight-${k}`, v);
 add("spacing", t.spacing.unit);
 for (const [k, v] of Object.entries(t.radius)) add(`radius-${k}`, v);
 for (const [k, v] of Object.entries(t.shadow)) add(`shadow-${k}`, v);
+
+for (const [k, v] of Object.entries(t.blur)) if (!skip(k)) add(`blur-${k}`, v);
 
 const css = `/* GENERATED FILE. Do not edit. Source: tokens.json. Run \`npm run tokens\`. */\n@theme {\n${lines.join("\n")}\n}\n`;
 writeFileSync(join(dir, "tokens.css"), css);
