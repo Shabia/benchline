@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button, CategoryIcon, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import { CategoryDisclosure } from "./CategoryDisclosure";
 import { TrendText } from "@/components/TrendText";
 import { Value } from "@/components/Value";
 import {
@@ -49,29 +50,36 @@ export async function BiomarkerList({ searchParams }: { searchParams: PageProps<
 
   const categoryCount = (c: Category) => allRows.filter((r) => r.biomarker.category === c).length;
 
+  const categoryLinks = (
+    <ul className="flex flex-col gap-1">
+      <li>
+        <Link href={href({ state })} aria-current={category ? undefined : "true"} className={categoryClass}>
+          <span className="flex-1">All categories</span>
+          <span className="text-xs">{allRows.length}</span>
+        </Link>
+      </li>
+      {usedCategories.map((c) => (
+        <li key={c}>
+          <Link href={href({ category: c, state })} aria-current={category === c ? "true" : undefined} className={categoryClass}>
+            <CategoryIcon category={c} size="sm" />
+            <span className="flex-1">{categoryLabels[c]}</span>
+            <span className="text-xs">{categoryCount(c)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <GlassPanel className="flex flex-col gap-3 lg:flex-row">
-      <nav aria-labelledby="categories-heading" className="shrink-0 p-1 lg:sticky lg:top-3 lg:w-56 lg:self-start">
+      <CategoryDisclosure current={category ? categoryLabels[category] : "All categories"}>
+        {categoryLinks}
+      </CategoryDisclosure>
+      <nav aria-labelledby="categories-heading" className="hidden w-56 shrink-0 self-start p-1 lg:sticky lg:top-3 lg:block">
         <h2 id="categories-heading" className="px-3 pt-2 pb-3 font-mono text-xs font-semibold">
           Categories
         </h2>
-        <ul className="flex flex-wrap gap-1 lg:flex-col">
-          <li>
-            <Link href={href({ state })} aria-current={category ? undefined : "true"} className={categoryClass}>
-              <span className="flex-1">All categories</span>
-              <span className="text-xs">{allRows.length}</span>
-            </Link>
-          </li>
-          {usedCategories.map((c) => (
-            <li key={c}>
-              <Link href={href({ category: c, state })} aria-current={category === c ? "true" : undefined} className={categoryClass}>
-                <CategoryIcon category={c} size="sm" />
-                <span className="flex-1">{categoryLabels[c]}</span>
-                <span className="text-xs">{categoryCount(c)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {categoryLinks}
       </nav>
 
       <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-glass-edge bg-surface-raised">
@@ -87,15 +95,15 @@ export async function BiomarkerList({ searchParams }: { searchParams: PageProps<
                 {category ? ` in the ${categoryLabels[category]} category` : ""}. Select a state to see only those.
               </p>
             </div>
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-2 xl:grid-cols-6">
               {statePriority.map((s) => (
                 <li key={s}>
                   <Link
                     href={href({ category, state: s })}
                     aria-current={state === s ? "true" : undefined}
-                    className="flex h-full flex-col items-start gap-2 rounded-lg border border-transparent bg-glass-tile p-2.5 hover:bg-surface-raised aria-[current=true]:border-brand-default aria-[current=true]:bg-surface-raised"
+                    className="flex h-full flex-wrap items-center justify-between gap-x-2 rounded-lg border border-transparent bg-glass-tile px-2.5 py-1 sm:flex-col sm:flex-nowrap sm:items-start sm:justify-start sm:gap-2 sm:py-2.5 hover:bg-surface-raised aria-[current=true]:border-brand-default aria-[current=true]:bg-surface-raised"
                   >
-                    <span className="text-3xl">{counts[s]}</span>
+                    <span className="text-2xl sm:text-3xl">{counts[s]}</span>
                     <StatusBadge status={badgeStatus(s)} label={stateLabels[s]} />
                     {state === s && <span className="text-xs font-medium">Filter applied</span>}
                   </Link>

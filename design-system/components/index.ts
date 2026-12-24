@@ -5,7 +5,7 @@ export { Dialog, type DialogProps } from "./Dialog";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { GlassPanel, type GlassPanelProps } from "./GlassPanel";
 export { HelixArt, type HelixArtProps } from "./HelixArt";
-export { HelixMark } from "./icons";
+export { ChevronDownIcon, HelixMark } from "./icons";
 export { StatusBadge, statusLabels, type BiomarkerStatus, type SourceStatus, type Status, type StatusBadgeProps } from "./StatusBadge";
 export { Stepper, type Step, type StepState, type StepperProps } from "./Stepper";
 export { Table, type TableColumn, type TableProps } from "./Table";

@@ -109,6 +109,11 @@ export const LinkBrokenIcon = (p: IconProps) => (
     <path d="M6.5 9.5 5 11a2 2 0 0 1-2.8-2.8L3.7 6.7M9.5 6.5 11 5a2 2 0 0 1 2.8 2.8l-1.5 1.5M2 2l12 12" />
   </Base>
 );
+export const ChevronDownIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 6l4 4 4-4" />
+  </Base>
+);
 /** Product mark: one turn of a helix. */
 export const HelixMark = (p: IconProps) => (
   <Base viewBox="0 0 28 28" width="28" height="28" strokeWidth="2" {...p}>
