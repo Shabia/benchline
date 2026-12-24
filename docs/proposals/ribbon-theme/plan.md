@@ -19,7 +19,7 @@ New pages, new data, new states, dark mode, and motion.
 - **accessibility.md A1, A2**: text on glass is checked against the darkest point of the artwork behind it, not the average.
 - **A4 to A6**: `StatusBadge` and the status colours do not change.
 - **A15 to A19**: one h1, native links, `aria-current` on the selected category and state.
-- **A28**: works at 320px. The category list becomes wrapping chips on small screens.
+- **A28**: works at 320px. The category list collapses behind one button on small screens.
 - **object-model.md**: exact state labels and display priority.
 - **content-guidelines.md**: value, unit and date stay together, so the date and source column stays (the mock-up left it out).
 
