@@ -45,6 +45,7 @@ flowchart LR
 | [`AGENTS.md`](AGENTS.md) | The rules any agent (Claude Code, Codex or other) must follow. [`CLAUDE.md`](CLAUDE.md) imports it. |
 | [`.claude/skills/ux-review`](.claude/skills/ux-review/SKILL.md) | The self-review checklist agents run before opening a PR. |
 | [`docs/tickets/`](docs/tickets/README.md) | One folder per ticket: plan, diagrams, review notes. |
+| [`docs/process-journey.md`](docs/process-journey.md) | How the process evolved: what changed, why, what worked and what didn't. |
 
 Tickets, plans and PRs will be linked here as they are run.
 

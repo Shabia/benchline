@@ -92,7 +92,6 @@ Later: **Add results** (a multi-step import: upload or enter, match to biomarker
 ## 8. What happens to the instrument work
 - **PR 1 (instrument list):** suggest closing it without merging. It stays visible as a record of the first run of the workflow.
 - **The knowledge-base rewrite** goes through the same workflow: one PR you review.
-- **Interview note:** the instrument app deliberately mirrored the interviewer's product shape (fleet, states, roles, offline sites, audit). The biomarker app keeps most of those parallels (states, sources that go stale, consent-based sharing, audit trail), so the story still works.
 
 ## 9. Order of work after approval
 1. Rename the repo and product, rewrite the knowledge base, add AGENTS.md, rename status tokens and StatusBadge states. One PR.
