@@ -52,6 +52,6 @@ If two tags seem to fit, ask what has to change. If it's how one screen looks, u
 | BL-5 | PLA-6 | UI | Large empty gap between the headline and the results on Biomarkers |
 | BL-6 | PLA-7 | UI | Visual design problems in the Biomarkers summary |
 | BL-7 | PLA-8 | UX | Opening a biomarker leaves the list, so checking several is slow |
-| BL-8 | PLA-9 | UI kit | Refine the UI kit once more of the app is built |
+| BL-8 | PLA-9 | UI kit | Refine the UI kit once more of the app is built (replaced by [BL-11](tickets/BL-11/ticket.md)) |
 | BL-9 | PLA-10 | Engineering | The biological age estimate has no real data behind it |
 | BL-10 | PLA-11 | UX | The biological age page doesn't make clear where its numbers come from |
