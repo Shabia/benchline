@@ -14,7 +14,7 @@ flowchart LR
 
 ## The steps
 
-1. **Shabia reviews.** They look at the live site or a pull request and say what they don't like, in any order and any words. They don't need to suggest a fix.
+1. **Shabia reviews.** They look at the app on their own computer, or the live site, and say what they don't like, in any order and any words. They don't need to suggest a fix.
 2. **Claude records.** Nothing is fixed at this point.
 3. **Claude opens tickets.** One problem per ticket, in the Linear backlog, with a tag for the kind of problem.
 4. **Claude offers options.** This happens later, when Shabia moves the ticket to Todo or asks for it in chat. Each option says what would change and what the downside is.

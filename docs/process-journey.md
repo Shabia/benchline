@@ -15,12 +15,13 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 | 4 | 16 December | One set of rules for every AI agent | Shabia wanted to use Claude and Codex together | Not tested with Codex yet |
 | 5 | 24 December | Choose a look from options before building it | Shabia asked for options | Took two rounds |
 | 6 | 24 December | Claude merges when Shabia asks | Shabia asked for it | Worked, and it's now the written rule |
-| 7 | 29 December | Every merge publishes a live site | To look at the app on a phone | Live |
+| 7 | 29 December | Every merge publishes a live site | To look at the app on a phone | Live. Changed by 13 |
 | 8 | 29 December | Finish the basic app, then refine the UX | The pages worked, but the UX wasn't great | Basic app done, refinement not started |
 | 9 | 29 December | Feedback becomes problem tickets, not instant fixes | To choose between solutions instead of taking the first one | Tickets written, no solutions chosen yet |
 | 10 | 29 December | Each ticket is tagged by kind of problem | To tell UI, UX, product and engineering problems apart | Too early to say |
 | 11 | 29 December | Claude checks Linear every hour and starts tickets in Todo | So moving a ticket is enough to start it | Just set up, no ticket picked up yet |
 | 12 | 29 December | New reusable UI goes into the UI kit | So it can be used on mobile, tablet and desktop, and updated in one place | Just agreed, not used yet |
+| 13 | 29 December | Review locally, then deploy everything in one go | To stop wasting deployments | Just set up, nothing deployed this way yet |
 
 ## 0. Where we started: 15 December
 
@@ -137,7 +138,7 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 **Why:** Shabia wanted to look at it on their phone.
 
 **What worked**
-- Pull requests now also get their own preview site.
+- Pull requests also got their own preview site, until change 13 turned those off.
 
 **What didn't**
 - Shabia asked on 25 December and it went live on 29 December. Publishing needed Shabia to sign in and confirm their identity, which Claude couldn't do for them.
@@ -195,7 +196,7 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 
 **Why:** until now, moving a ticket did nothing until Shabia also said so in chat. Shabia agreed to the hourly check: "when I move a ticket to do, you then action it".
 
-**How the order is decided:** Shabia asked, "do I need to put it in order, or will you look at all the tickets and figure out which order makes sense?" Claude's answer was that Shabia decides and Claude advises. Claude takes the top ticket in Todo, unless it depends on something that isn't built yet. It starts nothing new until the last ticket has been reviewed and merged.
+**How the order is decided:** Shabia asked, "do I need to put it in order, or will you look at all the tickets and figure out which order makes sense?" Claude's answer was that Shabia decides and Claude advises. Claude takes the top ticket in Todo, unless it depends on something that isn't built yet. It starts nothing new until the last ticket has been reviewed and merged (into the working branch, since change 13).
 
 **What worked**
 - Too early to say. No ticket has been picked up this way yet.
@@ -218,6 +219,22 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 
 **What didn't**
 - Too early to say. Under the old rule, the two charts were built in `src/components/`, outside the kit. Moving them in is now part of [BL-11](tickets/BL-11/ticket.md).
+
+**Shabia's view:** To add.
+
+## 13. Review locally, then deploy everything in one go: 29 December
+
+**What changed:** Shabia reviews each ticket on their own computer. Approved tickets collect on a shared branch called `working`, and go to the live site together when Shabia says to deploy. Vercel now builds only the main branch. The rules are in [AGENTS.md](../AGENTS.md#how-work-ships).
+
+**Why:** Vercel was building a preview site on every push and the live site on every merge. Shabia called that "kind of a waste of deployment space" and said "we should just do it in one go when we're ready to deploy".
+
+**How it works:** the shared branch was Claude's suggestion. Work is still pushed to GitHub, because that's how it reaches Shabia's computer and stays safe.
+
+**What worked**
+- The first two pushes after the change created no preview builds. Before it, every push did.
+
+**What didn't**
+- Too early to say. Some limits are known: there are no preview links to open on a phone, and a bigger batch makes it harder to tell which ticket caused a problem on the live site.
 
 **Shabia's view:** To add.
 

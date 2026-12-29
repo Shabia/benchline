@@ -11,7 +11,7 @@ You are acting as the UX quality gate for Optimal. Any coding agent can follow t
 1. Identify the ticket ID from the branch name (`bl-1-...` is BL-1) or the PR title.
 2. Read the ticket (Linear, or `docs/tickets/<id>/ticket.md`) and `docs/tickets/<id>/plan.md`, `user-flow.md` and `diagram.md`.
 3. Read `knowledge-base/` in full and `design-system/README.md`.
-4. Get the diff: `git diff main...HEAD` (or the PR's files with `gh api repos/{owner}/{repo}/pulls/{n}/files`).
+4. Get the diff: `git diff origin/working...HEAD` (or the PR's files with `gh api repos/{owner}/{repo}/pulls/{n}/files`).
 
 ## 2. Check each area
 Mark each item **Pass**, **Fail** or **N/A**, with evidence. A Fail needs a concrete fix.
