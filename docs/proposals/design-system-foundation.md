@@ -31,7 +31,7 @@ Storybook isn't obsolete. [Version 11](https://storybook.js.org/blog/storybook-1
 | Showing every state | Most, not all | Yes |
 | Accessibility check | None yet, apart from colour contrast | Built in, but only when someone opens it. Ours isn't set up to run by itself |
 | Helping AI agents | They read the README and the components | Has its own tools for this. Storybook's [own tests](https://storybook.js.org/blog/storybook-11/) found about 4% reuse mistakes with it and 8% without |
-| Upkeep | One section for each component | A second set of examples, and five extra packages |
+| Upkeep | One section for each component | A second set of examples, and six extra packages |
 
 **What we would lose:** seeing each component alone in every state, and the built-in accessibility check. So the page needs these first:
 
