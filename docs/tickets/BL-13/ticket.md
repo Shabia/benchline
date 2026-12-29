@@ -24,6 +24,7 @@ As a **patient** with a new problem, I want to describe it in my own words and a
 8. If something sounds urgent, the agent stops the questions and shows how to get help now.
 9. There are designs for an unreadable upload, microphone or camera access refused, no connection, and an agent that doesn't understand.
 10. Everything works by keyboard and screen reader. Voice notes have a transcript, and new messages are announced (A24).
+11. The patient can come back to the chat to add an appointment date or the outcome of an appointment (BL-14).
 
 ## Out of scope
 - A native iPhone or Android app. This is a mobile web view.
@@ -39,4 +40,4 @@ As a **patient** with a new problem, I want to describe it in my own words and a
 - **Scripted or real AI?** Claude suggests a scripted conversation first. It needs no backend, costs nothing to run on the public site and always demonstrates the same way. A real model can follow in its own ticket.
 
 ## Decided
-- **How far the agent can go:** it suggests a next step and a clinician confirms it (Shabia, 29 December 2026). Details are in BL-14.
+- **How far the agent can go:** it suggests seeing a doctor. The doctor confirms at the appointment, if the patient gets one (Shabia, 29 December 2026). Details are in BL-14.

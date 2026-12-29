@@ -5,42 +5,53 @@
 **Related:** BL-13 (patient app), BL-14 (pathways)
 
 ## Goal
-Let a clinician see which patients need attention, open one, and understand their situation quickly: what they reported, what their data shows and what happens next.
+Help a doctor understand a patient's situation quickly at an appointment: what they reported, what their data shows and what has happened so far.
 
 ## What Shabia said (29 December 2026)
 > we have a clinician UI, clinician view, patient profile. [...] They need to put some stuff in there. [...] I'm not sure exactly what to do here
 
-## Suggested scope
-Shabia asked for the view but wasn't sure what goes in it. Everything in this section is Claude's suggestion.
+> the clinician is the doctor. [...] the doctor is only reached if the patient has managed to get an appointment
 
-**Patient list**
-- Each patient's name, open pathways, what they are waiting for and when they last sent something.
-- Patients waiting for the clinician come first.
+## What this changes
+The first version of this ticket had a list of patients waiting for a clinician to confirm the agent's suggestions. That no longer fits: the doctor isn't involved until there is an appointment, and the practice decides who gets one.
 
-**Patient profile**
-1. **Summary:** a short account of what is going on, with links to where each statement came from.
-2. **Open pathways:** each issue, its current step and whether there is a referral.
+## Decision needed first
+What is the clinician view for?
+
+1. **A patient profile shared for the appointment (Claude's recommendation).** The patient shares it, and the doctor opens it before or during the visit. It is close to the invited viewer the knowledge base already has.
+2. **A full clinician app.** The doctor's practice uses Optimal, with a list of its own patients and their upcoming appointments. This is a second product for a new kind of customer.
+3. **No clinician view for now.** The patient shows their summary on their own phone.
+
+## Suggested scope for option 1
+Everything in this section is Claude's suggestion.
+
+1. **Reason for the visit:** the issue in the patient's own words, and why the agent suggested a doctor.
+2. **Pathway so far:** what happened and when, including earlier appointments and referrals.
 3. **Biomarkers:** results that need attention first, reusing the existing list and detail pages.
 4. **Shared by the patient:** photos, voice notes with transcripts, and documents, by date.
-5. **Next step:** the clinician confirms or changes the suggested next step and gives a reason.
+5. **Outcome:** the patient records it (BL-14). Letting the doctor add it here would be more reliable, but viewers are read only today.
 
-## Acceptance criteria
-1. A clinician can go from the patient list to a profile, and from there to any pathway or biomarker.
-2. AI-written text is labelled, and shows what it was based on.
-3. A clinician can confirm or change a pathway's next step. The change is recorded with who, when and why.
-4. The mock data has several invented patients, including one with an eye problem and one with eczema.
-5. There are designs for no patients, no open pathways and a patient with no recent data.
-6. It is designed for a laptop first and still works at 320px (A28).
+## Acceptance criteria for option 1
+1. The patient chooses to share a profile, sees exactly what is included, and can stop sharing.
+2. The doctor can read the reason for the visit and the pathway so far without scrolling on a laptop.
+3. AI-written text is labelled, and shows what it was based on.
+4. Results the patient edited are marked.
+5. Opening a shared profile is recorded.
+6. The mock data has an eye problem and an eczema example.
+7. There are designs for an expired or stopped share, and a patient with no recent data.
+8. It is designed for a laptop first and still works at 320px (A28).
 
 ## Out of scope
 - Booking, prescribing, messaging and real sign-in.
 
 ## What has to change in the knowledge base first
-- **personas.md:** Optimal is described as "for one person and their own data". Dr Nair is an invited, read-only viewer. This ticket needs a clinician who looks after several patients.
-- **object-model.md:** add a Clinician role, what it can do, and its link to patients.
-- **information-architecture.md:** add the patient list and patient profile.
-- **privacy-and-data.md:** say how a patient agrees to a clinician seeing their data.
+For option 1:
+- **personas.md:** Dr Nair, the invited viewer, becomes a doctor seeing the patient at an appointment.
+- **object-model.md:** let a share include pathways, photos, voice notes and documents. Decide whether a viewer can add an outcome.
+- **information-architecture.md:** add the shared patient profile.
+
+Option 2 also needs a Clinician role, a practice, and rules for how patients agree to it.
 
 ## Open questions
 - Which of the suggested sections matter most, and is anything missing?
-- Clinicians usually identify patients by date of birth, but Optimal never stores it. Claude suggests keeping that rule and using an invented patient number.
+- Doctors usually identify patients by date of birth, but Optimal never stores it. Claude suggests keeping that rule.
