@@ -27,12 +27,14 @@ This is separate from BL-13 because the patient app and the clinician view both 
 ## Suggested steps
 Claude's suggestion, to be agreed before building: **Reported**, **Gathering information**, **With a clinician**, **Next step agreed**, **Closed**. A referral is recorded separately: **No referral**, **Referral requested** or **Referred**.
 
-## Decision needed first
-Who decides whether a patient needs to see a doctor? The knowledge base rules out diagnosis and medical advice today, so this has to change on purpose. Whatever Shabia chooses, urgent signs such as sudden loss of sight always lead straight to "get help now".
+## Decision: who decides whether a patient needs to see a doctor
+**The agent suggests, a clinician confirms.** Chosen by Shabia on 29 December 2026.
 
-1. **The agent suggests, a clinician confirms (Claude's recommendation).** The agent suggests a next step from fixed, written rules. The patient sees it as a suggestion until a clinician confirms it.
-2. **The agent decides.** The patient gets an answer straight away with no clinician involved. This is the furthest from the current rules and the hardest to justify as safe.
-3. **Only the clinician decides.** The agent collects and summarises. This is the closest to the current rules, but the patient waits for an answer.
+- The agent suggests a next step from fixed, written rules.
+- The patient sees it straight away, marked as a suggestion until a clinician confirms it.
+- Urgent signs such as sudden loss of sight always lead straight to "get help now", without waiting for a clinician.
+
+Not chosen: the agent deciding alone, or the patient waiting until a clinician decides.
 
 ## Out of scope
 - Booking appointments and sending real referrals.

@@ -37,4 +37,6 @@ As a **patient** with a new problem, I want to describe it in my own words and a
 
 ## Open questions
 - **Scripted or real AI?** Claude suggests a scripted conversation first. It needs no backend, costs nothing to run on the public site and always demonstrates the same way. A real model can follow in its own ticket.
-- **How far can the agent go?** See the decision in BL-14.
+
+## Decided
+- **How far the agent can go:** it suggests a next step and a clinician confirms it (Shabia, 29 December 2026). Details are in BL-14.
