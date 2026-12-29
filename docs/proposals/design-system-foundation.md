@@ -16,7 +16,7 @@
 | --- | --- |
 | Do we need Storybook? | No, not for this project. Use the page, and remove Storybook once the page shows every state and has its own accessibility check. |
 | Is Tailwind the right base? | Yes, keep it. |
-| Where do ready-made elements come from? | shadcn/ui, for the controls we don't have yet. Restyle them with our colours. |
+| Where do ready-made elements come from? | shadcn/ui, restyled with our colours. Claude first suggested it only for the controls we don't have yet. Shabia chose to use it wherever it has the component. |
 | How do we keep colours concise? | Write each colour down once, give it named jobs, and add one only for a new job. About 20 colours could replace today's 51. |
 | "UI kit" or "design system"? | "Design system". The folder already has that name. |
 
@@ -57,8 +57,8 @@ Dropping Tailwind would mean choosing a different library, such as Material UI, 
 
 The remaining choice is how much of shadcn/ui to use:
 
-- **Skin all of it:** replace our own buttons, cards, tables and dialogs with shadcn/ui's, in our colours. We get one consistent set, but we redo parts that already work.
-- **Fill the gaps** (Claude's recommendation): keep our 11 components and add shadcn/ui only for what we don't have. That is less work now, but the kit has two origins to keep consistent.
+- **Skin all of it** (Shabia's choice): replace our own buttons, cards, tables and dialogs with shadcn/ui's, in our colours. We get one consistent set, but we redo parts that already work.
+- **Fill the gaps** (Claude's suggestion, not chosen): keep our 11 components and add shadcn/ui only for what we don't have. That is less work now, but the kit has two origins to keep consistent.
 
 ## The options for ready-made elements
 
@@ -71,7 +71,14 @@ The remaining choice is how much of shadcn/ui to use:
 
 Chakra UI and Mantine are also full sets. Claude didn't compare them in detail.
 
-**How we would use shadcn/ui:** keep our 11 components, and copy in one element at a time when a ticket needs it. The first would probably be the dropdown and text area, which PR 12 lists as gaps. Each one uses our colours and not shadcn/ui's, which come as [31 colour names](https://ui.shadcn.com/docs/theming) of their own.
+**How we will use shadcn/ui:** the kit has two sections, as Shabia decided. The sorting below is Claude's, from [shadcn/ui's component list](https://ui.shadcn.com/docs/components).
+
+| Section | What goes in it | From what we have today |
+| --- | --- | --- |
+| **Standard components** | shadcn/ui's, in our colours, corners and type | Button, Card, Table, Dialog, empty state and Toast are replaced. Dropdown and text area are added |
+| **Optimal components** | Our own designs, for problems shadcn/ui doesn't solve | State badge (built on shadcn/ui's Badge), Stepper, glass panel, DNA artwork, category drawings, range bar, trend chart, contribution bar, and the small pieces that show values, trends and edits |
+
+shadcn/ui also has a chart component. Ours stays for now, because it shows the reference and optimal ranges. Other shadcn/ui components are copied in when a screen needs them, so the kit stays concise. They use our colours and not shadcn/ui's, which come as [31 colour names](https://ui.shadcn.com/docs/theming) of their own.
 
 ## Keeping it concise
 
@@ -113,7 +120,7 @@ Fewer colours also make the dark theme simpler, because each colour needs only o
 2. Fix the colours and write the rules into the design system README (BL-17).
 3. Add the missing states and the accessibility check, then remove Storybook. This also changes accessibility.md, AGENTS.md and the BL-11 acceptance criteria, which mention it.
 4. Go back to the dark theme (BL-11).
-5. Add shadcn/ui elements as tickets need them.
+5. Replace our standard components with skinned shadcn/ui ones, and split the page into the two sections. Every screen that uses them is checked again, including accessibility.
 
 ## Discussion
 
@@ -127,16 +134,19 @@ Shabia asked for a note that this is a discussion, and that they are "not taking
 
 **How it was settled:** Claude explained that skinning shadcn/ui is done through Tailwind, so there is one system to look after. The alternative was a library that doesn't use Tailwind, which would mean restyling the existing screens. Shabia replied: "Okay, yeah, that's fine. Go ahead."
 
+**Shabia then chose the structure,** going against Claude's suggestion to keep our own components and only fill the gaps:
+
+> I think we should just skin whatever's in [shadcn/ui], and then we have like our own components. So a section for our uniquely designed components that solves our own problems. That's [shadcn/ui] doesn't have.
+
 ## Decision
 
 Agreed by Shabia on 29 December 2026:
 
 - A design system page in the app, in place of Storybook. Storybook goes once the page shows every state and has its own accessibility check.
-- Tailwind stays, with shadcn/ui for ready-made elements in our own colours.
+- Tailwind stays, because shadcn/ui is made with it.
+- If shadcn/ui has a component, we use it in our own skin.
+- Our own components have a separate section, for problems shadcn/ui doesn't solve.
 
-Shabia's reply was to the Tailwind explanation. Claude read it as agreeing to the whole recommendation.
+Shabia agreed to the first two by replying to the Tailwind explanation, which didn't mention Storybook. Claude read the reply as covering the whole recommendation. The last two are Shabia's own decision.
 
-Still open:
-
-- **How much of shadcn/ui to use.** Claude is going ahead with filling the gaps, and Shabia can still choose to skin all of it.
-- **The final colours.** Shabia chooses these in BL-17.
+Still open: the final colours, which Shabia chooses in BL-17.

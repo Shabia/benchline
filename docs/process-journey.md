@@ -4,7 +4,7 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 
 **How to read it:** the reasons come from what Shabia said at the time. Where Claude worked a reason out instead, it says so. "What worked" and "What didn't" list things that happened. Shabia's opinion has its own line, marked "To add" where they haven't given one.
 
-**Decided 29 December:** a design system page replaces Storybook, and the kit is built on Tailwind and shadcn/ui. Shabia agreed after questioning why Tailwind was needed. [Read the options, discussion and decision](proposals/design-system-foundation.md).
+**Decided 29 December:** a design system page replaces Storybook, and the kit has two sections: shadcn/ui's components in our own skin, and Optimal's own components. Shabia questioned why Tailwind was needed, then chose this structure over Claude's suggestion. [Read the options, discussion and decision](proposals/design-system-foundation.md).
 
 ## At a glance
 
