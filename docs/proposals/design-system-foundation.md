@@ -1,6 +1,6 @@
 # Design system foundation
 
-**Status: under discussion.** Shabia asked for this research on 29 December 2026. Claude's recommendations are below, and nothing here has been decided or built.
+**Status: under discussion.** Shabia asked for this research on 29 December 2026. Shabia is discussing Claude's recommendations and hasn't accepted them, because the reason for keeping Tailwind wasn't clear (see [Discussion so far](#discussion-so-far)). Nothing here has been decided or built.
 
 ## What Shabia asked
 
@@ -48,6 +48,17 @@ The large set of ready-made elements is separate:
 
 - **Tailwind Plus** is Tailwind's own paid set. It [closed to new customers](https://tailwindcss.com/blog/tailwind-is-joining-shopify) in September 2026, when the Tailwind team joined Shopify. Tailwind itself stays free and open source.
 - **shadcn/ui** is a free set built on Tailwind. Its code is copied into our project, so we own it and can restyle it.
+
+### If we use shadcn/ui, why keep Tailwind?
+
+Because shadcn/ui is made with Tailwind. Tailwind is [part of installing it](https://ui.shadcn.com/docs/installation/manual), and its buttons and menus are written in Tailwind's class names. Skinning shadcn/ui means changing the colours, corners and type that Tailwind reads. So this is one choice, not two: choosing shadcn/ui includes Tailwind.
+
+Dropping Tailwind would mean choosing a different library, such as Material UI, or Base UI with our own styling. We would also have to restyle every screen and component we have, because they use Tailwind too.
+
+The choice that is open is how much of shadcn/ui to use:
+
+- **Skin all of it:** replace our own buttons, cards, tables and dialogs with shadcn/ui's, in our colours. We get one consistent set, but we redo parts that already work.
+- **Fill the gaps** (Claude's recommendation): keep our 11 components and add shadcn/ui only for what we don't have. That is less work now, but the kit has two origins to keep consistent.
 
 ## The options for ready-made elements
 
@@ -103,6 +114,16 @@ Fewer colours also make the dark theme simpler, because each colour needs only o
 3. Add the missing states and the accessibility check, then remove Storybook. This also changes accessibility.md, AGENTS.md and the BL-11 acceptance criteria, which mention it.
 4. Go back to the dark theme (BL-11).
 5. Add shadcn/ui elements as tickets need them.
+
+## Discussion so far
+
+**29 December, Shabia questioned keeping Tailwind:**
+
+> If we're using [shadcn/ui], why are we keeping Tailwind? We can just skin that. What's the justification here?
+
+Shabia asked for a note that this is a discussion, and that they are "not taking your opinion right now because of this reason".
+
+**What this showed:** Claude's first version listed Tailwind and shadcn/ui as separate recommendations and didn't explain that one is built on the other. That explanation is [now above](#if-we-use-shadcnui-why-keep-tailwind). Shabia hasn't responded to it yet.
 
 ## Decision
 

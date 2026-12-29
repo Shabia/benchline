@@ -4,7 +4,7 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 
 **How to read it:** the reasons come from what Shabia said at the time. Where Claude worked a reason out instead, it says so. "What worked" and "What didn't" list things that happened. Shabia's opinion has its own line, marked "To add" where they haven't given one.
 
-**Being discussed now:** [what our design system should be built on](proposals/design-system-foundation.md), started 29 December. It becomes an entry here once Shabia decides.
+**Being discussed now:** [what our design system should be built on](proposals/design-system-foundation.md), started 29 December. Shabia hasn't accepted Claude's recommendation, and has questioned why Tailwind is needed. It becomes an entry here once Shabia decides.
 
 ## At a glance
 
