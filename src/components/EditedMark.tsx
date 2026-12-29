@@ -18,7 +18,7 @@ export function EditedMark({ result, unit, unitSpoken, editor }: {
   if (result.originalValue === undefined || !result.editedAt) return null;
   return (
     <details className="group">
-      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1 text-xs font-medium text-fg-link underline underline-offset-2 hover:text-brand-hover [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1 text-xs font-medium text-fg-primary underline underline-offset-2 hover:text-brand-dark [&::-webkit-details-marker]:hidden">
         Edited
         <span className="sr-only">, show the original value for {formatDate(result.takenAt)}</span>
         <ChevronDownIcon className="group-open:rotate-180" />

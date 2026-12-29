@@ -44,10 +44,10 @@ import type { Category } from "@/lib/types";
 import { biomarkers } from "@/mocks/biomarkers";
 import { person } from "@/mocks/person";
 import { measurements } from "@/mocks/results";
-import { colourGroups, contrastChecks, tones, type Colour, type ContrastCheck, type Tone } from "./foundations";
+import { colourCount, colourGroups, colourRules, contrastChecks, type Colour, type ContrastCheck } from "./foundations";
 import { DialogExample, ToastExamples } from "./Interactive";
 
-export const metadata: Metadata = { title: "UI kit" };
+export const metadata: Metadata = { title: "Design system" };
 
 // Typed by the token file, so adding a size or shape there without showing it here fails the type check.
 const typeSamples: Record<keyof typeof tokens.font.size, { className: string; use: string; sample: string }> = {
@@ -76,7 +76,7 @@ const shadows: Record<keyof typeof tokens.shadow, { className: string; use: stri
   glass: { className: "shadow-glass", use: "Glass" },
 };
 
-const linkClass = "inline-flex min-h-6 items-center text-fg-link underline underline-offset-2 hover:text-brand-hover";
+const linkClass = "inline-flex min-h-6 items-center text-fg-primary underline underline-offset-2 hover:text-brand-dark";
 
 const sourceStates: SourceStatus[] = ["synced", "stale", "failed"];
 const allRows = toRows(biomarkers, measurements, person.sex);
@@ -135,30 +135,30 @@ const steps = (second: "current" | "error") => [
   { id: "confirm", label: "Confirm", state: "upcoming" as const },
 ];
 
-export default function UiKitPage() {
+export default function DesignSystemPage() {
   return (
     <>
       <AppHeader person={person} />
       <main id="main" className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 pt-8 pb-16 lg:px-10">
-        <h1 className="text-display font-regular">Optimal UI kit</h1>
+        <h1 className="text-display font-regular">Optimal design system</h1>
+
+        <Section title="Colour rules" note={`Optimal uses ${colourCount} colours. The build stops if a new one looks like another, isn't used, or skips this list.`}>
+          <ol className="flex max-w-3xl list-decimal flex-col gap-1 pl-5">
+            {colourRules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ol>
+        </Section>
 
         {colourGroups.map((group) => (
           <Section key={group.title} title={group.title} note={group.note}>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className={`grid grid-cols-2 gap-x-4 gap-y-6 ${group.colours.length === 6 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
               {group.colours.map((c) => (
-                <Swatch key={c.token} colour={c} />
+                <Swatch key={c.name} colour={c} />
               ))}
             </ul>
           </Section>
         ))}
-
-        <Section title="Colour for states" note="Text, background and edge. A state always has an icon and words as well.">
-          <ul className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {tones.map((t) => (
-              <ToneSwatch key={t.token} tone={t} />
-            ))}
-          </ul>
-        </Section>
 
         <Section
           title="Contrast"
@@ -190,7 +190,7 @@ export default function UiKitPage() {
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {Object.entries(corners).map(([key, { className, use }]) => (
                 <li key={key} className="flex flex-col gap-2 text-sm">
-                  <span className={`h-16 border border-line-strong bg-surface-raised ${className}`} />
+                  <span className={`h-16 border border-line-default bg-surface-raised ${className}`} />
                   {use}
                 </li>
               ))}
@@ -248,7 +248,7 @@ export default function UiKitPage() {
                 </Button>
               }
             >
-              <p className="text-sm text-fg-secondary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>
+              <p className="text-sm text-fg-primary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>
             </Card>
           </Section>
 
@@ -402,7 +402,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
     <section className="flex min-w-0 flex-col gap-4">
       <div>
         <h2 className="text-xl font-medium">{title}</h2>
-        {note && <p className="max-w-3xl text-sm text-fg-secondary">{note}</p>}
+        {note && <p className="max-w-3xl text-sm text-fg-primary">{note}</p>}
       </div>
       {children}
     </section>
@@ -414,45 +414,26 @@ const Row = ({ children }: { children: ReactNode }) => <div className="flex flex
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-medium text-fg-secondary">{label}</h3>
+      <h3 className="text-sm font-medium text-fg-primary">{label}</h3>
       {children}
     </div>
   );
 }
 
 /** The colour is an SVG fill, read from the token file, so there is no inline style or hard-coded value. */
-function Swatch({ colour: { name, value, use } }: { colour: Colour }) {
-  const seeThrough = value.length > 7;
+function Swatch({ colour: { name, value, jobs } }: { colour: Colour }) {
   return (
     <li className="min-w-0 text-sm">
       <svg aria-hidden="true" className="mb-2 h-20 w-full rounded-lg border border-line-default">
-        {seeThrough && (
-          <>
-            <rect width="50%" height="100%" className="fill-art-sea" />
-            <rect x="50%" width="50%" height="100%" className="fill-art-coral" />
-          </>
-        )}
         <rect width="100%" height="100%" fill={value} />
       </svg>
-      <p className="text-base font-medium">{name}</p>
-      <p className="font-mono text-xs text-fg-muted">{value}</p>
-      <p className="text-fg-secondary">{use}</p>
-    </li>
-  );
-}
-
-function ToneSwatch({ tone: { name, use, fg, bg, border } }: { tone: Tone }) {
-  const parts = [fg, bg, border];
-  return (
-    <li className="min-w-0 text-sm">
-      <svg aria-hidden="true" className="mb-2 h-20 w-full rounded-lg border border-line-default">
-        {parts.map((value, i) => (
-          <rect key={value} x={`${(i * 100) / 3}%`} width="34%" height="100%" fill={value} />
+      <h3 className="text-base font-medium">{name}</h3>
+      <p className="mb-1 font-mono text-xs text-fg-muted">{value}</p>
+      <ul className="flex flex-col gap-1">
+        {jobs.map((job) => (
+          <li key={job}>{job}</li>
         ))}
-      </svg>
-      <p className="text-base font-medium">{name}</p>
-      <p className="font-mono text-xs text-fg-muted">{parts.join(" ")}</p>
-      <p className="text-fg-secondary">{use}</p>
+      </ul>
     </li>
   );
 }

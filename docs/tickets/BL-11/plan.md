@@ -1,5 +1,7 @@
 # BL-11 plan, part 1: the UI kit page
 
+> **Changed by [BL-17](../BL-17/plan.md):** the page is now called "Design system" and lives at `/design-system`.
+
 **Ticket:** BL-11 (Linear PLA-12) · **Branch:** `claude/project-thread-tqob8z` (the build environment fixes the name) · **Author:** agent
 
 BL-11 is too big to review in one go, so it is built in parts. This is part 1.

@@ -39,21 +39,21 @@ export function RangeBar({ value, unit, reference, optimal, outside, decimals }:
         const band = bandOn(scale, range);
         return (
           <div key={label}>
-            <p className="text-xs font-medium text-fg-secondary">{label}</p>
+            <p className="text-xs font-medium text-fg-primary">{label}</p>
             <svg className="h-11 w-full overflow-visible">
-              <rect y="6" width="100%" height="16" rx="8" className="fill-surface-sunken" />
+              <rect y="6" width="100%" height="16" rx="8" className="fill-surface-page" />
               <rect
                 x={pct(band.start)}
                 y="6"
                 width={pct(band.end - band.start)}
                 height="16"
                 rx="8"
-                className="fill-line-strong stroke-fg-muted"
+                className="fill-line-default stroke-fg-muted"
               />
               {[range.low, range.high].map(
                 (limit) =>
                   limit !== undefined && (
-                    <text key={limit} x={pct(scale(limit))} y="38" textAnchor="middle" className="fill-fg-secondary text-xs">
+                    <text key={limit} x={pct(scale(limit))} y="38" textAnchor="middle" className="fill-fg-primary text-xs">
                       {formatNumber(limit, decimals)}
                     </text>
                   ),

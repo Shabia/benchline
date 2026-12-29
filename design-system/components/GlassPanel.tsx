@@ -16,8 +16,8 @@ export function GlassPanel({ variant = "window", className, children, ...props }
     <div
       className={cn(
         "border shadow-glass backdrop-blur-glass backdrop-saturate-150",
-        variant === "window" && "rounded-2xl border-glass-edge bg-glass-panel p-2 sm:p-3",
-        variant === "card" && "rounded-xl border-glass-highlight bg-glass-card p-2",
+        variant === "window" && "rounded-2xl border-glass-edge bg-glass-fill p-2 sm:p-3",
+        variant === "card" && "rounded-xl border-surface-raised bg-glass-fill p-2",
         className,
       )}
       {...props}

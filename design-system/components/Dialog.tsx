@@ -65,7 +65,7 @@ export function Dialog({ open, onClose, title, description, children, footer, ro
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="rounded-md p-1 text-fg-muted hover:bg-surface-sunken hover:text-fg-primary"
+          className="rounded-md p-1 text-fg-muted hover:bg-surface-page hover:text-fg-primary"
         >
           <XIcon />
         </button>

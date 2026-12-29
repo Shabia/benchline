@@ -26,8 +26,8 @@ const BOTTOM = 212;
 const LABEL_GAP = 14;
 
 const bandClass = {
-  reference: { fill: "fill-surface-sunken", line: "stroke-fg-muted", dash: "4 4" },
-  optimal: { fill: "fill-brand-subtle", line: "stroke-fg-muted", dash: undefined },
+  reference: { fill: "fill-surface-page", line: "stroke-fg-muted", dash: "4 4" },
+  optimal: { fill: "fill-brand-light", line: "stroke-fg-muted", dash: undefined },
 };
 
 /**
@@ -70,7 +70,7 @@ export function TrendChart({ points, unit, reference, optimal, decimals }: Trend
       <div className="flex">
         <svg className="h-62 w-9 shrink-0">
           {limits.map((v) => (
-            <text key={v} x="28" y={y(scale(v)) + 4} textAnchor="end" className="fill-fg-secondary text-xs">
+            <text key={v} x="28" y={y(scale(v)) + 4} textAnchor="end" className="fill-fg-primary text-xs">
               {formatNumber(v, decimals)}
             </text>
           ))}
@@ -130,7 +130,7 @@ export function TrendChart({ points, unit, reference, optimal, decimals }: Trend
                     <text x={pct(xs[i])} y={crossed ? cy + 22 : cy - 13} textAnchor="middle" className="fill-fg-primary text-sm font-semibold">
                       {formatNumber(p.value, decimals)}
                     </text>
-                    <text x={pct(xs[i])} y={BOTTOM + 22} textAnchor={anchorAt(xs[i])} className="fill-fg-secondary text-xs">
+                    <text x={pct(xs[i])} y={BOTTOM + 22} textAnchor={anchorAt(xs[i])} className="fill-fg-primary text-xs">
                       {formatDate(p.takenAt)}
                     </text>
                   </>
@@ -141,14 +141,14 @@ export function TrendChart({ points, unit, reference, optimal, decimals }: Trend
         </svg>
         <svg className="hidden h-62 w-28 shrink-0 sm:block">
           {names.map((n) => (
-            <text key={n.label} x="10" y={n.y + 4} className="fill-fg-secondary text-xs">
+            <text key={n.label} x="10" y={n.y + 4} className="fill-fg-primary text-xs">
               {n.label}
             </text>
           ))}
         </svg>
       </div>
 
-      <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-secondary">
+      <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-primary">
         {bands.map((b) => (
           <li key={b.kind} className="flex items-center gap-2 sm:hidden">
             <svg className="h-3 w-5">
