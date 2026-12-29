@@ -7,12 +7,12 @@ flowchart TD
   C --> D{Does it respond?}
   D -- Dialog --> E[Open it, then close it with a button or Escape]
   E --> C
-  D -- Toast --> F[Dismiss it, then show it again]
+  D -- Toast --> F[Dismiss it, then bring it back]
   F --> C
   D -- Nothing to open --> C
   B --> G{Is a colour pair too close?}
   G -- Yes --> H[The table says Too low]
-  G -- No --> I[The table says Pass]
+  G -- No --> I[The table shows the contrast and what it needs]
   A --> J[Use the header to go to the app]
 ```
 

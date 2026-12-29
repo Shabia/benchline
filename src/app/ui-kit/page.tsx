@@ -1,0 +1,458 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  Button,
+  Card,
+  CategoryIcon,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  HelixMark,
+  StatusBadge,
+  Stepper,
+  Table,
+  type BiomarkerStatus,
+  type SourceStatus,
+  type TableColumn,
+} from "@ds/components";
+import { ArrowUpIcon } from "@ds/components/icons";
+import tokens from "@ds/tokens/tokens.json";
+import { AppHeader } from "@/components/AppHeader";
+import { ContributionBar } from "@/components/ContributionBar";
+import { EditedMark } from "@/components/EditedMark";
+import { RangeBar } from "@/components/RangeBar";
+import { TrendChart } from "@/components/TrendChart";
+import { TrendText } from "@/components/TrendText";
+import { Value } from "@/components/Value";
+import {
+  badgeStatus,
+  categoryLabels,
+  decimalsFor,
+  resolveRange,
+  resultsFor,
+  sortByPriority,
+  stateLabels,
+  statePriority,
+  toRows,
+  valueState,
+  type BiomarkerRow,
+} from "@/lib/biomarkers";
+import { formatContrast } from "@/lib/contrast";
+import { formatDate, formatRange, formatYears } from "@/lib/format";
+import type { Category } from "@/lib/types";
+import { biomarkers } from "@/mocks/biomarkers";
+import { person } from "@/mocks/person";
+import { measurements } from "@/mocks/results";
+import { colourGroups, contrastChecks, tones, type Colour, type ContrastCheck, type Tone } from "./foundations";
+import { DialogExample, ToastExamples } from "./Interactive";
+
+export const metadata: Metadata = { title: "UI kit" };
+
+// Typed by the token file, so adding a size or shape there without showing it here fails the type check.
+const typeSamples: Record<keyof typeof tokens.font.size, { className: string; use: string; sample: string }> = {
+  display: { className: "text-display", use: "Page headline", sample: "Your biomarkers" },
+  "3xl": { className: "text-3xl", use: "Large counts", sample: "18 biomarkers" },
+  "2xl": { className: "text-2xl font-semibold", use: "Product name", sample: "Optimal" },
+  xl: { className: "font-serif text-xl", use: "The line under a headline", sample: "Estimated from 9 blood markers" },
+  lg: { className: "text-lg font-semibold", use: "Dialog title", sample: "Edit this result?" },
+  base: { className: "text-base", use: "Main text", sample: "Glycated haemoglobin shows your average blood sugar" },
+  sm: { className: "text-sm", use: "Tables and details", sample: "Calculated on 3 Dec 2026" },
+  xs: { className: "font-mono text-xs font-medium", use: "Table headings and small labels", sample: "Latest result" },
+};
+const typeOrder = Object.keys(typeSamples) as (keyof typeof typeSamples)[];
+
+const corners: Record<keyof typeof tokens.radius, { className: string; use: string }> = {
+  sm: { className: "rounded-sm", use: "Not used yet" },
+  md: { className: "rounded-md", use: "Small drawings" },
+  lg: { className: "rounded-lg", use: "Cards" },
+  xl: { className: "rounded-xl", use: "Glass cards" },
+  "2xl": { className: "rounded-2xl", use: "The glass window" },
+  full: { className: "rounded-full", use: "Buttons and badges" },
+};
+const shadows: Record<keyof typeof tokens.shadow, { className: string; use: string }> = {
+  raised: { className: "shadow-raised", use: "Cards" },
+  overlay: { className: "shadow-overlay", use: "Dialogs and toasts" },
+  glass: { className: "shadow-glass", use: "Glass" },
+};
+
+const linkClass = "inline-flex min-h-6 items-center text-fg-link underline underline-offset-2 hover:text-brand-hover";
+
+const sourceStates: SourceStatus[] = ["synced", "stale", "failed"];
+const allRows = toRows(biomarkers, measurements, person.sex);
+const rowFor = (id: string) => allRows.find((r) => r.biomarker.id === id)!;
+/** One example of each state that the demo data has, most attention first. */
+const tableRows = statePriority.flatMap((s) => sortByPriority(allRows).find((r) => r.state === s && r.latest) ?? []);
+
+// LDL cholesterol has a trend, a result outside its range and an edited value.
+const { biomarker: ldl, latest: ldlLatest, trend: ldlTrend } = rowFor("ldl");
+const ldlResults = resultsFor("ldl", measurements);
+const ldlReference = resolveRange(ldl.referenceRange, person.sex)!;
+const ldlOptimal = resolveRange(ldl.optimalRange, person.sex);
+const ldlDecimals = decimalsFor([ldlReference, ldlOptimal], ldlResults);
+const ldlUnits = { unit: ldl.unit, unitSpoken: ldl.unitSpoken, decimals: ldlDecimals };
+const isOutside = (value: number) => ["above_range", "below_range"].includes(valueState(ldl, value, person.sex));
+
+const bars = [
+  { name: "Example marker A", years: -2.7 },
+  { name: "Example marker B", years: 1.2 },
+];
+
+const biomarkerColumns: TableColumn<BiomarkerRow>[] = [
+  { key: "name", header: "Biomarker", isRowHeader: true, cell: ({ biomarker: b }) => <Link href={`/biomarkers/${b.id}`} className={linkClass}>{b.shortName}</Link> },
+  {
+    key: "value",
+    header: "Latest result",
+    cell: ({ biomarker: b, latest }) => latest && <Value value={latest.value} unit={b.unit} unitSpoken={b.unitSpoken} />,
+  },
+  { key: "state", header: "State", cell: (r) => <StatusBadge status={badgeStatus(r.state)} label={stateLabels[r.state]} /> },
+  {
+    key: "date",
+    header: "Date",
+    cell: ({ latest }) => latest && <span className="whitespace-nowrap">{formatDate(latest.takenAt)}</span>,
+  },
+];
+
+const contrastColumns: TableColumn<ContrastCheck>[] = [
+  { key: "use", header: "Used for", isRowHeader: true, cell: (c) => c.use },
+  {
+    key: "lowest",
+    header: "Lowest",
+    cell: (c) => (
+      <>
+        {formatContrast(c.lowest)}
+        {c.lowest < c.needs && <strong className="block font-semibold text-status-danger-fg">Too low</strong>}
+      </>
+    ),
+  },
+  { key: "needs", header: "Needs", cell: (c) => formatContrast(c.needs) },
+];
+
+const steps = (second: "current" | "error") => [
+  { id: "upload", label: "Upload or enter", state: "complete" as const },
+  { id: "match", label: "Match to biomarkers", state: second },
+  { id: "review", label: "Review", state: "upcoming" as const },
+  { id: "confirm", label: "Confirm", state: "upcoming" as const },
+];
+
+export default function UiKitPage() {
+  return (
+    <>
+      <AppHeader person={person} />
+      <main id="main" className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 pt-8 pb-16 lg:px-10">
+        <h1 className="text-display font-regular">Optimal UI kit</h1>
+
+        {colourGroups.map((group) => (
+          <Section key={group.title} title={group.title} note={group.note}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+              {group.colours.map((c) => (
+                <Swatch key={c.token} colour={c} />
+              ))}
+            </ul>
+          </Section>
+        ))}
+
+        <Section title="Colour for states" note="Text, background and edge. A state always has an icon and words as well.">
+          <ul className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {tones.map((t) => (
+              <ToneSwatch key={t.token} tone={t} />
+            ))}
+          </ul>
+        </Section>
+
+        <Section
+          title="Contrast"
+          note="The lowest contrast for each use, worked out from the colours above. Text on glass isn't listed, because it depends on the artwork behind it."
+        >
+          <Table
+            className="max-w-3xl"
+            caption="Contrast of each colour pair"
+            captionHidden
+            columns={contrastColumns}
+            rows={contrastChecks}
+            rowKey={(c) => c.use}
+          />
+        </Section>
+
+        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+          <Section title="Type">
+            <dl className="flex flex-col gap-4">
+              {typeOrder.map((size) => (
+                <div key={size} className="flex flex-col-reverse">
+                  <dt className="text-xs text-fg-muted">{typeSamples[size].use}</dt>
+                  <dd className={typeSamples[size].className}>{typeSamples[size].sample}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+
+          <Section title="Corners and shadows">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {Object.entries(corners).map(([key, { className, use }]) => (
+                <li key={key} className="flex flex-col gap-2 text-sm">
+                  <span className={`h-16 border border-line-strong bg-surface-raised ${className}`} />
+                  {use}
+                </li>
+              ))}
+              {Object.entries(shadows).map(([key, { className, use }]) => (
+                <li key={key} className="flex flex-col gap-2 text-sm">
+                  <span className={`h-16 rounded-lg bg-surface-raised ${className}`} />
+                  Shadow: {use.toLowerCase()}
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section title="Buttons">
+            <Row>
+              <Button>Add results</Button>
+              <Button variant="secondary">Export data</Button>
+              <Button variant="ghost">See how this is calculated</Button>
+              <Button variant="danger">Revoke access</Button>
+            </Row>
+            <Row>
+              <Button icon={<ArrowUpIcon />}>Upload lab report</Button>
+              <Button loading>Saving results</Button>
+              <Button disabled>Save edit</Button>
+              <Button variant="secondary" size="sm">
+                Clear filters
+              </Button>
+            </Row>
+          </Section>
+
+          <Section title="States">
+            <Labelled label="Biomarkers">
+              <Row>
+                {statePriority.map((s: BiomarkerStatus) => (
+                  <StatusBadge key={s} status={s} />
+                ))}
+              </Row>
+            </Labelled>
+            <Labelled label="Sources">
+              <Row>
+                {sourceStates.map((s) => (
+                  <StatusBadge key={s} status={s} />
+                ))}
+              </Row>
+            </Labelled>
+          </Section>
+
+          <Section title="Cards">
+            <Card
+              headingLevel={3}
+              title="Biological age estimate"
+              description="Calculated on 3 Dec 2026 from 9 blood markers"
+              actions={
+                <Button variant="ghost" size="sm">
+                  See what drove it
+                </Button>
+              }
+            >
+              <p className="text-sm text-fg-secondary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>
+            </Card>
+          </Section>
+
+          <Section title="Empty states">
+            <Card>
+              <EmptyState
+                title="No biomarkers match these filters"
+                description="Try another category or clear the state filter."
+                action={<Button variant="secondary">Clear filters</Button>}
+              />
+            </Card>
+          </Section>
+
+          <Section title="Steps">
+            <Stepper label="Example of steps in progress" steps={steps("current")} />
+            <Stepper label="Example of a step with a problem" steps={steps("error")} />
+          </Section>
+
+          <Section title="Dialogs">
+            <Row>
+              <DialogExample />
+            </Row>
+          </Section>
+
+          <Section title="Messages">
+            <ToastExamples />
+          </Section>
+
+          <Section title="Product mark and category drawings">
+            <HelixMark />
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {(Object.keys(categoryLabels) as Category[]).map((c) => (
+                <li key={c} className="flex items-center gap-3 text-sm">
+                  <CategoryIcon category={c} />
+                  {categoryLabels[c]}
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+
+        <Section title="Tables">
+          <Table
+            caption="Example biomarkers"
+            columns={biomarkerColumns}
+            rows={tableRows}
+            rowKey={(r) => r.biomarker.id}
+          />
+        </Section>
+
+        <Section title="Glass and artwork">
+          <div className="relative overflow-hidden rounded-xl p-6 sm:p-10">
+            <HelixArt variant="band" />
+            <div className="relative grid gap-6 lg:grid-cols-2">
+              <GlassPanel>
+                <p className="rounded-xl bg-surface-raised p-4">Glass window. One on each page, with results on solid white inside it.</p>
+              </GlassPanel>
+              <GlassPanel variant="card">
+                <p className="p-4">Glass card. Sits on artwork inside the window, and holds only a few words.</p>
+              </GlassPanel>
+            </div>
+          </div>
+        </Section>
+
+        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+          <Section title="Results and trends">
+            <Labelled label="Result, edited by hand">
+              {ldlLatest && (
+                <div>
+                  <Value value={ldlLatest.value} {...ldlUnits} /> on {formatDate(ldlLatest.takenAt)}
+                  <EditedMark result={ldlLatest} unit={ldl.unit} unitSpoken={ldl.unitSpoken} editor={person.displayName} />
+                </div>
+              )}
+            </Labelled>
+            <Labelled label="Trend">
+              <TrendText trend={ldlTrend} />
+            </Labelled>
+          </Section>
+
+          <Section title="Contribution bars">
+            <Card>
+              <dl className="flex flex-col gap-3 text-sm">
+                {bars.map(({ name, years }) => (
+                  <div key={name}>
+                    <dt className="font-medium">{name}</dt>
+                    <dd>
+                      {years > 0 ? "Adds" : "Subtracts"} {formatYears(Math.abs(years))}
+                      <ContributionBar years={years} max={2.7} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Card>
+          </Section>
+
+          <Section title="Range bar">
+            <Card>
+              {ldlLatest && (
+                <p className="mb-4 text-sm">
+                  LDL cholesterol was <Value value={ldlLatest.value} {...ldlUnits} /> on {formatDate(ldlLatest.takenAt)}. Reference range{" "}
+                  {formatRange(ldlReference, ldlDecimals)}
+                  {ldlOptimal && `, optimal range ${formatRange(ldlOptimal, ldlDecimals)}`}.
+                </p>
+              )}
+              <RangeBar
+                value={ldlLatest?.value}
+                unit={ldl.unit}
+                reference={ldlReference}
+                optimal={ldlOptimal}
+                outside={ldlLatest ? isOutside(ldlLatest.value) : false}
+                decimals={ldlDecimals}
+              />
+            </Card>
+          </Section>
+
+          <Section title="Trend chart">
+            <Card>
+              <p className="mb-4 text-sm">
+                LDL cholesterol:{" "}
+                {[...ldlResults].reverse().map((m, i) => (
+                  <span key={m.id}>
+                    {i > 0 && ", then "}
+                    <Value value={m.value} {...ldlUnits} /> on {formatDate(m.takenAt)}
+                  </span>
+                ))}
+                .
+              </p>
+              <TrendChart
+                points={[...ldlResults].reverse().map((m) => ({
+                  id: m.id,
+                  value: m.value,
+                  takenAt: m.takenAt,
+                  outside: isOutside(m.value),
+                  edited: m.originalValue !== undefined,
+                }))}
+                unit={ldl.unit}
+                reference={ldlReference}
+                optimal={ldlOptimal}
+                decimals={ldlDecimals}
+              />
+            </Card>
+          </Section>
+        </div>
+      </main>
+    </>
+  );
+}
+
+function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-4">
+      <div>
+        <h2 className="text-xl font-medium">{title}</h2>
+        {note && <p className="max-w-3xl text-sm text-fg-secondary">{note}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-3">{children}</div>;
+
+function Labelled({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="text-sm font-medium text-fg-secondary">{label}</h3>
+      {children}
+    </div>
+  );
+}
+
+/** The colour is an SVG fill, read from the token file, so there is no inline style or hard-coded value. */
+function Swatch({ colour: { name, value, use } }: { colour: Colour }) {
+  const seeThrough = value.length > 7;
+  return (
+    <li className="min-w-0 text-sm">
+      <svg aria-hidden="true" className="mb-2 h-20 w-full rounded-lg border border-line-default">
+        {seeThrough && (
+          <>
+            <rect width="50%" height="100%" className="fill-art-sea" />
+            <rect x="50%" width="50%" height="100%" className="fill-art-coral" />
+          </>
+        )}
+        <rect width="100%" height="100%" fill={value} />
+      </svg>
+      <p className="text-base font-medium">{name}</p>
+      <p className="font-mono text-xs text-fg-muted">{value}</p>
+      <p className="text-fg-secondary">{use}</p>
+    </li>
+  );
+}
+
+function ToneSwatch({ tone: { name, use, fg, bg, border } }: { tone: Tone }) {
+  const parts = [fg, bg, border];
+  return (
+    <li className="min-w-0 text-sm">
+      <svg aria-hidden="true" className="mb-2 h-20 w-full rounded-lg border border-line-default">
+        {parts.map((value, i) => (
+          <rect key={value} x={`${(i * 100) / 3}%`} width="34%" height="100%" fill={value} />
+        ))}
+      </svg>
+      <p className="text-base font-medium">{name}</p>
+      <p className="font-mono text-xs text-fg-muted">{parts.join(" ")}</p>
+      <p className="text-fg-secondary">{use}</p>
+    </li>
+  );
+}

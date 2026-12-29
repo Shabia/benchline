@@ -13,6 +13,8 @@ The design system is the visual contract for Optimal. People and agents build sc
 
 Run `npm run storybook` to browse every component and state, including the Foundations/Tokens page. The accessibility panel is on for every story.
 
+The same kit is on one page in the app, at `/ui-kit`. Use that page to see or share the whole kit, and Storybook to work on one component in every state. Both show the real tokens and components, so neither needs updating when a colour or component changes. When you add a component, add a section for it in `src/app/ui-kit/page.tsx`; when you add a colour, give it a plain name in `src/app/ui-kit/foundations.ts`.
+
 ## The look
 
 Frosted glass over flowing DNA ribbons. One sea green carries all text, a large light headline opens the page, outlines are thin and controls are pills. Results always sit on solid white, so the artwork never competes with a value.

@@ -11,8 +11,9 @@ const pages = [
  * Global header (information-architecture.md). Only pages that exist appear in
  * the navigation; Results and Sharing arrive with their tickets.
  * On a page below a section, the section is marked current but not as the page itself.
+ * Leave `current` out on a page outside the navigation, such as the UI kit.
  */
-export function AppHeader({ person, current, isSubpage }: { person: Person; current: (typeof pages)[number]["id"]; isSubpage?: boolean }) {
+export function AppHeader({ person, current, isSubpage }: { person: Person; current?: (typeof pages)[number]["id"]; isSubpage?: boolean }) {
   return (
     <header className="relative">
       <div className="mx-auto flex min-h-18 w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3 lg:px-10">

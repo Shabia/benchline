@@ -46,7 +46,7 @@ Neither holds a copy of anything, so they can't disagree about how a component l
 | Header, footer and one `h1` on every page | information-architecture.md, Global layout; accessibility.md A15 | AppHeader, with no page marked as current |
 | Contrast | accessibility.md A1, A2 | The contrast table |
 | State never by colour alone | A4 to A6 | StatusBadge; the contrast result is a word |
-| Charts have a sentence, and a table or words | A30 to A34 | Sentence above each chart, plus its results in a table |
+| Charts have the same values in words | A30 to A34 | The sentence above each chart gives every value, with its unit and date |
 | 320px, target size | A27, A28 | One column on mobile and tablet, two on desktop |
 | Exact state labels, value with unit and date | content-guidelines.md | Examples use the app's own mock results |
 
@@ -61,7 +61,9 @@ Existing mock results only.
 ## Proposed design-system changes (not made)
 1. **Fields.** The example page has a Fields section. Optimal has no field components: the State filter is styled inside its own screen. Select and Text area belong in the kit.
 2. **Link.** The link style is repeated in several screens.
-3. **Greys.** The eight `neutral` colours are not used by any screen or component, so the page leaves them out. They could be removed.
+3. **Greys.** The eight `neutral` colours are not used by any screen or component, so the page leaves them out. They could be removed. The danger tint and the smallest corner aren't used either; the page shows them as "Not used yet".
+4. **Card on mobile.** At 320px, a card with an action squeezes its title into a narrow column. The action should drop below the title.
+5. **Text on glass.** On a flat patch of the darkest ribbon colour, text on a glass window would measure 4.2:1, and on a glass card 4.4:1. The minimum is 4.5:1. The blur mixes in lighter colours, so real text may well pass, but this needs measuring before the dark theme copies the same values.
 
 ## Proposed knowledge-base change (not made)
 Add `/ui-kit` to the site map in information-architecture.md, and say whether the app links to it. For now it is opened by its address.
