@@ -54,4 +54,5 @@ Tickets, plans and PRs will be linked here as they are run.
 npm install
 npm run dev        # app at http://localhost:3000
 npm run storybook  # design system at http://localhost:6006
+npm test           # biological age calculation (Node 22.18 or later)
 ```

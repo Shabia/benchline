@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button, CategoryIcon, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
 import { CategoryDisclosure } from "./CategoryDisclosure";
+import { EditedMark } from "@/components/EditedMark";
 import { TrendText } from "@/components/TrendText";
 import { Value } from "@/components/Value";
 import {
@@ -208,7 +209,10 @@ const columns: TableColumn<BiomarkerRow>[] = [
     header: "Latest result",
     cell: (r) =>
       r.latest ? (
-        <Value value={r.latest.value} unit={r.biomarker.unit} unitSpoken={r.biomarker.unitSpoken} />
+        <>
+          <Value value={r.latest.value} unit={r.biomarker.unit} unitSpoken={r.biomarker.unitSpoken} />
+          <EditedMark result={r.latest} unit={r.biomarker.unit} unitSpoken={r.biomarker.unitSpoken} editor={person.displayName} />
+        </>
       ) : (
         <span className="text-fg-muted">No results yet</span>
       ),
