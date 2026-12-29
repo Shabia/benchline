@@ -188,6 +188,9 @@ export default async function BiomarkerPage({ params }: PageProps<"/biomarkers/[
                     ? `${biomarker.shortName} is one of the ${biologicalAgeInputs} biomarkers used to estimate biological age.`
                     : `${biomarker.shortName} is not used to estimate biological age.`}
                 </p>
+                <Link href="/biological-age" className={`${linkClass} inline-flex min-h-6 items-center`}>
+                  View your biological age estimate
+                </Link>
               </div>
               <div>
                 <h3 className="font-semibold">When to retest</h3>

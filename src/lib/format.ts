@@ -43,3 +43,12 @@ export function formatRange({ low, high }: Range, decimals?: number): string {
   if (high === undefined) return `from ${formatNumber(low, decimals)}`;
   return `${formatNumber(low, decimals)} to ${formatNumber(high, decimals)}`;
 }
+
+/** "Fasting glucose" becomes "fasting glucose" mid-sentence; "LDL cholesterol" and "HbA1c" stay as they are. */
+export const inSentence = (name: string) => (/^[A-Z][a-z]+( |$)/.test(name) ? name[0].toLowerCase() + name.slice(1) : name);
+
+/** "albumin, MCV and RDW". */
+export const formatList = (items: string[]) => new Intl.ListFormat("en-GB").format(items);
+
+/** "2.7 years", always one decimal place. */
+export const formatYears = (years: number) => `${formatNumber(years, 1)} years`;

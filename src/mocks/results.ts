@@ -3,7 +3,8 @@ import type { Measurement } from "@/lib/types";
 /**
  * Synthetic results for Leila. Latest lab panel 3 Dec 2026, previous 4 Jun 2026.
  * Ferritin was last measured in Oct 2025 (No recent data). ALT has never been measured.
- * HbA1c, glucose, LDL and vitamin D go back to Dec 2023. The latest LDL result was edited by hand.
+ * HbA1c, glucose, LDL and vitamin D go back to Dec 2023, the other biological age inputs to Dec 2024.
+ * hs-CRP was not part of the Dec 2024 panel, so that estimate used 8 of 9 inputs. The latest LDL result was edited by hand.
  */
 export const measurements: Measurement[] = [
   { id: "m-001", biomarkerId: "albumin", sourceId: "src-lab", value: 43, takenAt: "2026-06-04T08:30:00Z" },
@@ -62,4 +63,35 @@ export const measurements: Measurement[] = [
   { id: "m-053", biomarkerId: "vitd", sourceId: "src-lab", value: 64, takenAt: "2024-12-04T08:30:00Z" },
   { id: "m-054", biomarkerId: "vitd", sourceId: "src-lab", value: 52, takenAt: "2025-06-05T08:30:00Z" },
   { id: "m-055", biomarkerId: "vitd", sourceId: "src-lab", value: 58, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-056", biomarkerId: "albumin", sourceId: "src-lab", value: 43, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-057", biomarkerId: "alp", sourceId: "src-lab", value: 81, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-058", biomarkerId: "creatinine", sourceId: "src-lab", value: 80, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-059", biomarkerId: "lymph", sourceId: "src-lab", value: 29, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-060", biomarkerId: "mcv", sourceId: "src-lab", value: 90, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-061", biomarkerId: "rdw", sourceId: "src-lab", value: 13.3, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-062", biomarkerId: "albumin", sourceId: "src-lab", value: 43, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-063", biomarkerId: "alp", sourceId: "src-lab", value: 80, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-064", biomarkerId: "creatinine", sourceId: "src-lab", value: 81, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-065", biomarkerId: "hscrp", sourceId: "src-lab", value: 2.6, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-066", biomarkerId: "lymph", sourceId: "src-lab", value: 29, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-067", biomarkerId: "mcv", sourceId: "src-lab", value: 90, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-068", biomarkerId: "rdw", sourceId: "src-lab", value: 13.3, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-069", biomarkerId: "albumin", sourceId: "src-lab", value: 43, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-070", biomarkerId: "alp", sourceId: "src-lab", value: 79, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-071", biomarkerId: "creatinine", sourceId: "src-lab", value: 80, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-072", biomarkerId: "hscrp", sourceId: "src-lab", value: 2.5, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-073", biomarkerId: "lymph", sourceId: "src-lab", value: 29, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-074", biomarkerId: "mcv", sourceId: "src-lab", value: 90, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-075", biomarkerId: "rdw", sourceId: "src-lab", value: 13.2, takenAt: "2025-12-03T08:30:00Z" },
+];
+
+/**
+ * Fewer results, to show the "Not enough data" state: 5 of the 9 biological age inputs are recent,
+ * MCV is older than 365 days, and albumin, hs-CRP and RDW have never been measured.
+ */
+export const exampleTooFewResults: Measurement[] = [
+  ...measurements.filter(
+    (m) => ["alp", "creatinine", "glucose", "hba1c", "lymph"].includes(m.biomarkerId) && m.takenAt >= "2026-01-01",
+  ),
+  { id: "m-example-mcv", biomarkerId: "mcv", sourceId: "src-gp", value: 90, takenAt: "2025-10-12T08:30:00Z" },
 ];
