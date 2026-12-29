@@ -5,8 +5,9 @@ import type { Person } from "@/lib/types";
 /**
  * Global header (information-architecture.md). Only pages that exist appear in
  * the navigation; Biological age, Results and Sharing arrive with their tickets.
+ * On a page below a section, the section is marked current but not as the page itself.
  */
-export function AppHeader({ person, current }: { person: Person; current: "biomarkers" }) {
+export function AppHeader({ person, current, isSubpage }: { person: Person; current: "biomarkers"; isSubpage?: boolean }) {
   return (
     <header className="relative">
       <div className="mx-auto flex min-h-18 w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3 lg:px-10">
@@ -20,8 +21,8 @@ export function AppHeader({ person, current }: { person: Person; current: "bioma
               <li>
                 <Link
                   href="/biomarkers"
-                  aria-current={current === "biomarkers" ? "page" : undefined}
-                  className="block border-b-2 border-transparent py-1 text-fg-secondary hover:text-brand-hover aria-[current=page]:border-brand-default aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary"
+                  aria-current={current === "biomarkers" ? (isSubpage ? "true" : "page") : undefined}
+                  className="block border-b-2 border-transparent py-1 text-fg-secondary hover:text-brand-hover aria-[current]:border-brand-default aria-[current]:font-semibold aria-[current]:text-fg-primary"
                 >
                   Biomarkers
                 </Link>

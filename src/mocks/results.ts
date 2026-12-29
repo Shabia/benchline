@@ -3,6 +3,7 @@ import type { Measurement } from "@/lib/types";
 /**
  * Synthetic results for Leila. Latest lab panel 3 Dec 2026, previous 4 Jun 2026.
  * Ferritin was last measured in Oct 2025 (No recent data). ALT has never been measured.
+ * HbA1c, glucose, LDL and vitamin D go back to Dec 2023. The latest LDL result was edited by hand.
  */
 export const measurements: Measurement[] = [
   { id: "m-001", biomarkerId: "albumin", sourceId: "src-lab", value: 43, takenAt: "2026-06-04T08:30:00Z" },
@@ -28,16 +29,37 @@ export const measurements: Measurement[] = [
   { id: "m-021", biomarkerId: "tchol", sourceId: "src-lab", value: 5.2, takenAt: "2026-06-04T08:30:00Z" },
   { id: "m-022", biomarkerId: "tchol", sourceId: "src-lab", value: 5.6, takenAt: "2026-12-03T08:15:00Z" },
   { id: "m-023", biomarkerId: "ldl", sourceId: "src-lab", value: 3.3, takenAt: "2026-06-04T08:30:00Z" },
-  { id: "m-024", biomarkerId: "ldl", sourceId: "src-lab", value: 3.6, takenAt: "2026-12-03T08:15:00Z" },
+  { id: "m-024", biomarkerId: "ldl", sourceId: "src-lab", value: 3.6, takenAt: "2026-12-03T08:15:00Z",
+    originalValue: 36, editedAt: "2026-12-04T09:12:00Z", editReason: "Lab report decimal misread on import." },
   { id: "m-025", biomarkerId: "hdl", sourceId: "src-lab", value: 1.5, takenAt: "2026-06-04T08:30:00Z" },
   { id: "m-026", biomarkerId: "hdl", sourceId: "src-lab", value: 1.6, takenAt: "2026-12-03T08:15:00Z" },
   { id: "m-027", biomarkerId: "trig", sourceId: "src-lab", value: 1.4, takenAt: "2026-06-04T08:30:00Z" },
   { id: "m-028", biomarkerId: "trig", sourceId: "src-lab", value: 1.2, takenAt: "2026-12-03T08:15:00Z" },
   { id: "m-029", biomarkerId: "vitd", sourceId: "src-lab", value: 55, takenAt: "2026-06-04T08:30:00Z" },
   { id: "m-030", biomarkerId: "vitd", sourceId: "src-lab", value: 42, takenAt: "2026-12-03T08:15:00Z" },
-  { id: "m-031", biomarkerId: "ferritin", sourceId: "src-lab", value: 71, takenAt: "2024-10-10T08:30:00Z" },
-  { id: "m-032", biomarkerId: "ferritin", sourceId: "src-lab", value: 88, takenAt: "2025-10-12T08:30:00Z" },
+  { id: "m-031", biomarkerId: "ferritin", sourceId: "src-gp", value: 71, takenAt: "2024-10-10T08:30:00Z" },
+  { id: "m-032", biomarkerId: "ferritin", sourceId: "src-gp", value: 88, takenAt: "2025-10-12T08:30:00Z" },
   { id: "m-033", biomarkerId: "sbp", sourceId: "src-bp", value: 129, takenAt: "2026-09-28T07:45:00Z" },
   { id: "m-034", biomarkerId: "sbp", sourceId: "src-bp", value: 131, takenAt: "2026-10-28T07:45:00Z" },
   { id: "m-035", biomarkerId: "sbp", sourceId: "src-bp", value: 126, takenAt: "2026-11-28T07:45:00Z" },
+  { id: "m-036", biomarkerId: "hba1c", sourceId: "src-lab", value: 42, takenAt: "2023-12-05T08:30:00Z" },
+  { id: "m-037", biomarkerId: "hba1c", sourceId: "src-lab", value: 41, takenAt: "2024-06-06T08:30:00Z" },
+  { id: "m-038", biomarkerId: "hba1c", sourceId: "src-lab", value: 40, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-039", biomarkerId: "hba1c", sourceId: "src-lab", value: 39, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-040", biomarkerId: "hba1c", sourceId: "src-lab", value: 38, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-041", biomarkerId: "glucose", sourceId: "src-lab", value: 5.7, takenAt: "2023-12-05T08:30:00Z" },
+  { id: "m-042", biomarkerId: "glucose", sourceId: "src-lab", value: 5.6, takenAt: "2024-06-06T08:30:00Z" },
+  { id: "m-043", biomarkerId: "glucose", sourceId: "src-lab", value: 5.4, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-044", biomarkerId: "glucose", sourceId: "src-lab", value: 5.3, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-045", biomarkerId: "glucose", sourceId: "src-lab", value: 5.2, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-046", biomarkerId: "ldl", sourceId: "src-lab", value: 2.7, takenAt: "2023-12-05T08:30:00Z" },
+  { id: "m-047", biomarkerId: "ldl", sourceId: "src-lab", value: 2.9, takenAt: "2024-06-06T08:30:00Z" },
+  { id: "m-048", biomarkerId: "ldl", sourceId: "src-lab", value: 3.0, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-049", biomarkerId: "ldl", sourceId: "src-lab", value: 3.1, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-050", biomarkerId: "ldl", sourceId: "src-lab", value: 3.2, takenAt: "2025-12-03T08:30:00Z" },
+  { id: "m-051", biomarkerId: "vitd", sourceId: "src-lab", value: 61, takenAt: "2023-12-05T08:30:00Z" },
+  { id: "m-052", biomarkerId: "vitd", sourceId: "src-lab", value: 48, takenAt: "2024-06-06T08:30:00Z" },
+  { id: "m-053", biomarkerId: "vitd", sourceId: "src-lab", value: 64, takenAt: "2024-12-04T08:30:00Z" },
+  { id: "m-054", biomarkerId: "vitd", sourceId: "src-lab", value: 52, takenAt: "2025-06-05T08:30:00Z" },
+  { id: "m-055", biomarkerId: "vitd", sourceId: "src-lab", value: 58, takenAt: "2025-12-03T08:30:00Z" },
 ];

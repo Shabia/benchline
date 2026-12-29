@@ -72,13 +72,26 @@ export function resultsFor(biomarkerId: string, measurements: Measurement[]): Me
 /** Derives the state from the latest result, following the rules and priorities in object-model.md. */
 export function deriveState(biomarker: Biomarker, latest: Measurement | undefined, sex: Sex, now: Date = DEMO_NOW): BiomarkerState {
   if (!latest || daysSince(latest.takenAt, now) > biomarker.retestIntervalDays) return "no_recent_data";
+  return valueState(biomarker, latest.value, sex);
+}
+
+/**
+ * Where one value sits against the ranges, whatever its age. "No recent data" describes
+ * a biomarker, not one result, so it is left out (docs/tickets/BL-2/plan.md, object-model change 1).
+ */
+export function valueState(biomarker: Biomarker, v: number, sex: Sex): Exclude<BiomarkerState, "no_recent_data"> {
   const ref = resolveRange(biomarker.referenceRange, sex)!;
-  const v = latest.value;
   if (ref.high !== undefined && v > ref.high) return "above_range";
   if (ref.low !== undefined && v < ref.low) return "below_range";
   if (nearLimit(v, ref)) return "borderline";
   const opt = resolveRange(biomarker.optimalRange, sex);
   return opt && inside(v, opt) ? "optimal" : "in_range";
+}
+
+/** One precision for a biomarker's ranges and results, so "3" reads as "3.0" beside "3.6". */
+export function decimalsFor(ranges: (Range | undefined)[], results: Measurement[]): number {
+  const values = [...ranges.flatMap((r) => [r?.low, r?.high]), ...results.map((m) => m.value)];
+  return Math.max(0, ...values.map((v) => (v === undefined ? 0 : (String(v).split(".")[1]?.length ?? 0))));
 }
 
 export interface TrendInfo {
