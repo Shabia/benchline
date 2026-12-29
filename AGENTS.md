@@ -45,6 +45,8 @@ For every ticket (ID such as `BL-1`):
 7. **Open a pull request** to `main` using `.github/pull_request_template.md`. Title: `BL-1: <ticket title>`. Link the Linear ticket, and add the PR link back on the Linear ticket.
 8. **Never merge.** The designer reviews, comments and approves every PR. After review, the designer records what changed in `docs/tickets/<id>/review.md`, including any knowledge-base updates.
 
+**Design feedback:** when the designer says something isn't working, record it as a problem ticket and do not fix it yet. Follow `docs/design-review.md`.
+
 ## 6. Working alongside other agents
 - One agent per ticket branch at a time. Pull before you start; do not push to a branch another agent is working on.
 - Write rules into this file, not into tool-specific files, so every agent sees them.
