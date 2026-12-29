@@ -70,3 +70,54 @@ export type BiomarkerState = "optimal" | "in_range" | "borderline" | "above_rang
 export type Trend = "up" | "down" | "stable";
 
 export type Role = "owner" | "viewer";
+
+/** One input to the biological age estimate: a straight-line fit of the marker against age (biomarker-reference.md). */
+export interface InputCoefficients {
+  biomarkerId: string;
+  /** q: the fitted value at age 0. */
+  intercept: number;
+  /** k: change per year of age. */
+  slope: number;
+  /** s: how far people of the same age spread around the line. */
+  spread: number;
+  /** Take the natural logarithm of the result first (hs-CRP). */
+  log?: boolean;
+}
+
+export interface BiologicalAgeModel {
+  /** Average age of the reference population, never the person's age. Drivers are measured from it. */
+  populationAverage: number;
+  inputs: InputCoefficients[];
+}
+
+export interface Driver {
+  biomarkerId: string;
+  /** Positive adds, negative subtracts. */
+  years: number;
+}
+
+interface EstimateInputs {
+  method: "kdm_biomarker_only";
+  /** Measurement IDs, one per input biomarker. */
+  inputsUsed: string[];
+  /** Input biomarkers with no measurement in the last 365 days. */
+  inputsMissing: string[];
+}
+
+/** With too few inputs there is no value to read, so a page cannot show one by mistake. */
+export type BiologicalAgeEstimate =
+  | (EstimateInputs & { state: "insufficient_data" })
+  | (EstimateInputs & {
+      state: "available";
+      /** Years, one decimal place. */
+      value: number;
+      interval: { low: number; high: number };
+      /** Largest effect first. */
+      drivers: Driver[];
+    });
+
+/** When an estimate was calculated. */
+export interface EstimateEvent {
+  id: string;
+  calculatedAt: string;
+}

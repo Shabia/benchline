@@ -1,11 +1,8 @@
 import { Value } from "@/components/Value";
 import type { TrendInfo } from "@/lib/biomarkers";
 import { deriveTrend } from "@/lib/biomarkers";
-import { formatDate, formatNumber, formatRange, formatRelative } from "@/lib/format";
+import { formatDate, formatNumber, formatRange, formatRelative, inSentence } from "@/lib/format";
 import type { Biomarker, BiomarkerState, Measurement, Range, Source } from "@/lib/types";
-
-/** "Fasting glucose" becomes "fasting glucose" mid-sentence; "LDL cholesterol" stays as it is. */
-const inSentence = (name: string) => (/^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name);
 
 /** One plain sentence on the latest result (content-guidelines.md, Out-of-range results). */
 export function ResultMessage({ biomarker, latest, state, reference, optimal, decimals }: {
