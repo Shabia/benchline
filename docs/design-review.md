@@ -55,3 +55,11 @@ If two tags seem to fit, ask what has to change. If it's how one screen looks, u
 | BL-8 | PLA-9 | UI kit | Refine the UI kit once more of the app is built (replaced by [BL-11](tickets/BL-11/ticket.md)) |
 | BL-9 | PLA-10 | Engineering | The biological age estimate has no real data behind it |
 | BL-10 | PLA-11 | UX | The biological age page doesn't make clear where its numbers come from |
+
+## Second round: 29 December 2026
+
+This round reviewed the UI kit page.
+
+| Ticket | Linear | Tag | Problem |
+| --- | --- | --- | --- |
+| BL-17 | PLA-18 | UI kit | The UI kit has too many near-identical greens and no baseline guidelines |
