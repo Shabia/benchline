@@ -4,7 +4,7 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 
 **How to read it:** the reasons come from what Shabia said at the time. Where Claude worked a reason out instead, it says so. "What worked" and "What didn't" list things that happened. Shabia's opinion has its own line, marked "To add" where they haven't given one.
 
-**Being discussed now:** [what our design system should be built on](proposals/design-system-foundation.md), started 29 December. Shabia hasn't accepted Claude's recommendation, and has questioned why Tailwind is needed. It becomes an entry here once Shabia decides.
+**Decided 29 December:** a design system page replaces Storybook, and the kit is built on Tailwind and shadcn/ui. Shabia agreed after questioning why Tailwind was needed. [Read the options, discussion and decision](proposals/design-system-foundation.md).
 
 ## At a glance
 
