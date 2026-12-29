@@ -1,6 +1,6 @@
 # Optimal design system
 
-The design system is the visual contract for Optimal. People and agents build screens from it; they do not add styles around it.
+The design system is the visual contract for Optimal. People and agents build screens from it; they do not add styles around it. It is the UI kit: a living library that grows with the app. Shabia can change it at any time, and every screen that uses it follows.
 
 ## What is here
 
@@ -41,7 +41,7 @@ To change a token, edit `tokens.json`, run `npm run tokens`, and check Foundatio
 ## Usage rules
 
 1. **Use a component before writing markup.** If one of the components fits, use it. Page layout (flex, grid, gap, padding) with tokens is fine; new visual styles are not.
-2. **Need something new? Propose it.** Describe the gap in the ticket's plan or PR under "Proposed design-system changes". Do not invent a one-off style in a feature.
+2. **Need something new? Add it here, not in the screen.** New UI that could be reused becomes a component in this kit, working on mobile, tablet and desktop, and is listed in the PR for Shabia to review. New tokens and changes to existing components are proposed first. The full rule is in [AGENTS.md](../AGENTS.md), section 2.
 3. **Status is never colour alone.** Always use `StatusBadge`, which pairs an icon with a text label.
 4. **One primary Button per view or dialog.** Labels are verbs: "Add results", "Revoke access", never "OK" or "Submit".
 5. **Tables are for lists of objects.** Give every Table a `caption`. Put links in cells; do not make whole rows clickable.
@@ -66,9 +66,9 @@ To change a token, edit `tokens.json`, run `npm run tokens`, and check Foundatio
 | HelixArt | Decorative DNA ribbons | band, backdrop |
 | CategoryIcon | A small drawing beside a category name | default, small, all categories |
 
-## Proposed components (not built yet)
+## Components we expect to need
 
-Agents propose these when a ticket needs them; the designer decides.
+These gaps came up in earlier tickets. RangeBar and TrendChart exist in `src/components/` and move here in BL-11. The next ticket that needs one of the others adds it.
 
 | Component | Why |
 | --- | --- |

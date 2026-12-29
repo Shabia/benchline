@@ -24,7 +24,9 @@ Mark each item **Pass**, **Fail** or **N/A**, with evidence. A Fail needs a conc
 ### Components
 - [ ] UI is built from `@ds/components` where one fits (states use `StatusBadge`, lists use `Table`, empties use `EmptyState`, confirmations use `Dialog`).
 - [ ] No local re-implementations of an existing component.
-- [ ] Any missing component or variant is listed as a proposal, not invented.
+- [ ] New reusable UI is a component in `design-system/components/`, with stories, an export and a README row, not built inside a screen.
+- [ ] Each new component works at 320px, 768px and 1280px, by touch, mouse and keyboard, and is listed in the PR.
+- [ ] New tokens and changes to existing components are listed as proposals, unless the ticket or the designer asked for them.
 
 ### States covered
 - [ ] Every entity state from `object-model.md` that this screen can show is handled, with the exact label.

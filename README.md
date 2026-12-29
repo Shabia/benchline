@@ -6,7 +6,7 @@
 
 How far can AI agents go on real product design work, while I steer?
 
-The idea: I write a ticket in **Linear**. An agent picks it up, reads the UX knowledge base and design system in this repo, plans the work, builds the feature from existing components, reviews its own work, and opens a pull request. The agents do the work.
+The idea: I write a ticket in **Linear**. An agent picks it up, reads the UX knowledge base and design system in this repo, plans the work, builds the feature from the UI kit, adding new reusable components to it where needed, reviews its own work, and opens a pull request. The agents do the work.
 
 **My role** is orchestrator, product manager and UX quality gate. I set the problem and the rules, review every PR, and decide what gets merged. Where an agent gets something wrong, I fix the **rules** in the knowledge base rather than only the code, so the next ticket comes out better.
 
@@ -24,7 +24,7 @@ Each ticket's `review.md` records how the agent did against these bars and what 
 flowchart LR
   A[Ticket in Linear] --> B[Agent reads ticket,<br/>knowledge base and<br/>design system]
   B --> C[Plan, user flow<br/>and state diagram]
-  C --> D[Build with existing<br/>components only]
+  C --> D[Build from the UI kit,<br/>adding reusable<br/>components to it]
   D --> E[Agent runs ux-review<br/>skill and fixes issues]
   E --> F[Pull request with<br/>screenshots, linked<br/>to Linear]
   F --> G[I review as PM and<br/>UX quality gate]

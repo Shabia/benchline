@@ -2,6 +2,8 @@
 
 Tickets live in Linear (team Playground). The markdown copy in `<id>/ticket.md` is what agents read when Linear is not connected; the workflow is the same either way.
 
+To start a ticket, Shabia moves it to Todo in Linear. The rules for picking it up and for the order are in [AGENTS.md](../../AGENTS.md#how-tickets-are-picked-up).
+
 | Ticket | Linear | Title | Status | Plan | PR |
 | --- | --- | --- | --- | --- | --- |
 | [BL-1](BL-1/ticket.md) | PLA-2 | Biomarker list with states, category filter and summary | Ready for agent | | |

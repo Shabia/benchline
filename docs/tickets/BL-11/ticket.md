@@ -10,6 +10,8 @@ One set of components with two themes, light and dark. A screen is built once an
 ## What Shabia said (29 December 2026)
 > Start creating a UI kit. [...] we will actually update this as we go along, and we'd apply different theming. [...] I like the other one, the number 4 midnight as well, which is pretty decent, but it's not great. So let's work on 2 versions, same components, but different colors. So dark version, light version.
 
+> When we start making new UI features that could go into the UI kit, you put into the UI kit [...] as a thing that could be used across all platforms, that mobile, desktop, and iPad. And all the components are made as a reusable component in the style library, and I can update the style library whenever I want.
+
 ## The two themes
 - **Light:** Ribbon, the theme the app uses now.
 - **Dark:** starts from option 4, Midnight, and needs improving before it is built.
@@ -27,10 +29,13 @@ One set of components with two themes, light and dark. A screen is built once an
 4. The app has a theme switch in the header. It follows the device setting until the person chooses.
 5. Text and status colours meet A1 to A3 in both themes, and every state is still clear in greyscale (A6).
 6. The design system README says how to add a component to the kit, including checking both themes.
+7. Every component in the kit works on mobile, tablet and desktop (320px, 768px and 1280px), and Storybook can show each size.
+8. Reusable UI built outside the kit so far, such as RangeBar and TrendChart in `src/components/`, moves into the kit, and the screens use it from there.
+9. Changing a token or component in the kit changes every screen that uses it, with no separate copies to update.
 
 ## Out of scope
 - Fixing the layout problems in BL-5, BL-6 and BL-7.
-- Components for the clinician view and patient app. Those tickets propose what they need, and it is added to the kit then.
+- Components for the clinician view and patient app. Those tickets add what they need to the kit as they are built.
 
 ## Knowledge base
 - [accessibility.md](../../../knowledge-base/accessibility.md): A1 to A6, A12
