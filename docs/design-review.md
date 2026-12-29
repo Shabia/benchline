@@ -16,7 +16,7 @@ flowchart LR
 
 1. **Shabia reviews.** They look at the live site or a pull request and say what they don't like, in any order and any words. They don't need to suggest a fix.
 2. **Claude records.** Nothing is fixed at this point.
-3. **Claude opens tickets.** One problem per ticket, in the Linear backlog.
+3. **Claude opens tickets.** One problem per ticket, in the Linear backlog, with a tag for the kind of problem.
 4. **Claude offers options.** This happens later, when Shabia asks for it. Each option says what would change and what the downside is.
 5. **Shabia chooses.** They say which options will probably work and which won't. Claude writes the choice and the reasons on the ticket.
 6. **Claude builds.** From here the normal ticket workflow in [AGENTS.md](../AGENTS.md) applies, and Shabia reviews the result.
@@ -31,11 +31,25 @@ flowchart LR
 
 If Shabia suggests a solution while describing a problem, the ticket records it as an idea, not a decision. If a comment is too general to act on, Claude still opens the ticket and asks which parts Shabia means.
 
+## Tags
+
+Each problem ticket gets the tag that fits best. These definitions are Claude's suggestion, and Shabia can change them.
+
+| Tag | Use it when | Example |
+| --- | --- | --- |
+| UI | One screen looks wrong: spacing, alignment, colour or hierarchy. | The gap above the results is too big. |
+| UI kit | A shared component or token is wrong, so the fix applies everywhere. | Every button is too heavy. |
+| UX | It works, but it's awkward or confusing to use: flow, navigation or wording. | You have to leave the list to check a biomarker. |
+| Product | We may not be building the right thing: who it's for, what it should do, what's missing. | People want to compare two biomarkers and can't. |
+| Engineering | It's broken, slow, inaccurate or hard to maintain. | A filter shows the wrong results. |
+
+If two tags seem to fit, ask what has to change. If it's how one screen looks, use UI. If it's how people move through the app, use UX. If it's what the app does at all, use Product.
+
 ## First round: 29 December 2026
 
-| Ticket | Linear | Problem |
-| --- | --- | --- |
-| BL-5 | PLA-6 | Large empty gap between the headline and the results on Biomarkers |
-| BL-6 | PLA-7 | Visual design problems in the Biomarkers summary |
-| BL-7 | PLA-8 | Opening a biomarker leaves the list, so checking several is slow |
-| BL-8 | PLA-9 | Refine the UI kit once more of the app is built |
+| Ticket | Linear | Tag | Problem |
+| --- | --- | --- | --- |
+| BL-5 | PLA-6 | UI | Large empty gap between the headline and the results on Biomarkers |
+| BL-6 | PLA-7 | UI | Visual design problems in the Biomarkers summary |
+| BL-7 | PLA-8 | UX | Opening a biomarker leaves the list, so checking several is slow |
+| BL-8 | PLA-9 | UI kit | Refine the UI kit once more of the app is built |
