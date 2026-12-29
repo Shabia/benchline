@@ -14,7 +14,7 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 | 3 | 16 December | New product, same workflow | Shabia didn't want a lab instrument app | The workflow carried over, the first screen didn't |
 | 4 | 16 December | One set of rules for every AI agent | Shabia wanted to use Claude and Codex together | Not tested with Codex yet |
 | 5 | 24 December | Choose a look from options before building it | Shabia asked for options | Took two rounds |
-| 6 | 24 December | Claude merges when Shabia asks | Shabia asked for it | Worked, but the written rule still says never |
+| 6 | 24 December | Claude merges when Shabia asks | Shabia asked for it | Worked, and it's now the written rule |
 | 7 | 29 December | Every merge publishes a live site | To look at the app on a phone | Live |
 | 8 | 29 December | Finish the basic app, then refine the UX | The pages worked, but the UX wasn't great | Basic app done, refinement not started |
 | 9 | 29 December | Feedback becomes problem tickets, not instant fixes | To choose between solutions instead of taking the first one | Tickets written, no solutions chosen yet |
@@ -124,9 +124,9 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 - All three went in, in the right order, with no conflicts.
 
 **What didn't**
-- [AGENTS.md](../AGENTS.md) still says "Never merge", so the written rule and what we do no longer match.
+- The written rule still said "Never merge" until 29 December, so for five days it didn't match what we did. [AGENTS.md](../AGENTS.md) now says to merge only when Shabia asks.
 
-**Shabia's view:** To add, including whether the rule should change.
+**Shabia's view:** Claude should merge "only when Shabia asks".
 
 ## 7. Every merge publishes a live site: 29 December
 

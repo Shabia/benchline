@@ -23,4 +23,4 @@
 - [ ] `npm run lint`
 - [ ] `npm run build`
 
-> The designer reviews and merges. Agents never merge.
+> The designer reviews. Agents merge only when Shabia asks.
