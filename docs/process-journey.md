@@ -37,7 +37,7 @@ Problems big enough to change how we work. The entry for the change itself is ad
 
 **What it affects:** the dark theme is paused, because it would copy the same problem.
 
-**What happens next:** set baseline guidelines for the UI kit, then fix the colours. The problem is recorded as BL-17 (PLA-18 in Linear), and no solution has been chosen yet.
+**What happened next:** BL-17 cut the kit from 51 colours to 17, each written once, with a check that stops lookalikes coming back ([PR 12](https://github.com/Shabia/benchline/pull/12)).
 
 ## 0. Where we started: 15 December
 
