@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "react";
-import { cn } from "./cn";
+import { cn } from "../cn";
 
 export interface GlassPanelProps extends HTMLAttributes<HTMLDivElement> {
   /** "window" frames a whole screen; "card" floats on artwork inside it. */

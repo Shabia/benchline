@@ -5,13 +5,19 @@ import {
   Button,
   Card,
   CategoryIcon,
+  ContributionBar,
+  EditedMark,
   EmptyState,
   GlassPanel,
   HelixArt,
   HelixMark,
+  RangeBar,
   StatusBadge,
   Stepper,
   Table,
+  TrendChart,
+  TrendText,
+  Value,
   type BiomarkerStatus,
   type SourceStatus,
   type TableColumn,
@@ -19,12 +25,6 @@ import {
 import { ArrowUpIcon } from "@ds/components/icons";
 import tokens from "@ds/tokens/tokens.json";
 import { AppHeader } from "@/components/AppHeader";
-import { ContributionBar } from "@/components/ContributionBar";
-import { EditedMark } from "@/components/EditedMark";
-import { RangeBar } from "@/components/RangeBar";
-import { TrendChart } from "@/components/TrendChart";
-import { TrendText } from "@/components/TrendText";
-import { Value } from "@/components/Value";
 import {
   badgeStatus,
   categoryLabels,
@@ -139,142 +139,253 @@ export default function DesignSystemPage() {
   return (
     <>
       <AppHeader person={person} />
-      <main id="main" className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 pt-8 pb-16 lg:px-10">
+      <main id="main" className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 pt-8 pb-16 lg:px-10">
         <h1 className="text-display font-regular">Optimal design system</h1>
 
-        <Section title="Colour rules" note={`Optimal uses ${colourCount} colours. The build stops if a new one looks like another, isn't used, or skips this list.`}>
-          <ol className="flex max-w-3xl list-decimal flex-col gap-1 pl-5">
-            {colourRules.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ol>
-        </Section>
-
-        {colourGroups.map((group) => (
-          <Section key={group.title} title={group.title} note={group.note}>
-            <ul className={`grid grid-cols-2 gap-x-4 gap-y-6 ${group.colours.length === 6 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
-              {group.colours.map((c) => (
-                <Swatch key={c.name} colour={c} />
+        <Part title="Foundations" note="The colours, type and shapes that everything else is made from.">
+          <Section title="Colour rules" note={`Optimal uses ${colourCount} colours. The build stops if a new one looks like another, isn't used, or skips this list.`}>
+            <ol className="flex max-w-3xl list-decimal flex-col gap-1 pl-5">
+              {colourRules.map((rule) => (
+                <li key={rule}>{rule}</li>
               ))}
-            </ul>
-          </Section>
-        ))}
-
-        <Section
-          title="Contrast"
-          note="The lowest contrast for each use, worked out from the colours above. Text on glass isn't listed, because it depends on the artwork behind it."
-        >
-          <Table
-            className="max-w-3xl"
-            caption="Contrast of each colour pair"
-            captionHidden
-            columns={contrastColumns}
-            rows={contrastChecks}
-            rowKey={(c) => c.use}
-          />
-        </Section>
-
-        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
-          <Section title="Type">
-            <dl className="flex flex-col gap-4">
-              {typeOrder.map((size) => (
-                <div key={size} className="flex flex-col-reverse">
-                  <dt className="text-xs text-fg-muted">{typeSamples[size].use}</dt>
-                  <dd className={typeSamples[size].className}>{typeSamples[size].sample}</dd>
-                </div>
-              ))}
-            </dl>
+            </ol>
           </Section>
 
-          <Section title="Corners and shadows">
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {Object.entries(corners).map(([key, { className, use }]) => (
-                <li key={key} className="flex flex-col gap-2 text-sm">
-                  <span className={`h-16 border border-line-default bg-surface-raised ${className}`} />
-                  {use}
-                </li>
-              ))}
-              {Object.entries(shadows).map(([key, { className, use }]) => (
-                <li key={key} className="flex flex-col gap-2 text-sm">
-                  <span className={`h-16 rounded-lg bg-surface-raised ${className}`} />
-                  Shadow: {use.toLowerCase()}
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <Section title="Buttons">
-            <Row>
-              <Button>Add results</Button>
-              <Button variant="secondary">Export data</Button>
-              <Button variant="ghost">See how this is calculated</Button>
-              <Button variant="danger">Revoke access</Button>
-            </Row>
-            <Row>
-              <Button icon={<ArrowUpIcon />}>Upload lab report</Button>
-              <Button loading>Saving results</Button>
-              <Button disabled>Save edit</Button>
-              <Button variant="secondary" size="sm">
-                Clear filters
-              </Button>
-            </Row>
-          </Section>
-
-          <Section title="States">
-            <Labelled label="Biomarkers">
-              <Row>
-                {statePriority.map((s: BiomarkerStatus) => (
-                  <StatusBadge key={s} status={s} />
+          {colourGroups.map((group) => (
+            <Section key={group.title} title={group.title} note={group.note}>
+              <ul className={`grid grid-cols-2 gap-x-4 gap-y-6 ${group.colours.length === 6 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+                {group.colours.map((c) => (
+                  <Swatch key={c.name} colour={c} />
                 ))}
-              </Row>
-            </Labelled>
-            <Labelled label="Sources">
-              <Row>
-                {sourceStates.map((s) => (
-                  <StatusBadge key={s} status={s} />
-                ))}
-              </Row>
-            </Labelled>
+              </ul>
+            </Section>
+          ))}
+
+          <Section
+            title="Contrast"
+            note="The lowest contrast for each use, worked out from the colours above. Text on glass isn't listed, because it depends on the artwork behind it."
+          >
+            <Table
+              className="max-w-3xl"
+              caption="Contrast of each colour pair"
+              captionHidden
+              columns={contrastColumns}
+              rows={contrastChecks}
+              rowKey={(c) => c.use}
+            />
           </Section>
 
-          <Section title="Cards">
-            <Card
-              headingLevel={3}
-              title="Biological age estimate"
-              description="Calculated on 3 Dec 2026 from 9 blood markers"
-              actions={
-                <Button variant="ghost" size="sm">
-                  See what drove it
+          <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+            <Section title="Type">
+              <dl className="flex flex-col gap-4">
+                {typeOrder.map((size) => (
+                  <div key={size} className="flex flex-col-reverse">
+                    <dt className="text-xs text-fg-muted">{typeSamples[size].use}</dt>
+                    <dd className={typeSamples[size].className}>{typeSamples[size].sample}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Section>
+
+            <Section title="Corners and shadows">
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {Object.entries(corners).map(([key, { className, use }]) => (
+                  <li key={key} className="flex flex-col gap-2 text-sm">
+                    <span className={`h-16 border border-line-default bg-surface-raised ${className}`} />
+                    {use}
+                  </li>
+                ))}
+                {Object.entries(shadows).map(([key, { className, use }]) => (
+                  <li key={key} className="flex flex-col gap-2 text-sm">
+                    <span className={`h-16 rounded-lg bg-surface-raised ${className}`} />
+                    Shadow: {use.toLowerCase()}
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </div>
+        </Part>
+
+        <Part title="Standard components" note="Common parts from shadcn/ui, in Optimal's look.">
+          <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+            <Section title="Buttons">
+              <Row>
+                <Button>Add results</Button>
+                <Button variant="secondary">Export data</Button>
+                <Button variant="ghost">See how this is calculated</Button>
+                <Button variant="danger">Revoke access</Button>
+              </Row>
+              <Row>
+                <Button icon={<ArrowUpIcon />}>Upload lab report</Button>
+                <Button loading>Saving results</Button>
+                <Button disabled>Save edit</Button>
+                <Button variant="secondary" size="sm">
+                  Clear filters
                 </Button>
-              }
-            >
-              <p className="text-sm text-fg-primary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>
-            </Card>
-          </Section>
+              </Row>
+            </Section>
 
-          <Section title="Empty states">
-            <Card>
-              <EmptyState
-                title="No biomarkers match these filters"
-                description="Try another category or clear the state filter."
-                action={<Button variant="secondary">Clear filters</Button>}
-              />
-            </Card>
-          </Section>
+            <Section title="Cards">
+              <Card
+                headingLevel={4}
+                title="Biological age estimate"
+                description="Calculated on 3 Dec 2026 from 9 blood markers"
+                actions={
+                  <Button variant="ghost" size="sm">
+                    See what drove it
+                  </Button>
+                }
+              >
+                <p className="text-sm text-fg-primary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>
+              </Card>
+            </Section>
 
-          <Section title="Steps">
-            <Stepper label="Example of steps in progress" steps={steps("current")} />
-            <Stepper label="Example of a step with a problem" steps={steps("error")} />
-          </Section>
+            <Section title="Dialogs">
+              <Row>
+                <DialogExample />
+              </Row>
+            </Section>
 
-          <Section title="Dialogs">
-            <Row>
-              <DialogExample />
-            </Row>
-          </Section>
+            <Section title="Empty states">
+              <Card>
+                <EmptyState
+                  title="No biomarkers match these filters"
+                  description="Try another category or clear the state filter."
+                  action={<Button variant="secondary">Clear filters</Button>}
+                />
+              </Card>
+            </Section>
 
-          <Section title="Messages">
-            <ToastExamples />
+            <Section title="Messages">
+              <ToastExamples />
+            </Section>
+          </div>
+
+          <Section title="Tables">
+            <Table
+              caption="Example biomarkers"
+              columns={biomarkerColumns}
+              rows={tableRows}
+              rowKey={(r) => r.biomarker.id}
+            />
+          </Section>
+        </Part>
+
+        <Part title="Optimal components" note="Our own designs, for things shadcn/ui doesn't have.">
+          <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+            <Section title="States">
+              <Labelled label="Biomarkers">
+                <Row>
+                  {statePriority.map((s: BiomarkerStatus) => (
+                    <StatusBadge key={s} status={s} />
+                  ))}
+                </Row>
+              </Labelled>
+              <Labelled label="Sources">
+                <Row>
+                  {sourceStates.map((s) => (
+                    <StatusBadge key={s} status={s} />
+                  ))}
+                </Row>
+              </Labelled>
+            </Section>
+
+            <Section title="Steps">
+              <Stepper label="Example of steps in progress" steps={steps("current")} />
+              <Stepper label="Example of a step with a problem" steps={steps("error")} />
+            </Section>
+
+            <Section title="Results and trends">
+              <Labelled label="Result, edited by hand">
+                {ldlLatest && (
+                  <div>
+                    <Value value={ldlLatest.value} {...ldlUnits} /> on {formatDate(ldlLatest.takenAt)}
+                    <EditedMark result={ldlLatest} unit={ldl.unit} unitSpoken={ldl.unitSpoken} editor={person.displayName} />
+                  </div>
+                )}
+              </Labelled>
+              <Labelled label="Trend">
+                <TrendText trend={ldlTrend} />
+              </Labelled>
+            </Section>
+
+            <Section title="Contribution bars">
+              <Card>
+                <dl className="flex flex-col gap-3 text-sm">
+                  {bars.map(({ name, years }) => (
+                    <div key={name}>
+                      <dt className="font-medium">{name}</dt>
+                      <dd>
+                        {years > 0 ? "Adds" : "Subtracts"} {formatYears(Math.abs(years))}
+                        <ContributionBar years={years} max={2.7} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Card>
+            </Section>
+
+            <Section title="Range bar">
+              <Card>
+                {ldlLatest && (
+                  <p className="mb-4 text-sm">
+                    LDL cholesterol was <Value value={ldlLatest.value} {...ldlUnits} /> on {formatDate(ldlLatest.takenAt)}. Reference range{" "}
+                    {formatRange(ldlReference, ldlDecimals)}
+                    {ldlOptimal && `, optimal range ${formatRange(ldlOptimal, ldlDecimals)}`}.
+                  </p>
+                )}
+                <RangeBar
+                  value={ldlLatest?.value}
+                  unit={ldl.unit}
+                  reference={ldlReference}
+                  optimal={ldlOptimal}
+                  outside={ldlLatest ? isOutside(ldlLatest.value) : false}
+                  decimals={ldlDecimals}
+                />
+              </Card>
+            </Section>
+
+            <Section title="Trend chart">
+              <Card>
+                <p className="mb-4 text-sm">
+                  LDL cholesterol:{" "}
+                  {[...ldlResults].reverse().map((m, i) => (
+                    <span key={m.id}>
+                      {i > 0 && ", then "}
+                      <Value value={m.value} {...ldlUnits} /> on {formatDate(m.takenAt)}
+                    </span>
+                  ))}
+                  .
+                </p>
+                <TrendChart
+                  points={[...ldlResults].reverse().map((m) => ({
+                    id: m.id,
+                    value: m.value,
+                    takenAt: m.takenAt,
+                    outside: isOutside(m.value),
+                    edited: m.originalValue !== undefined,
+                  }))}
+                  unit={ldl.unit}
+                  reference={ldlReference}
+                  optimal={ldlOptimal}
+                  decimals={ldlDecimals}
+                />
+              </Card>
+            </Section>
+          </div>
+
+          <Section title="Glass and artwork">
+            <div className="relative overflow-hidden rounded-xl p-6 sm:p-10">
+              <HelixArt variant="band" />
+              <div className="relative grid gap-6 lg:grid-cols-2">
+                <GlassPanel>
+                  <p className="rounded-xl bg-surface-raised p-4">Glass window. One on each page, with results on solid white inside it.</p>
+                </GlassPanel>
+                <GlassPanel variant="card">
+                  <p className="p-4">Glass card. Sits on artwork inside the window, and holds only a few words.</p>
+                </GlassPanel>
+              </div>
+            </div>
           </Section>
 
           <Section title="Product mark and category drawings">
@@ -288,112 +399,21 @@ export default function DesignSystemPage() {
               ))}
             </ul>
           </Section>
-        </div>
-
-        <Section title="Tables">
-          <Table
-            caption="Example biomarkers"
-            columns={biomarkerColumns}
-            rows={tableRows}
-            rowKey={(r) => r.biomarker.id}
-          />
-        </Section>
-
-        <Section title="Glass and artwork">
-          <div className="relative overflow-hidden rounded-xl p-6 sm:p-10">
-            <HelixArt variant="band" />
-            <div className="relative grid gap-6 lg:grid-cols-2">
-              <GlassPanel>
-                <p className="rounded-xl bg-surface-raised p-4">Glass window. One on each page, with results on solid white inside it.</p>
-              </GlassPanel>
-              <GlassPanel variant="card">
-                <p className="p-4">Glass card. Sits on artwork inside the window, and holds only a few words.</p>
-              </GlassPanel>
-            </div>
-          </div>
-        </Section>
-
-        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
-          <Section title="Results and trends">
-            <Labelled label="Result, edited by hand">
-              {ldlLatest && (
-                <div>
-                  <Value value={ldlLatest.value} {...ldlUnits} /> on {formatDate(ldlLatest.takenAt)}
-                  <EditedMark result={ldlLatest} unit={ldl.unit} unitSpoken={ldl.unitSpoken} editor={person.displayName} />
-                </div>
-              )}
-            </Labelled>
-            <Labelled label="Trend">
-              <TrendText trend={ldlTrend} />
-            </Labelled>
-          </Section>
-
-          <Section title="Contribution bars">
-            <Card>
-              <dl className="flex flex-col gap-3 text-sm">
-                {bars.map(({ name, years }) => (
-                  <div key={name}>
-                    <dt className="font-medium">{name}</dt>
-                    <dd>
-                      {years > 0 ? "Adds" : "Subtracts"} {formatYears(Math.abs(years))}
-                      <ContributionBar years={years} max={2.7} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Card>
-          </Section>
-
-          <Section title="Range bar">
-            <Card>
-              {ldlLatest && (
-                <p className="mb-4 text-sm">
-                  LDL cholesterol was <Value value={ldlLatest.value} {...ldlUnits} /> on {formatDate(ldlLatest.takenAt)}. Reference range{" "}
-                  {formatRange(ldlReference, ldlDecimals)}
-                  {ldlOptimal && `, optimal range ${formatRange(ldlOptimal, ldlDecimals)}`}.
-                </p>
-              )}
-              <RangeBar
-                value={ldlLatest?.value}
-                unit={ldl.unit}
-                reference={ldlReference}
-                optimal={ldlOptimal}
-                outside={ldlLatest ? isOutside(ldlLatest.value) : false}
-                decimals={ldlDecimals}
-              />
-            </Card>
-          </Section>
-
-          <Section title="Trend chart">
-            <Card>
-              <p className="mb-4 text-sm">
-                LDL cholesterol:{" "}
-                {[...ldlResults].reverse().map((m, i) => (
-                  <span key={m.id}>
-                    {i > 0 && ", then "}
-                    <Value value={m.value} {...ldlUnits} /> on {formatDate(m.takenAt)}
-                  </span>
-                ))}
-                .
-              </p>
-              <TrendChart
-                points={[...ldlResults].reverse().map((m) => ({
-                  id: m.id,
-                  value: m.value,
-                  takenAt: m.takenAt,
-                  outside: isOutside(m.value),
-                  edited: m.originalValue !== undefined,
-                }))}
-                unit={ldl.unit}
-                reference={ldlReference}
-                optimal={ldlOptimal}
-                decimals={ldlDecimals}
-              />
-            </Card>
-          </Section>
-        </div>
+        </Part>
       </main>
     </>
+  );
+}
+
+function Part({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-12 border-t border-line-default pt-8">
+      <div>
+        <h2 className="text-3xl">{title}</h2>
+        <p>{note}</p>
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -401,7 +421,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
   return (
     <section className="flex min-w-0 flex-col gap-4">
       <div>
-        <h2 className="text-xl font-medium">{title}</h2>
+        <h3 className="text-xl font-medium">{title}</h3>
         {note && <p className="max-w-3xl text-sm text-fg-primary">{note}</p>}
       </div>
       {children}
@@ -414,7 +434,7 @@ const Row = ({ children }: { children: ReactNode }) => <div className="flex flex
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-medium text-fg-primary">{label}</h3>
+      <h4 className="text-sm font-medium">{label}</h4>
       {children}
     </div>
   );
@@ -427,7 +447,7 @@ function Swatch({ colour: { name, value, jobs } }: { colour: Colour }) {
       <svg aria-hidden="true" className="mb-2 h-20 w-full rounded-lg border border-line-default">
         <rect width="100%" height="100%" fill={value} />
       </svg>
-      <h3 className="text-base font-medium">{name}</h3>
+      <h4 className="text-base font-medium">{name}</h4>
       <p className="mb-1 font-mono text-xs text-fg-muted">{value}</p>
       <ul className="flex flex-col gap-1">
         {jobs.map((job) => (

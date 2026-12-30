@@ -1,10 +1,9 @@
-import { pct } from "@/lib/chart";
+import { pct } from "./chart";
 
 /**
  * Years added (right of the centre line) or subtracted (left of it), on a scale shared by every
  * row. Hidden from screen readers: always put the same number in words beside it
  * (accessibility.md A30, A33).
- * Proposed design-system component: see docs/tickets/BL-3/plan.md.
  */
 export function ContributionBar({ years, max }: { years: number; max: number }) {
   const length = max === 0 ? 0 : (Math.abs(years) / max) * 0.5;

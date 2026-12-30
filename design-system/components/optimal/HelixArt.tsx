@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "./cn";
+import { cn } from "../cn";
 
 /** A double helix along a straight axis, drawn as two flat ribbons with rungs between them. */
 interface Helix {

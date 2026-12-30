@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "./cn";
+import { cn } from "../cn";
 
 /** Biomarker categories from knowledge-base/object-model.md. */
 export type CategoryIconName =

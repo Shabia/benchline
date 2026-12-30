@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "@ds/components";
+import { ChevronDownIcon } from "../icons";
 import { formatDate, formatDateTime } from "@/lib/format";
 import type { Measurement } from "@/lib/types";
 import { Value } from "./Value";
@@ -6,7 +6,6 @@ import { Value } from "./Value";
 /**
  * Marks a value that was changed by hand, with the original one click away
  * (privacy-and-data.md, UI rule 2). Renders nothing for an unedited result.
- * Proposed design-system component: see docs/tickets/BL-2/plan.md.
  */
 export function EditedMark({ result, unit, unitSpoken, editor }: {
   result: Measurement;

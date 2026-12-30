@@ -1,4 +1,4 @@
-import type { Range } from "./types";
+import type { Range } from "@/lib/types";
 
 /** A linear scale that fits every value and range limit, returning 0 to 1. */
 export function fitScale(values: number[], ranges: (Range | undefined)[]) {

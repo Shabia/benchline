@@ -1,4 +1,4 @@
-import preview from "../../.storybook/preview";
+import preview from "../../../.storybook/preview";
 import { StatusBadge, type BiomarkerStatus, type SourceStatus, type Status } from "./StatusBadge";
 
 const biomarker: BiomarkerStatus[] = ["above_range", "below_range", "borderline", "no_recent_data", "in_range", "optimal"];

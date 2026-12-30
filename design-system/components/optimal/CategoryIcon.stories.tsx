@@ -1,4 +1,4 @@
-import preview from "../../.storybook/preview";
+import preview from "../../../.storybook/preview";
 import { CategoryIcon, type CategoryIconName } from "./CategoryIcon";
 
 const names: Record<CategoryIconName, string> = {

@@ -1,4 +1,4 @@
-import { anchorAt, bandOn, fitScale, pct } from "@/lib/chart";
+import { anchorAt, bandOn, fitScale, pct } from "./chart";
 import { formatDate, formatNumber } from "@/lib/format";
 import type { Range } from "@/lib/types";
 import { ChartMarker } from "./ChartMarker";
@@ -34,7 +34,6 @@ const bandClass = {
  * Results over time on their range bands. Everything is placed in percentages, so the chart
  * fits any width while its text keeps its size. Hidden from screen readers: always give it a
  * summary sentence and a table with the same results (accessibility.md A30, A31).
- * Proposed design-system component: see docs/tickets/BL-2/plan.md.
  */
 export function TrendChart({ points, unit, reference, optimal, decimals }: TrendChartProps) {
   const scale = fitScale(points.map((p) => p.value), [reference, optimal]);

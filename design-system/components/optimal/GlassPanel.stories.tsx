@@ -1,4 +1,4 @@
-import preview from "../../.storybook/preview";
+import preview from "../../../.storybook/preview";
 import { GlassPanel } from "./GlassPanel";
 import { HelixArt } from "./HelixArt";
 

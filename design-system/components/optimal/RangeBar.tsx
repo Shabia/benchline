@@ -1,4 +1,4 @@
-import { anchorAt, bandOn, fitScale, pct } from "@/lib/chart";
+import { anchorAt, bandOn, fitScale, pct } from "./chart";
 import { formatNumber } from "@/lib/format";
 import type { Range } from "@/lib/types";
 import { ChartMarker } from "./ChartMarker";
@@ -16,7 +16,6 @@ export interface RangeBarProps {
 /**
  * A value on its reference and optimal range, one labelled lane each on a shared scale.
  * Hidden from screen readers: always put the text equivalent beside it (accessibility.md A30).
- * Proposed design-system component: see docs/tickets/BL-2/plan.md.
  */
 export function RangeBar({ value, unit, reference, optimal, outside, decimals }: RangeBarProps) {
   const scale = fitScale(value === undefined ? [] : [value], [reference, optimal]);

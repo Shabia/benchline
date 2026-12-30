@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Card, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import {
+  Card,
+  EditedMark,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  RangeBar,
+  StatusBadge,
+  Table,
+  TrendChart,
+  TrendText,
+  Value,
+  type TableColumn,
+} from "@ds/components";
 import { AppHeader } from "@/components/AppHeader";
-import { EditedMark } from "@/components/EditedMark";
-import { RangeBar } from "@/components/RangeBar";
-import { TrendChart } from "@/components/TrendChart";
-import { TrendText } from "@/components/TrendText";
-import { Value } from "@/components/Value";
 import { badgeStatus, decimalsFor, resolveRange, resultsFor, stateLabels, toRows, valueState } from "@/lib/biomarkers";
 import { formatDate, formatRange, formatRelative } from "@/lib/format";
 import type { Measurement, Source } from "@/lib/types";

@@ -1,5 +1,5 @@
-import { cn } from "./cn";
-import { AlertIcon, CheckIcon } from "./icons";
+import { cn } from "../cn";
+import { AlertIcon, CheckIcon } from "../icons";
 
 export type StepState = "complete" | "current" | "upcoming" | "error";
 

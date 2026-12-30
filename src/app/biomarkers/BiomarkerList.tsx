@@ -1,9 +1,18 @@
 import Link from "next/link";
-import { Button, CategoryIcon, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import {
+  Button,
+  CategoryIcon,
+  EditedMark,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  StatusBadge,
+  Table,
+  TrendText,
+  Value,
+  type TableColumn,
+} from "@ds/components";
 import { CategoryDisclosure } from "./CategoryDisclosure";
-import { EditedMark } from "@/components/EditedMark";
-import { TrendText } from "@/components/TrendText";
-import { Value } from "@/components/Value";
 import {
   badgeStatus,
   categoryLabels,

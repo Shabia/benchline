@@ -1,6 +1,6 @@
 import preview from "../../.storybook/preview";
 import { EmptyState } from "./EmptyState";
-import { StatusBadge, type BiomarkerStatus } from "./StatusBadge";
+import { StatusBadge, type BiomarkerStatus } from "./optimal/StatusBadge";
 import { Table, type TableColumn } from "./Table";
 
 type Row = { id: string; name: string; value: string; category: string; date: string; status: BiomarkerStatus };

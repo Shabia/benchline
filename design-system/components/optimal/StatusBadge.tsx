@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { cn } from "./cn";
-import { AlertIcon, ArrowDownIcon, ArrowUpIcon, CheckCircleIcon, CheckIcon, ClockIcon, LinkBrokenIcon } from "./icons";
+import { cn } from "../cn";
+import { AlertIcon, ArrowDownIcon, ArrowUpIcon, CheckCircleIcon, CheckIcon, ClockIcon, LinkBrokenIcon } from "../icons";
 
 /** Biomarker states from knowledge-base/object-model.md. */
 export type BiomarkerStatus = "optimal" | "in_range" | "borderline" | "above_range" | "below_range" | "no_recent_data";
