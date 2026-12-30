@@ -9,8 +9,8 @@ BL-11 is too big to review in one go, so it is built in parts. This is part 1.
 | Part | What | Status |
 | --- | --- | --- |
 | 1 | A UI kit page in the app, showing the kit in the light theme (Ribbon) | This plan |
-| 2 | Two or three dark directions for Shabia to choose from | Next |
-| 3 | The chosen dark theme, the theme switch, and the page in both themes | After Shabia chooses |
+| 2 | Two or three dark directions for Shabia to choose from | Done: Shabia chose Midnight on 30 December 2026 |
+| 3 | The chosen dark theme, the theme switch, and the page in both themes | [Plan](plan-3-dark-theme.md) |
 | 4 | RangeBar, TrendChart and the other pieces in `src/components/` move into the kit | Can go before or after 2 and 3 |
 
 ## What Shabia asked for (29 December 2026)
