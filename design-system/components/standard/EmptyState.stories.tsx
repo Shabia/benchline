@@ -1,9 +1,9 @@
-import preview from "../../.storybook/preview";
-import { Button } from "./Button";
+import preview from "../../../.storybook/preview";
+import { Button } from "../ui/button";
 import { EmptyState } from "./EmptyState";
 
 const meta = preview.meta({
-  title: "Components/EmptyState",
+  title: "Standard/EmptyState",
   component: EmptyState,
   args: {
     title: "No biomarkers match these filters",

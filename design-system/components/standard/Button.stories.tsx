@@ -1,9 +1,9 @@
-import preview from "../../.storybook/preview";
-import { Button } from "./Button";
-import { ArrowUpIcon } from "./icons";
+import preview from "../../../.storybook/preview";
+import { Button } from "../ui/button";
+import { ArrowUpIcon } from "../icons";
 
 const meta = preview.meta({
-  title: "Components/Button",
+  title: "Standard/Button",
   component: Button,
   args: { children: "Add results" },
   argTypes: {

@@ -1,7 +1,8 @@
-import preview from "../../.storybook/preview";
+import preview from "../../../.storybook/preview";
 import { useState } from "react";
-import { Button } from "./Button";
+import { Button } from "../ui/button";
 import { Dialog, type DialogProps } from "./Dialog";
+import { TextBox } from "./TextBox";
 
 function DialogDemo(props: Omit<DialogProps, "open" | "onClose"> & { trigger: string }) {
   const [open, setOpen] = useState(false);
@@ -17,7 +18,7 @@ function DialogDemo(props: Omit<DialogProps, "open" | "onClose"> & { trigger: st
 }
 
 const meta = preview.meta({
-  title: "Components/Dialog",
+  title: "Standard/Dialog",
   component: Dialog,
   args: { open: false, onClose: () => {}, title: "Share your results?" },
 });
@@ -42,7 +43,7 @@ export const EditWithReason = meta.story({
   render: () => (
     <DialogDemo
       trigger="Open edit with reason"
-            title="Edit this result?"
+      title="Edit this result?"
       description="The original value is kept. This change is recorded with the time and your reason."
       footer={
         <>
@@ -51,14 +52,7 @@ export const EditWithReason = meta.story({
         </>
       }
     >
-      <label htmlFor="reason" className="mb-1 block text-sm font-medium text-fg-primary">
-        Reason for edit (required)
-      </label>
-      <textarea
-        id="reason"
-        rows={3}
-        className="w-full rounded-md border border-brand-default bg-surface-raised p-2 text-sm text-fg-primary"
-      />
+      <TextBox label="Reason for edit" rows={3} required />
     </DialogDemo>
   ),
 });

@@ -13,7 +13,7 @@ const names: Record<CategoryIconName, string> = {
   hormones: "Hormones",
 };
 
-const meta = preview.meta({ title: "Components/CategoryIcon", component: CategoryIcon, args: { category: "lipids" } });
+const meta = preview.meta({ title: "Optimal/CategoryIcon", component: CategoryIcon, args: { category: "lipids" } });
 
 export const Default = meta.story({});
 export const Small = meta.story({ args: { size: "sm" } });

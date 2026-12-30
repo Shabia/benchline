@@ -1,6 +1,6 @@
 # BL-11 plan, part 1: the UI kit page
 
-> **Changed by [BL-17](../BL-17/plan.md):** the page is now called "Design system" and lives at `/design-system`.
+> **Changed by [BL-17](../BL-17/plan.md):** the page is now called "Design system" and lives at `/design-system`. **Order changed on 30 December 2026:** shadcn/ui components ([plan](plan-2-components.md)) and part 4 now come before the dark theme.
 
 **Ticket:** BL-11 (Linear PLA-12) · **Branch:** `claude/project-thread-tqob8z` (the build environment fixes the name) · **Author:** agent
 

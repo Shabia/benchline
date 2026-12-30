@@ -2,7 +2,7 @@ import preview from "../../../.storybook/preview";
 import { Stepper } from "./Stepper";
 
 const meta = preview.meta({
-  title: "Components/Stepper",
+  title: "Optimal/Stepper",
   component: Stepper,
   args: {
     label: "Add results progress",

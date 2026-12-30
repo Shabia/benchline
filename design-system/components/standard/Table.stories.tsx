@@ -1,6 +1,6 @@
-import preview from "../../.storybook/preview";
+import preview from "../../../.storybook/preview";
 import { EmptyState } from "./EmptyState";
-import { StatusBadge, type BiomarkerStatus } from "./optimal/StatusBadge";
+import { StatusBadge, type BiomarkerStatus } from "../optimal/StatusBadge";
 import { Table, type TableColumn } from "./Table";
 
 type Row = { id: string; name: string; value: string; category: string; date: string; status: BiomarkerStatus };
@@ -22,7 +22,7 @@ const columns: TableColumn<Row>[] = [
 ];
 
 const meta = preview.meta({
-  title: "Components/Table",
+  title: "Standard/Table",
   component: Table<Row>,
   args: { caption: "Biomarkers", columns, rows, rowKey: (r: Row) => r.id },
 });

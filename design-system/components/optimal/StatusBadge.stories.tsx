@@ -6,7 +6,7 @@ const source: SourceStatus[] = ["synced", "stale", "failed"];
 const all: Status[] = [...biomarker, ...source];
 
 const meta = preview.meta({
-  title: "Components/StatusBadge",
+  title: "Optimal/StatusBadge",
   component: StatusBadge,
   args: { status: "optimal" },
   argTypes: { status: { control: "select", options: all } },

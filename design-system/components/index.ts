@@ -1,10 +1,13 @@
-// Standard components: shadcn/ui, in Optimal's look.
-export { Button, type ButtonProps } from "./Button";
-export { Card, type CardProps } from "./Card";
-export { Dialog, type DialogProps } from "./Dialog";
-export { EmptyState, type EmptyStateProps } from "./EmptyState";
-export { Table, type TableColumn, type TableProps } from "./Table";
-export { Toast, ToastRegion, type ToastProps, type ToastTone } from "./Toast";
+// Standard components: shadcn/ui, in Optimal's look. The parts they are made from are in ui/.
+export { Badge, type BadgeTone } from "./ui/badge";
+export { Button, type ButtonProps } from "./ui/button";
+export { Card, type CardProps } from "./standard/Card";
+export { Dialog, type DialogProps } from "./standard/Dialog";
+export { Dropdown, type DropdownOption, type DropdownProps } from "./standard/Dropdown";
+export { EmptyState, type EmptyStateProps } from "./standard/EmptyState";
+export { Table, type TableColumn, type TableProps } from "./standard/Table";
+export { TextBox, type TextBoxProps } from "./standard/TextBox";
+export { showToast, Toaster, type ToastMessage, type ToastTone } from "./standard/Toast";
 
 // Optimal components: our own, for problems shadcn/ui doesn't solve.
 export { CategoryIcon, type CategoryIconName, type CategoryIconProps } from "./optimal/CategoryIcon";

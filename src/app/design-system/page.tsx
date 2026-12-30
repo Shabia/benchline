@@ -5,6 +5,8 @@ import {
   Button,
   Card,
   CategoryIcon,
+  Dropdown,
+  TextBox,
   ContributionBar,
   EditedMark,
   EmptyState,
@@ -256,8 +258,19 @@ export default function DesignSystemPage() {
               </Card>
             </Section>
 
+            <Section title="Fields">
+              <Dropdown
+                label="State"
+                options={[{ value: "", label: "All states" }, ...statePriority.map((s) => ({ value: s, label: stateLabels[s] }))]}
+              />
+              <TextBox label="Reason for edit" hint="Saved with the original value." required />
+              <TextBox label="Reason for sharing" error="Add a reason, so the change can be explained later." required />
+            </Section>
+
             <Section title="Messages">
-              <ToastExamples />
+              <Row>
+                <ToastExamples />
+              </Row>
             </Section>
           </div>
 

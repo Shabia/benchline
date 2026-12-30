@@ -1,9 +1,21 @@
-import preview from "../../.storybook/preview";
-import { Toast } from "./Toast";
+import preview from "../../../.storybook/preview";
+import { Button } from "../ui/button";
+import { showToast, Toaster, type ToastMessage } from "./Toast";
+
+function ToastDemo(message: ToastMessage) {
+  return (
+    <>
+      <Button variant="secondary" onClick={() => showToast(message)}>
+        Show message
+      </Button>
+      <Toaster />
+    </>
+  );
+}
 
 const meta = preview.meta({
-  title: "Components/Toast",
-  component: Toast,
+  title: "Standard/Toast",
+  component: ToastDemo,
   args: { title: "12 results added", description: "Your biological age estimate has been updated." },
 });
 
@@ -16,4 +28,3 @@ export const ErrorTone = meta.story({
     description: "An unexpected error stopped the import. Nothing was changed. Try again.",
   },
 });
-export const Dismissible = meta.story({ args: { tone: "success", onDismiss: () => {} } });

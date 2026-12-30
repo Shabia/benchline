@@ -1,9 +1,9 @@
-import preview from "../../.storybook/preview";
-import { Button } from "./Button";
+import preview from "../../../.storybook/preview";
+import { Button } from "../ui/button";
 import { Card } from "./Card";
 
 const meta = preview.meta({
-  title: "Components/Card",
+  title: "Standard/Card",
   component: Card,
   args: {
     title: "Biological age estimate",

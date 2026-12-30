@@ -11,7 +11,7 @@ This part goes before the dark theme, so that the dark options show the final co
 
 | Section | Folder | Components |
 | --- | --- | --- |
-| **Standard components**, from shadcn/ui in our look | `design-system/components/ui/` | Button, Card, Table, Dialog, Empty state, Toast. New: Dropdown, Text box |
+| **Standard components**, from shadcn/ui in our look | `design-system/components/ui/` for the parts, `standard/` for the finished components | Button, Card, Table, Dialog, Empty state, Toast. New: Dropdown, Text box |
 | **Optimal components**, for problems shadcn/ui doesn't solve | `design-system/components/optimal/` | Status badge, Stepper, Glass panel, DNA artwork, Category drawings, Range bar, Trend chart, Contribution bar, Value, Trend text, Edited mark |
 
 The range bar, charts and small value pieces move in from `src/components/`. This is part 4 of the first plan, done now.

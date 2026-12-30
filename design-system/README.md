@@ -9,7 +9,9 @@ The design system is the visual contract for Optimal. People and agents build sc
 | `tokens/tokens.json` | The single source of truth for colour, type, spacing, radius, shadow and status colours. |
 | `tokens/colours.mjs` | How jobs point to the palette, and the colour check. Tested in `src/lib/colours.test.ts`. |
 | `tokens/tokens.css` | Generated from `tokens.json` by `npm run tokens`. Tailwind reads it. Do not edit by hand. |
-| `components/` | Button, StatusBadge, Table, Card, Stepper, Dialog, EmptyState, Toast, GlassPanel, HelixArt, CategoryIcon. Each has a `.stories.tsx` file. |
+| `components/ui/` | The parts from shadcn/ui, changed to our colours, corners and type. |
+| `components/standard/` | Standard components, put together from those parts so that captions, labels and focus are always right. |
+| `components/optimal/` | Our own components, for problems shadcn/ui doesn't solve. |
 | `components/index.ts` | Public exports. Import from `@ds/components`. |
 
 Run `npm run storybook` to browse every component and state, including the Foundations/Tokens page. The accessibility panel is on for every story.
@@ -76,21 +78,44 @@ To change a token, edit `tokens.json`, run `npm run tokens`, and check the contr
 8. **Toasts are for passing feedback only.** Anything the user must act on goes in the page, not a toast.
 9. **Glass needs artwork behind it, and one window per page.** Put lists and long text on solid white inside the window.
 
-## Components at a glance
+## Two kinds of component
 
-| Component | Use for | Key states in Storybook |
+**Standard components** come from [shadcn/ui](https://ui.shadcn.com/docs/components), in our look. Screens import them from `@ds/components`.
+
+| Component | Use for | Key states |
 | --- | --- | --- |
 | Button | Every action | primary, secondary, ghost, danger, loading, disabled |
-| StatusBadge | Biomarker and source states | biomarker states, source states, greyscale check |
-| Table | Biomarkers, results, events | default, hidden caption, flush (inside a panel), empty |
 | Card | Grouping related content | default, with action, body only |
-| Stepper | Multi-step flows (Add results) | in progress, matching problem, all complete |
+| Table | Biomarkers, results, events | default, hidden caption, flush (inside a panel), empty |
 | Dialog | Confirmations and edits | confirmation, edit with reason |
+| Dropdown | Choosing one option from a short list | closed, open, disabled |
+| TextBox | Longer text, such as a reason | default, hint, error, required |
 | EmptyState | Nothing to show | default, with action, title only |
-| Toast | Passing feedback | info, success, error, dismissible |
-| GlassPanel | The page window, and a card on artwork | window, card |
-| HelixArt | Decorative DNA ribbons | band, backdrop |
-| CategoryIcon | A small drawing beside a category name | default, small, all categories |
+| Toast | Passing feedback. Put `Toaster` on the page once, then call `showToast` | information, success, error (stays until dismissed) |
+| Badge | A small label. For states, use StatusBadge | five tones |
+
+**Optimal components** are our own designs.
+
+| Component | Use for |
+| --- | --- |
+| StatusBadge | Biomarker and source states, built on Badge |
+| Stepper | Multi-step flows (Add results) |
+| GlassPanel | The page window, and a card on artwork |
+| HelixArt | Decorative DNA ribbons |
+| CategoryIcon | A small drawing beside a category name |
+| RangeBar, TrendChart, ContributionBar | Results on their ranges, over time, and their effect on an estimate. Always with the same values in words |
+| Value, TrendText, EditedMark | A value with its unit, a trend in words, and the mark on an edited result |
+
+### Adding a component from shadcn/ui
+
+Check shadcn/ui before designing your own. Add one only when a screen needs it.
+
+1. Run `npx shadcn@latest add <name>`. It uses `components.json` and puts the file in `components/ui/`. Don't let it replace a file that is already there.
+2. Change its colours to ours. shadcn/ui's own names, such as `bg-primary` and `text-muted-foreground`, don't exist here.
+3. Change `import { cn } from "cn"` to our `../cn`, and use our icons. Our `cn` only joins names, so don't pass two classes that set the same thing.
+4. Remove square-bracket values and `dark:` classes. The one exception is how toasts stack and swipe.
+5. Remove `outline-none`, so our focus ring shows.
+6. Add a section to the design system page.
 
 ## Proposed components (not built yet)
 
@@ -98,8 +123,5 @@ Agents propose these when a ticket needs them; the designer decides.
 
 | Component | Why |
 | --- | --- |
-| RangeBar | Show a value on its reference and optimal range, with a text equivalent (A30, A32). |
-| TrendChart | Value over time with range bands and a data table alternative (A30 to A33). |
 | Stat | Headline numbers such as biological age and state counts. |
-| Select | Standard filter dropdown matching Button height and focus. |
 | Link, and Button with `href` | Navigation styled consistently; primary actions that navigate. |

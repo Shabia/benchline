@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Button, Dialog, Toast } from "@ds/components";
+import { useState } from "react";
+import { Button, Dialog, showToast, Toaster, type ToastMessage } from "@ds/components";
 
 export function DialogExample() {
   const [open, setOpen] = useState(false);
@@ -31,30 +31,26 @@ export function DialogExample() {
   );
 }
 
+const messages: (ToastMessage & { action: string })[] = [
+  { action: "Show information", tone: "info", title: "Biomarkers refreshed" },
+  { action: "Show success", tone: "success", title: "12 results added", description: "Your biological age estimate has been updated." },
+  {
+    action: "Show error",
+    tone: "error",
+    title: "Results couldn't be saved",
+    description: "An unexpected error stopped the import. Nothing was changed. Try again.",
+  },
+];
+
 export function ToastExamples() {
-  const [dismissed, setDismissed] = useState(false);
-  const showAgain = useRef<HTMLDivElement>(null);
-  // The dismiss button goes away with its message, so focus moves to the button that brings it back.
-  const dismiss = () => {
-    setDismissed(true);
-    showAgain.current?.querySelector("button")?.focus();
-  };
   return (
     <>
-      <Toast tone="info" title="Biomarkers refreshed" />
-      {!dismissed && (
-        <Toast tone="success" title="12 results added" description="Your biological age estimate has been updated." onDismiss={dismiss} />
-      )}
-      <Toast
-        tone="error"
-        title="Results couldn't be saved"
-        description="An unexpected error stopped the import. Nothing was changed. Try again."
-      />
-      <div ref={showAgain}>
-        <Button variant="secondary" onClick={() => setDismissed(false)}>
-          Show dismissed message
+      {messages.map(({ action, ...message }) => (
+        <Button key={action} variant="secondary" onClick={() => showToast(message)}>
+          {action}
         </Button>
-      </div>
+      ))}
+      <Toaster />
     </>
   );
 }

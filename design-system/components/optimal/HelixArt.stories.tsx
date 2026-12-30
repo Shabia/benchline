@@ -2,7 +2,7 @@ import preview from "../../../.storybook/preview";
 import { HelixArt } from "./HelixArt";
 
 const meta = preview.meta({
-  title: "Components/HelixArt",
+  title: "Optimal/HelixArt",
   component: HelixArt,
   args: { variant: "band" },
   decorators: [

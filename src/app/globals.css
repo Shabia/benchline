@@ -14,10 +14,6 @@
     outline-offset: 2px;
   }
 
-  dialog::backdrop {
-    background: var(--color-surface-overlay);
-  }
-
   /* Solid panels for people who ask for less transparency. */
   @media (prefers-reduced-transparency: reduce) {
     :root {

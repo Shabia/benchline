@@ -3,7 +3,7 @@ import { GlassPanel } from "./GlassPanel";
 import { HelixArt } from "./HelixArt";
 
 const meta = preview.meta({
-  title: "Components/GlassPanel",
+  title: "Optimal/GlassPanel",
   component: GlassPanel,
   args: { children: <p className="p-4 text-base text-fg-primary">18 biomarkers</p> },
   decorators: [
