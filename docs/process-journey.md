@@ -4,6 +4,8 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 
 **How to read it:** the reasons come from what Shabia said at the time. Where Claude worked a reason out instead, it says so. "What worked" and "What didn't" list things that happened. Shabia's opinion has its own line, marked "To add" where they haven't given one.
 
+**Decided 29 December:** a design system page replaces Storybook, and the kit has two sections: shadcn/ui's components in our own skin, and Optimal's own components. Shabia questioned why Tailwind was needed, then chose this structure over Claude's suggestion. [Read the options, discussion and decision](proposals/design-system-foundation.md).
+
 ## At a glance
 
 | # | Date (2026) | What changed | Why | How it's going |
@@ -22,6 +24,20 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 | 11 | 29 December | Claude checks Linear every hour and starts tickets in Todo | So moving a ticket is enough to start it | Just set up, no ticket picked up yet |
 | 12 | 29 December | New reusable UI goes into the UI kit | So it can be used on mobile, tablet and desktop, and updated in one place | Just agreed, not used yet |
 | 13 | 29 December | Review locally, then deploy everything in one go | To stop wasting deployments | Just set up, nothing deployed this way yet |
+
+## Major issues we found
+
+Problems big enough to change how we work. The entry for the change itself is added once we make it.
+
+### The UI kit had no baseline: found 29 December
+
+**What happened:** Claude built a page showing the whole UI kit ([PR 12](https://github.com/Shabia/benchline/pull/12)). It was the first time Shabia saw every colour together, and they called it "an absolute mess". Ten dark green swatches came from six colours, most of them hard to tell apart. The main green alone was written out four times under different names.
+
+**Why it happened:** the kit had rules for using colours, but none for how many there should be or when a new one is justified. Shabia's view is that "there should be one color amongst them all that gets reused over and over". (The cause is Claude's reading.)
+
+**What it affects:** the dark theme is paused, because it would copy the same problem.
+
+**What happens next:** set baseline guidelines for the UI kit, then fix the colours. The problem is recorded as BL-17 (PLA-18 in Linear), and no solution has been chosen yet.
 
 ## 0. Where we started: 15 December
 

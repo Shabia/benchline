@@ -13,9 +13,9 @@ export interface ToastProps {
 }
 
 const tones: Record<ToastTone, { icon: ReactNode; className: string; label: string }> = {
-  info: { icon: <InfoIcon />, className: "border-status-info-border border-l-status-info-fg text-status-info-fg", label: "Information" },
-  success: { icon: <CheckCircleIcon />, className: "border-status-success-border border-l-status-success-fg text-status-success-fg", label: "Success" },
-  error: { icon: <AlertIcon />, className: "border-status-danger-border border-l-status-danger-fg text-status-danger-fg", label: "Error" },
+  info: { icon: <InfoIcon />, className: "border-line-default border-l-status-info-fg text-status-info-fg", label: "Information" },
+  success: { icon: <CheckCircleIcon />, className: "border-line-default border-l-status-success-fg text-status-success-fg", label: "Success" },
+  error: { icon: <AlertIcon />, className: "border-line-default border-l-status-danger-fg text-status-danger-fg", label: "Error" },
 };
 
 /**
@@ -40,14 +40,14 @@ export function Toast({ tone = "info", title, description, onDismiss, className 
           <span className="sr-only">{t.label}: </span>
           {title}
         </p>
-        {description && <p className="mt-0.5 text-sm text-fg-secondary">{description}</p>}
+        {description && <p className="mt-0.5 text-sm text-fg-primary">{description}</p>}
       </div>
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss notification"
-          className="rounded-md p-1 text-fg-muted hover:bg-surface-sunken hover:text-fg-primary"
+          className="rounded-md p-1 text-fg-muted hover:bg-surface-page hover:text-fg-primary"
         >
           <XIcon />
         </button>

@@ -23,10 +23,10 @@ import { person } from "@/mocks/person";
 import { measurements } from "@/mocks/results";
 import { sources } from "@/mocks/sources";
 
-const linkClass = "text-fg-link underline underline-offset-2 hover:text-brand-hover";
-const fieldClass = "h-10 rounded-full border border-line-input bg-surface-raised px-4 text-sm text-fg-primary";
+const linkClass = "text-fg-primary underline underline-offset-2 hover:text-brand-dark";
+const fieldClass = "h-10 rounded-full border border-brand-default bg-surface-raised px-4 text-sm text-fg-primary";
 const categoryClass =
-  "flex min-h-9 items-center gap-2 rounded-full px-3 text-sm hover:bg-glass-tile aria-[current=true]:bg-surface-raised aria-[current=true]:font-semibold";
+  "flex min-h-9 items-center gap-2 rounded-full px-3 text-sm hover:bg-glass-fill aria-[current=true]:bg-surface-raised aria-[current=true]:font-semibold";
 const sourceNames = new Map(sources.map((s) => [s.id, s.name]));
 const usedCategories = (Object.keys(categoryLabels) as Category[]).filter((c) => biomarkers.some((b) => b.category === c));
 
@@ -102,7 +102,7 @@ export async function BiomarkerList({ searchParams }: { searchParams: PageProps<
                   <Link
                     href={href({ category, state: s })}
                     aria-current={state === s ? "true" : undefined}
-                    className="flex h-full flex-wrap items-center justify-between gap-x-2 rounded-lg border border-transparent bg-glass-tile px-2.5 py-1 sm:flex-col sm:flex-nowrap sm:items-start sm:justify-start sm:gap-2 sm:py-2.5 hover:bg-surface-raised aria-[current=true]:border-brand-default aria-[current=true]:bg-surface-raised"
+                    className="flex h-full flex-wrap items-center justify-between gap-x-2 rounded-lg border border-transparent bg-glass-fill px-2.5 py-1 sm:flex-col sm:flex-nowrap sm:items-start sm:justify-start sm:gap-2 sm:py-2.5 hover:bg-surface-raised aria-[current=true]:border-brand-default aria-[current=true]:bg-surface-raised"
                   >
                     <span className="text-2xl sm:text-3xl">{counts[s]}</span>
                     <StatusBadge status={badgeStatus(s)} label={stateLabels[s]} />

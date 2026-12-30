@@ -8,7 +8,7 @@ const meta = preview.meta({
   args: {
     title: "Biological age estimate",
     description: "Calculated 3 Dec 2026 from 9 blood markers",
-    children: <p className="text-sm text-fg-secondary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>,
+    children: <p className="text-sm text-fg-primary">48.6 (range 46 to 51). For interest, not a diagnosis.</p>,
   },
 });
 

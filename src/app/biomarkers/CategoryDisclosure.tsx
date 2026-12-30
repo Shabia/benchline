@@ -22,7 +22,7 @@ export function CategoryDisclosure({ current, children }: { current: string; chi
     <details ref={details} className="group lg:hidden">
       <summary
         ref={button}
-        className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full bg-glass-tile px-4 text-sm [&::-webkit-details-marker]:hidden"
+        className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full bg-glass-fill px-4 text-sm [&::-webkit-details-marker]:hidden"
       >
         <span className="font-semibold">Categories</span>
         <span className="flex-1">{current}</span>

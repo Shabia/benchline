@@ -19,7 +19,7 @@ export default function BiomarkerNotFound() {
             title="This link doesn't match a biomarker"
             description="The address may be mistyped or out of date. Choose a biomarker from the full list."
             action={
-              <Link href="/biomarkers" className="text-sm font-medium text-fg-link underline underline-offset-2 hover:text-brand-hover">
+              <Link href="/biomarkers" className="text-sm font-medium text-fg-primary underline underline-offset-2 hover:text-brand-dark">
                 View all biomarkers
               </Link>
             }

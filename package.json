@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
+    "check:colours": "node scripts/check-colours.mjs",
     "predev": "npm run tokens",
     "dev": "next dev",
-    "prebuild": "npm run tokens",
+    "prebuild": "npm run tokens && npm run check:colours",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -51,7 +51,7 @@ const drawings: Record<CategoryIconName, ReactNode> = {
   blood_count: (
     <>
       <circle r="12" className="fill-art-coral" />
-      <ellipse cx="0.8" cy="0.8" rx="6.4" ry="5.8" className="fill-brand-subtle" />
+      <ellipse cx="0.8" cy="0.8" rx="6.4" ry="5.8" className="fill-brand-light" />
     </>
   ),
   // Liver lobule, seen in section
@@ -111,7 +111,7 @@ export function CategoryIcon({ category, size = "md", className }: CategoryIconP
       strokeLinecap="round"
       strokeLinejoin="round"
       className={cn(
-        "shrink-0 bg-brand-subtle stroke-brand-default",
+        "shrink-0 bg-brand-light stroke-brand-default",
         size === "sm" ? "h-6 w-6 rounded-md" : "h-9 w-9 rounded-lg",
         className,
       )}

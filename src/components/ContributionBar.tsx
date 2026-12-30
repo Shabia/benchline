@@ -17,7 +17,7 @@ export function ContributionBar({ years, max }: { years: number; max: number }) 
         width={pct(length)}
         height="14"
         rx="2"
-        className={adds ? "fill-brand-default" : "fill-line-strong stroke-fg-muted"}
+        className={adds ? "fill-brand-default" : "fill-line-default stroke-fg-muted"}
       />
       <line x1="50%" x2="50%" y2="100%" className="stroke-fg-muted" />
     </svg>

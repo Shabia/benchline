@@ -37,8 +37,8 @@ export function Stepper({ steps, label, className }: StepperProps) {
               className={cn(
                 "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                 step.state === "complete" && "border-brand-default bg-brand-default text-fg-inverse",
-                step.state === "current" && "border-brand-default bg-brand-subtle text-brand-strong",
-                step.state === "upcoming" && "border-line-strong bg-surface-raised text-fg-muted",
+                step.state === "current" && "border-brand-default bg-brand-light text-fg-primary",
+                step.state === "upcoming" && "border-line-default bg-surface-raised text-fg-muted",
                 step.state === "error" && "border-status-danger-fg bg-status-danger-bg text-status-danger-fg",
               )}
             >
@@ -47,14 +47,14 @@ export function Stepper({ steps, label, className }: StepperProps) {
             <span
               className={cn(
                 "text-sm",
-                step.state === "current" ? "font-semibold text-fg-primary" : "text-fg-secondary",
-                step.state === "error" && "font-semibold text-status-danger-fg",
+                step.state === "error" ? "font-semibold text-status-danger-fg" : "text-fg-primary",
+                step.state === "current" && "font-semibold",
               )}
             >
               {step.label}
               <span className="sr-only">, {stateText[step.state]}</span>
             </span>
-            {i < steps.length - 1 && <span aria-hidden="true" className="mx-1 h-px w-6 bg-line-strong" />}
+            {i < steps.length - 1 && <span aria-hidden="true" className="mx-1 h-px w-6 bg-line-default" />}
           </li>
         ))}
       </ol>
