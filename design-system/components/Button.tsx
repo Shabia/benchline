@@ -15,10 +15,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-brand-default text-fg-inverse hover:bg-brand-hover",
-  secondary: "bg-surface-raised text-fg-primary border border-brand-default hover:bg-brand-subtle",
-  ghost: "bg-transparent text-fg-link hover:bg-brand-subtle",
-  danger: "bg-danger-default text-fg-inverse hover:bg-danger-hover",
+  primary: "bg-brand-default text-fg-inverse hover:bg-brand-dark",
+  secondary: "bg-surface-raised text-fg-primary border border-brand-default hover:bg-brand-light",
+  ghost: "bg-transparent text-fg-primary hover:bg-brand-light",
+  danger: "bg-danger-default text-fg-inverse hover:bg-danger-dark",
 };
 
 const sizes: Record<ButtonSize, string> = {

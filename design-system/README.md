@@ -7,15 +7,41 @@ The design system is the visual contract for Optimal. People and agents build sc
 | Path | What it is |
 | --- | --- |
 | `tokens/tokens.json` | The single source of truth for colour, type, spacing, radius, shadow and status colours. |
+| `tokens/colours.mjs` | How jobs point to the palette, and the colour check. Tested in `src/lib/colours.test.ts`. |
 | `tokens/tokens.css` | Generated from `tokens.json` by `npm run tokens`. Tailwind reads it. Do not edit by hand. |
 | `components/` | Button, StatusBadge, Table, Card, Stepper, Dialog, EmptyState, Toast, GlassPanel, HelixArt, CategoryIcon. Each has a `.stories.tsx` file. |
 | `components/index.ts` | Public exports. Import from `@ds/components`. |
 
 Run `npm run storybook` to browse every component and state, including the Foundations/Tokens page. The accessibility panel is on for every story.
 
+The design system is also one page in the app, at `/design-system`. Use that page to see or share all of it, and Storybook to work on one component in every state. Both show the real tokens and components, so neither needs updating when a colour or component changes. When you add a component, add a section for it in `src/app/design-system/page.tsx`; when a colour gets a new job, describe the job in `src/app/design-system/foundations.ts`.
+
 ## The look
 
 Frosted glass over flowing DNA ribbons. One sea green carries all text, a large light headline opens the page, outlines are thin and controls are pills. Results always sit on solid white, so the artwork never competes with a value.
+
+## Colour rules
+
+Optimal has 17 colours. They are in `palette` in `tokens.json`, and each hex is written there once.
+
+1. **Use a colour that is already here.** Main green comes first: it does all text, links, buttons and field edges.
+2. **Add a colour only when it has a new job** that none of these can do, and only when the designer approves it.
+3. **If two colours are hard to tell apart side by side, keep one.**
+4. **Show what matters with size and weight before colour.**
+5. **Write each colour down once.** Everything else is a job that points to it by name: `{green}`. For see-through use `{white}/78%`, and for a darker shade use `{coral}+15%`. Never pick a new hex for a shade.
+
+| Green | Jobs |
+| --- | --- |
+| Main, `green` | Text, links, buttons, field edges, "In optimal range" |
+| Dark, `green-dark` | A button or link being pointed at, behind dialogs, back of the green ribbon |
+| Light, `green-light` | Optimal range, behind artwork, behind "In optimal range" |
+| Divider, `green-divider` | Every line and card edge, ranges and bars in charts |
+
+`npm run check:colours` runs before every build. It fails, and names the file or colour, when:
+- two palette colours look alike (measured in OKLab; white on cream is the one allowed pair)
+- a palette colour has no job, or a job isn't used by any screen or component
+- a colour value is written anywhere except the palette
+- a class names a colour that doesn't exist, which Tailwind would silently ignore
 
 ## Tokens
 
@@ -23,20 +49,20 @@ Frosted glass over flowing DNA ribbons. One sea green carries all text, a large 
 
 | Token group | Tailwind usage |
 | --- | --- |
-| Surfaces | `bg-surface-page`, `bg-surface-raised`, `bg-surface-sunken` |
-| Text | `text-fg-primary`, `text-fg-secondary`, `text-fg-muted`, `text-fg-inverse`, `text-fg-link` |
-| Lines | `border-line-default`, `border-line-strong`, `border-line-input` |
-| Brand | `bg-brand-default`, `bg-brand-subtle`, `text-brand-strong` |
-| Glass | `bg-glass-panel`, `bg-glass-card`, `bg-glass-tile`, `border-glass-edge`. Used by GlassPanel; text on glass is `text-fg-primary`, never `text-fg-muted`. |
+| Surfaces | `bg-surface-page` (cream, also table headings), `bg-surface-raised` (white) |
+| Text | `text-fg-primary` (all text and links), `text-fg-muted` (units, dates, small notes), `text-fg-inverse` (on a filled button) |
+| Lines | `border-line-default`. Fields and secondary buttons use `border-brand-default`. |
+| Brand | `bg-brand-default`, `bg-brand-dark`, `bg-brand-light` |
+| Glass | `bg-glass-fill`, `border-glass-edge`. Used by GlassPanel; text on glass is `text-fg-primary`, never `text-fg-muted`. |
 | Artwork | `fill-art-*` (sea, mint, coral, sun, blush, each with a `-deep` shade). HelixArt and CategoryIcon only, never text, status or controls. |
-| Danger | `bg-danger-default`, `bg-danger-subtle` |
-| Status tones | `bg-status-<tone>-bg`, `text-status-<tone>-fg`, `border-status-<tone>-border` for success, info, warning, danger, neutral, inactive. Tones are named by meaning; StatusBadge maps domain states to them. |
+| Danger | `bg-danger-default`, `hover:bg-danger-dark` |
+| Status tones | `bg-status-<tone>-bg`, `text-status-<tone>-fg` for success, info, warning, danger, neutral. Tones are named by meaning; StatusBadge maps domain states to them. |
 | Type | `text-xs` to `text-3xl`, and `text-display` for the page headline; `font-sans` (Figtree), `font-serif` (Newsreader, one supporting line), `font-mono` (Geist Mono, buttons and small labels); weights `font-regular`, `font-medium`, `font-semibold` |
 | Spacing | 4px unit: `p-1` = 4px, `p-2` = 8px, `p-4` = 16px. Prefer even steps. |
 | Radius | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-full` |
 | Shadow | `shadow-raised` (cards), `shadow-overlay` (dialogs, toasts), `shadow-glass` (GlassPanel) |
 
-To change a token, edit `tokens.json`, run `npm run tokens`, and check Foundations/Tokens in Storybook. Status colour pairs must keep at least 4.5:1 contrast (fg on bg).
+To change a token, edit `tokens.json`, run `npm run tokens`, and check the contrast table at `/design-system`. Status colour pairs must keep at least 4.5:1 contrast (fg on bg).
 
 ## Usage rules
 

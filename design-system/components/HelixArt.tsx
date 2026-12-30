@@ -111,7 +111,7 @@ export function HelixArt({ variant, className }: HelixArtProps) {
       focusable="false"
       className={cn(
         "pointer-events-none absolute stroke-brand-default",
-        isBand ? "inset-0 h-full w-full bg-brand-subtle" : "left-1/2 h-190 w-320 max-w-none -translate-x-1/2 overflow-visible",
+        isBand ? "inset-0 h-full w-full bg-brand-light" : "left-1/2 h-190 w-320 max-w-none -translate-x-1/2 overflow-visible",
         className,
       )}
       strokeWidth="1.2"

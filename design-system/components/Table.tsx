@@ -35,14 +35,14 @@ export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, empt
         <caption className={cn("px-4 py-3 text-left text-sm font-semibold text-fg-primary", captionHidden && "sr-only")}>
           {caption}
         </caption>
-        <thead className={cn(!flush && "bg-surface-sunken")}>
+        <thead className={cn(!flush && "bg-surface-page")}>
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
                 scope="col"
                 className={cn(
-                  "px-4 py-2 font-mono text-xs font-medium text-fg-secondary",
+                  "px-4 py-2 font-mono text-xs font-medium text-fg-primary",
                   col.align === "end" && "text-right",
                   col.className,
                 )}
@@ -59,7 +59,7 @@ export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, empt
             </tr>
           ) : (
             rows.map((row) => (
-              <tr key={rowKey(row)} className="border-t border-line-default hover:bg-surface-sunken">
+              <tr key={rowKey(row)} className="border-t border-line-default hover:bg-surface-page">
                 {columns.map((col) => {
                   const Cell = col.isRowHeader ? "th" : "td";
                   return (

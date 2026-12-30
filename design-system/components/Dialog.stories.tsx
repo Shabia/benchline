@@ -57,7 +57,7 @@ export const EditWithReason = meta.story({
       <textarea
         id="reason"
         rows={3}
-        className="w-full rounded-md border border-line-input bg-surface-raised p-2 text-sm text-fg-primary"
+        className="w-full rounded-md border border-brand-default bg-surface-raised p-2 text-sm text-fg-primary"
       />
     </DialogDemo>
   ),

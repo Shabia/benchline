@@ -8,15 +8,14 @@ export type BiomarkerStatus = "optimal" | "in_range" | "borderline" | "above_ran
 export type SourceStatus = "synced" | "stale" | "failed";
 export type Status = BiomarkerStatus | SourceStatus;
 
-type Tone = "success" | "info" | "warning" | "danger" | "neutral" | "inactive";
+type Tone = "success" | "info" | "warning" | "danger" | "neutral";
 
 const tones: Record<Tone, string> = {
-  success: "bg-status-success-bg text-status-success-fg border-status-success-border",
-  info: "bg-status-info-bg text-status-info-fg border-status-info-border",
-  warning: "bg-status-warning-bg text-status-warning-fg border-status-warning-border",
-  danger: "bg-status-danger-bg text-status-danger-fg border-status-danger-border",
-  neutral: "bg-status-neutral-bg text-status-neutral-fg border-status-neutral-border",
-  inactive: "bg-status-inactive-bg text-status-inactive-fg border-status-inactive-border",
+  success: "bg-status-success-bg text-status-success-fg border-transparent",
+  info: "bg-status-info-bg text-status-info-fg border-transparent",
+  warning: "bg-status-warning-bg text-status-warning-fg border-transparent",
+  danger: "bg-status-danger-bg text-status-danger-fg border-transparent",
+  neutral: "bg-status-neutral-bg text-status-neutral-fg border-line-default",
 };
 
 const config: Record<Status, { label: string; icon: ReactNode; tone: Tone }> = {
@@ -27,7 +26,7 @@ const config: Record<Status, { label: string; icon: ReactNode; tone: Tone }> = {
   below_range: { label: "Below range", icon: <ArrowDownIcon />, tone: "danger" },
   no_recent_data: { label: "No recent data", icon: <ClockIcon />, tone: "neutral" },
   synced: { label: "Up to date", icon: <CheckCircleIcon />, tone: "success" },
-  stale: { label: "Stale", icon: <ClockIcon />, tone: "inactive" },
+  stale: { label: "Stale", icon: <ClockIcon />, tone: "neutral" },
   failed: { label: "Needs reconnecting", icon: <LinkBrokenIcon />, tone: "danger" },
 };
 

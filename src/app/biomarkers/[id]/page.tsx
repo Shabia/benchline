@@ -18,7 +18,7 @@ import { measurements } from "@/mocks/results";
 import { sources } from "@/mocks/sources";
 import { ResultMessage, SourceMessage, TrendSummary } from "./messages";
 
-const linkClass = "text-fg-link underline underline-offset-2 hover:text-brand-hover";
+const linkClass = "text-fg-primary underline underline-offset-2 hover:text-brand-dark";
 const biologicalAgeInputs = biomarkers.filter((b) => b.usedInBiologicalAge).length;
 
 /** Every page is built ahead of time, so an unknown ID is a real 404 and not a streamed 200. */
@@ -126,7 +126,7 @@ export default async function BiomarkerPage({ params }: PageProps<"/biomarkers/[
                   outside={latest ? isOutside(latest) : false}
                   decimals={decimals}
                 />
-                <p className="text-sm text-fg-secondary">
+                <p className="text-sm text-fg-primary">
                   {latest && (
                     <>
                       <Value value={latest.value} {...units} /> on {formatDate(latest.takenAt)}.{" "}
