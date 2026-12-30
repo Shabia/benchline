@@ -1,4 +1,4 @@
-// How tokens.json points to its palette, and the rules that keep the palette small.
+// How tokens.json points to its palettes, light and dark, and the rules that keep the palette small.
 // Used by scripts/build-tokens.mjs, scripts/check-colours.mjs and the design system page.
 
 /** {name}, {name}/70% (see-through) or {name}+15% (with 15% black). */
@@ -10,20 +10,39 @@ const entries = (group) => Object.entries(group).filter(([k]) => !k.startsWith("
 /** @param {string} value Every palette colour a value points to. */
 export const references = (value) => [...value.matchAll(REFERENCE)].map(([, name, change, percent]) => ({ name, change, percent: Number(percent) }));
 
-/** @param {string} value */
-export const toCss = (value) =>
-  value.replace(REFERENCE, (_, name, change, percent) => {
-    const colour = `var(--palette-${name})`;
-    if (change === "/") return `color-mix(in srgb, ${colour} ${percent}%, transparent)`;
-    if (change === "+") return `color-mix(in srgb, ${colour}, black ${percent}%)`;
-    return colour;
-  });
-
-/** Every job in tokens.json that uses colour, as [name, value], such as ["fg-primary", "{green}"]. @param {any} tokens @returns {[string, string][]} */
-export function jobs(tokens) {
-  const nested = (group, prefix) => entries(group).flatMap(([a, values]) => entries(values).map(([b, v]) => [`${prefix}${a}-${b}`, v]));
-  return [...nested(tokens.color, ""), ...nested(tokens.status, "status-"), ...entries(tokens.shadow).map(([k, v]) => [`shadow-${k}`, v])];
+/** @param {{ name: string, change?: string, percent: number }} reference */
+function shade({ name, change, percent }) {
+  const colour = `var(--palette-${name})`;
+  if (change === "/") return `color-mix(in srgb, ${colour} ${percent}%, transparent)`;
+  if (change === "+") return `color-mix(in srgb, ${colour}, black ${percent}%)`;
+  return colour;
 }
+
+/**
+ * A job as CSS. Where the dark theme points somewhere else, both colours are written and the browser picks one.
+ * @param {string} light @param {string} [dark]
+ */
+export function toCss(light, dark = light) {
+  const inDark = references(dark).map(shade);
+  let i = 0;
+  return light.replace(REFERENCE, (reference) => {
+    const [a, b] = [shade(references(reference)[0]), inDark[i++]];
+    return a === b ? a : `light-dark(${a}, ${b})`;
+  });
+}
+
+/**
+ * Every job in tokens.json that uses colour, as [name, value], such as ["fg-primary", "{green}"].
+ * @param {any} tokens @param {"light" | "dark"} [theme] @returns {[string, string][]}
+ */
+export function jobs(tokens, theme = "light") {
+  const nested = (group, prefix) => entries(group).flatMap(([a, values]) => entries(values).map(([b, v]) => [`${prefix}${a}-${b}`, v]));
+  const all = [...nested(tokens.color, ""), ...nested(tokens.status, "status-"), ...entries(tokens.shadow).map(([k, v]) => [`shadow-${k}`, v])];
+  return theme === "light" ? all : all.map(([name, value]) => [name, tokens.dark.jobs[name] ?? value]);
+}
+
+/** Every palette colour in one theme. The dark theme only lists the ones that differ. @param {any} tokens @param {"light" | "dark"} theme @returns {Record<string, string>} */
+export const paletteIn = (tokens, theme) => Object.fromEntries(entries(theme === "dark" ? { ...tokens.palette, ...tokens.dark.palette } : tokens.palette));
 
 /** @param {string} hex */
 const linear = (hex) =>
@@ -78,18 +97,39 @@ const HARD_CODED = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgb|hsl|hw
  * @param {{ path: string, text: string }[]} files Screens, components and CSS
  */
 export function colourProblems(tokens, files) {
-  const problems = lookalikes(tokens.palette).map(([a, b]) => `"${a}" and "${b}" look alike. Keep one and point both jobs to it.`);
-  const palette = new Map(entries(tokens.palette));
+  const problems = [];
   const all = jobs(tokens);
+  const shape = (value) => value.replace(REFERENCE, "{}");
 
-  for (const [name, hex] of palette) {
-    if (!/^#[0-9A-F]{6}$/.test(hex)) problems.push(`"${name}" is ${hex}. Write palette colours as six capital digits, such as #00625E.`);
-    if (!all.some(([, v]) => references(v).some((r) => r.name === name))) problems.push(`"${name}" has no job. Remove it from the palette.`);
+  for (const theme of /** @type {const} */ (["light", "dark"])) {
+    const colours = paletteIn(tokens, theme);
+    const palette = new Map(entries(colours));
+    const inTheme = jobs(tokens, theme);
+    const say = (problem) => problems.push(theme === "dark" ? `Dark theme: ${problem}` : problem);
+
+    for (const [a, b] of lookalikes(colours)) say(`"${a}" and "${b}" look alike. Keep one and point both jobs to it.`);
+    for (const [name, hex] of palette) {
+      if (!/^#[0-9A-F]{6}$/.test(hex)) say(`"${name}" is ${hex}. Write palette colours as six capital digits, such as #00625E.`);
+      if (!inTheme.some(([, v]) => references(v).some((r) => r.name === name))) say(`"${name}" has no job. Remove it from the palette.`);
+    }
+    for (const [job, value] of inTheme) {
+      const used = references(value);
+      if (used.length === 0 || HARD_CODED.test(value)) say(`"${job}" is ${value}. Point it to a palette colour.`);
+      for (const { name } of used) if (!palette.has(name)) say(`"${job}" points to "${name}", which isn't in the palette.`);
+    }
   }
-  for (const [job, value] of all) {
-    const used = references(value);
-    if (used.length === 0 || HARD_CODED.test(value)) problems.push(`"${job}" is ${value}. Point it to a palette colour.`);
-    for (const { name } of used) if (!palette.has(name)) problems.push(`"${job}" points to "${name}", which isn't in the palette.`);
+
+  for (const [name, hex] of entries(tokens.dark.palette)) {
+    if (!(name in tokens.palette)) problems.push(`Dark theme: "${name}" isn't a colour in the light theme.`);
+    else if (tokens.palette[name] === hex) problems.push(`Dark theme: "${name}" is the same as the light theme. Remove it from dark.palette.`);
+  }
+
+  // Both themes share one CSS value with the colours swapped, so everything else in it must match.
+  const light = new Map(all);
+  for (const [job, value] of entries(tokens.dark.jobs)) {
+    if (!light.has(job)) problems.push(`Dark theme: "${job}" isn't a job in the light theme.`);
+    else if (shape(light.get(job)) !== shape(value)) problems.push(`Dark theme: "${job}" can only change its colours. Keep its sizes the same as the light theme.`);
+    else if (light.get(job) === value) problems.push(`Dark theme: "${job}" is the same as the light theme. Remove it from dark.jobs.`);
   }
 
   // Tailwind ignores a class it doesn't know, so a wrong name would only show as a missing colour.

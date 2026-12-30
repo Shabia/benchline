@@ -110,7 +110,7 @@ export function HelixArt({ variant, className }: HelixArtProps) {
       aria-hidden="true"
       focusable="false"
       className={cn(
-        "pointer-events-none absolute stroke-brand-default",
+        "pointer-events-none absolute stroke-art-outline",
         isBand ? "inset-0 h-full w-full bg-brand-light" : "left-1/2 h-190 w-320 max-w-none -translate-x-1/2 overflow-visible",
         className,
       )}

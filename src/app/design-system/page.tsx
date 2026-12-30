@@ -16,6 +16,7 @@ import {
   RangeBar,
   StatusBadge,
   Stepper,
+  Switch,
   Table,
   TrendChart,
   TrendText,
@@ -116,18 +117,19 @@ const biomarkerColumns: TableColumn<BiomarkerRow>[] = [
 ];
 
 const contrastColumns: TableColumn<ContrastCheck>[] = [
-  { key: "use", header: "Used for", isRowHeader: true, cell: (c) => c.use },
   {
-    key: "lowest",
-    header: "Lowest",
+    key: "use",
+    header: "Used for",
+    isRowHeader: true,
     cell: (c) => (
       <>
-        {formatContrast(c.lowest)}
-        {c.lowest < c.needs && <strong className="block font-semibold text-status-danger-fg">Too low</strong>}
+        {c.use}
+        <span className="block font-regular text-fg-muted">Needs {formatContrast(c.needs)}</span>
       </>
     ),
   },
-  { key: "needs", header: "Needs", cell: (c) => formatContrast(c.needs) },
+  { key: "light", header: "Light", cell: (c) => <Contrast ratio={c.light} needs={c.needs} /> },
+  { key: "dark", header: "Dark", cell: (c) => <Contrast ratio={c.dark} needs={c.needs} /> },
 ];
 
 const steps = (second: "current" | "error") => [
@@ -145,7 +147,7 @@ export default function DesignSystemPage() {
         <h1 className="text-display font-regular">Optimal design system</h1>
 
         <Part title="Foundations" note="The colours, type and shapes that everything else is made from.">
-          <Section title="Colour rules" note={`Optimal uses ${colourCount} colours. The build stops if a new one looks like another, isn't used, or skips this list.`}>
+          <Section title="Colour rules" note={`Optimal uses ${colourCount} colours. The build stops if a new one looks like another, isn't used, or skips this list. Each has a light and a dark value, so one set of components works in both themes. Use the switch at the top to see the other one.`}>
             <ol className="flex max-w-3xl list-decimal flex-col gap-1 pl-5">
               {colourRules.map((rule) => (
                 <li key={rule}>{rule}</li>
@@ -165,7 +167,7 @@ export default function DesignSystemPage() {
 
           <Section
             title="Contrast"
-            note="The lowest contrast for each use, worked out from the colours above. Text on glass isn't listed, because it depends on the artwork behind it."
+            note="The lowest contrast for each use, in each theme, worked out from the colours above. Text on glass isn't listed, because it depends on the artwork behind it."
           >
             <Table
               className="max-w-3xl"
@@ -265,6 +267,11 @@ export default function DesignSystemPage() {
               />
               <TextBox label="Reason for edit" hint="Saved with the original value." required />
               <TextBox label="Reason for sharing" error="Add a reason, so the change can be explained later." required />
+            </Section>
+
+            <Section title="Switches">
+              <Switch label="Example setting" defaultChecked />
+              <Switch label="Another example" />
             </Section>
 
             <Section title="Messages">
@@ -392,7 +399,7 @@ export default function DesignSystemPage() {
               <HelixArt variant="band" />
               <div className="relative grid gap-6 lg:grid-cols-2">
                 <GlassPanel>
-                  <p className="rounded-xl bg-surface-raised p-4">Glass window. One on each page, with results on solid white inside it.</p>
+                  <p className="rounded-xl bg-surface-raised p-4">Glass window. One on each page, with results on a solid card inside it.</p>
                 </GlassPanel>
                 <GlassPanel variant="card">
                   <p className="p-4">Glass card. Sits on artwork inside the window, and holds only a few words.</p>
@@ -414,6 +421,15 @@ export default function DesignSystemPage() {
           </Section>
         </Part>
       </main>
+    </>
+  );
+}
+
+function Contrast({ ratio, needs }: { ratio: number; needs: number }) {
+  return (
+    <>
+      {formatContrast(ratio)}
+      {ratio < needs && <strong className="block font-semibold text-status-danger-fg">Too low</strong>}
     </>
   );
 }
@@ -453,15 +469,17 @@ function Labelled({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** The colour is an SVG fill, read from the token file, so there is no inline style or hard-coded value. */
-function Swatch({ colour: { name, value, jobs } }: { colour: Colour }) {
+/** The colour is an SVG fill that points to the palette, so there is no inline style and it changes with the theme. */
+function Swatch({ colour: { name, swatch, light, dark, jobs } }: { colour: Colour }) {
   return (
     <li className="min-w-0 text-sm">
       <svg aria-hidden="true" className="mb-2 h-20 w-full rounded-lg border border-line-default">
-        <rect width="100%" height="100%" fill={value} />
+        <rect width="100%" height="100%" fill={swatch} />
       </svg>
       <h4 className="text-base font-medium">{name}</h4>
-      <p className="mb-1 font-mono text-xs text-fg-muted">{value}</p>
+      <p className="mb-1 font-mono text-xs text-fg-muted">
+        {light === dark ? light : `${light} light, ${dark} dark`}
+      </p>
       <ul className="flex flex-col gap-1">
         {jobs.map((job) => (
           <li key={job}>{job}</li>

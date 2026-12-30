@@ -111,7 +111,7 @@ export function CategoryIcon({ category, size = "md", className }: CategoryIconP
       strokeLinecap="round"
       strokeLinejoin="round"
       className={cn(
-        "shrink-0 bg-brand-light stroke-brand-default",
+        "shrink-0 bg-brand-light stroke-art-outline",
         size === "sm" ? "h-6 w-6 rounded-md" : "h-9 w-9 rounded-lg",
         className,
       )}

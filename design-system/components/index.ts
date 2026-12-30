@@ -7,6 +7,7 @@ export { Dropdown, type DropdownOption, type DropdownProps } from "./standard/Dr
 export { EmptyState, type EmptyStateProps } from "./standard/EmptyState";
 export { Table, type TableColumn, type TableProps } from "./standard/Table";
 export { TextBox, type TextBoxProps } from "./standard/TextBox";
+export { Switch, type SwitchProps } from "./ui/switch";
 export { showToast, Toaster, type ToastMessage, type ToastTone } from "./standard/Toast";
 
 // Optimal components: our own, for problems shadcn/ui doesn't solve.

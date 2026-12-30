@@ -36,7 +36,7 @@ Result: 18 pass, 0 fail, 6 N/A
 
 ## Still open (for the designer)
 1. With the dropdown open, axe reports two things that come from Base UI, the library under shadcn/ui: the list sits outside the page's landmarks, and at 320px it has hidden focus markers. Keyboard use worked at both widths. It hasn't been tried with a screen reader.
-2. The State filter now needs JavaScript. The state counts above it are links and still work without it.
+2. The State filter now needs JavaScript. The list as a whole already did: without it, the page stays on "Loading biomarkers".
 3. The charts and value pieces have no Storybook stories yet. They are all on the design system page.
 
 ## Knowledge-base gaps noticed

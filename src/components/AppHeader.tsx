@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HelixMark } from "@ds/components";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import type { Person } from "@/lib/types";
 
 const pages = [
@@ -38,10 +39,13 @@ export function AppHeader({ person, current, isSubpage }: { person: Person; curr
             </ul>
           </nav>
         </div>
-        <p className="text-base font-medium text-fg-primary">
-          <span className="sr-only">Results for </span>
-          {person.displayName}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-6">
+          <ThemeSwitch />
+          <p className="text-base font-medium text-fg-primary">
+            <span className="sr-only">Results for </span>
+            {person.displayName}
+          </p>
+        </div>
       </div>
     </header>
   );
