@@ -22,6 +22,20 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 | 9 | 29 December | Feedback becomes problem tickets, not instant fixes | To choose between solutions instead of taking the first one | Tickets written, no solutions chosen yet |
 | 10 | 29 December | Each ticket is tagged by kind of problem | To tell UI, UX, product and engineering problems apart | Too early to say |
 
+## Major issues we found
+
+Problems big enough to change how we work. The entry for the change itself is added once we make it.
+
+### The UI kit had no baseline: found 29 December
+
+**What happened:** Claude built a page showing the whole UI kit ([PR 12](https://github.com/Shabia/benchline/pull/12)). It was the first time Shabia saw every colour together, and they called it "an absolute mess". Ten dark green swatches came from six colours, most of them hard to tell apart. The main green alone was written out four times under different names.
+
+**Why it happened:** the kit had rules for using colours, but none for how many there should be or when a new one is justified. Shabia's view is that "there should be one color amongst them all that gets reused over and over". (The cause is Claude's reading.)
+
+**What it affects:** the dark theme is paused, because it would copy the same problem.
+
+**What happens next:** set baseline guidelines for the UI kit, then fix the colours. The problem is recorded as BL-17 (PLA-18 in Linear), and no solution has been chosen yet.
+
 ## 0. Where we started: 15 December
 
 **The process:** a ticket goes in, and the agent reads the knowledge base and design system. It writes a plan, a user flow and a diagram before any code. Then it builds, checks its own work and opens a pull request. Shabia reviews it, and where the agent got something wrong, the rule gets fixed as well as the code.
