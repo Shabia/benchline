@@ -6,7 +6,7 @@ This is how Shabia (the reviewer) and Claude turn "this isn't working" into tick
 flowchart LR
   A[Shabia looks at the work<br/>and says what isn't working] --> B[Claude records it<br/>in Shabia's words]
   B --> C[Claude opens a ticket<br/>for each problem]
-  C --> D[Later, Claude offers<br/>solution options]
+  C --> D[Shabia moves a ticket to Todo<br/>and Claude offers options]
   D --> E[Shabia says which will<br/>work and which won't]
   E --> F[Claude builds<br/>the chosen option]
   F --> A
@@ -14,10 +14,10 @@ flowchart LR
 
 ## The steps
 
-1. **Shabia reviews.** They look at the live site or a pull request and say what they don't like, in any order and any words. They don't need to suggest a fix.
+1. **Shabia reviews.** They look at the app on their own computer, or the live site, and say what they don't like, in any order and any words. They don't need to suggest a fix.
 2. **Claude records.** Nothing is fixed at this point.
 3. **Claude opens tickets.** One problem per ticket, in the Linear backlog, with a tag for the kind of problem.
-4. **Claude offers options.** This happens later, when Shabia asks for it. Each option says what would change and what the downside is.
+4. **Claude offers options.** This happens later, when Shabia moves the ticket to Todo or asks for it in chat. Each option says what would change and what the downside is.
 5. **Shabia chooses.** They say which options will probably work and which won't. Claude writes the choice and the reasons on the ticket.
 6. **Claude builds.** From here the normal ticket workflow in [AGENTS.md](../AGENTS.md) applies, and Shabia reviews the result.
 
@@ -55,3 +55,11 @@ If two tags seem to fit, ask what has to change. If it's how one screen looks, u
 | BL-8 | PLA-9 | UI kit | Refine the UI kit once more of the app is built (replaced by [BL-11](tickets/BL-11/ticket.md)) |
 | BL-9 | PLA-10 | Engineering | The biological age estimate has no real data behind it |
 | BL-10 | PLA-11 | UX | The biological age page doesn't make clear where its numbers come from |
+
+## Second round: 29 December 2026
+
+This round reviewed the UI kit page.
+
+| Ticket | Linear | Tag | Problem |
+| --- | --- | --- | --- |
+| BL-17 | PLA-18 | UI kit | The UI kit has too many near-identical greens and no baseline guidelines |

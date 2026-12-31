@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { Card, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import {
+  Card,
+  ContributionBar,
+  EditedMark,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  StatusBadge,
+  Table,
+  Value,
+  type TableColumn,
+} from "@ds/components";
 import { AppHeader } from "@/components/AppHeader";
-import { ContributionBar } from "@/components/ContributionBar";
-import { EditedMark } from "@/components/EditedMark";
-import { Value } from "@/components/Value";
 import { estimateBiologicalAge, MAX_INPUT_AGE_DAYS, MIN_INPUTS } from "@/lib/biological-age";
 import { badgeStatus, stateLabels, toRows, type BiomarkerRow } from "@/lib/biomarkers";
 import { formatDate, formatList, formatNumber, formatRelative, formatYears, inSentence } from "@/lib/format";
@@ -18,7 +26,7 @@ import { Method } from "./Method";
 type Available = Extract<BiologicalAgeEstimate, { state: "available" }>;
 type PastEstimate = Available & EstimateEvent & { previous?: Available & EstimateEvent };
 
-const linkClass = "inline-flex min-h-6 items-center text-fg-link underline underline-offset-2 hover:text-brand-hover";
+const linkClass = "inline-flex min-h-6 items-center text-fg-primary underline underline-offset-2 hover:text-brand-dark";
 const total = biologicalAgeModel.inputs.length;
 const inputBiomarkers = biologicalAgeModel.inputs.map((i) => biomarkers.find((b) => b.id === i.biomarkerId)!);
 const shortNameOf = (id: string) => inputBiomarkers.find((b) => b.id === id)!.shortName;
@@ -130,7 +138,7 @@ function Drivers({ estimate }: { estimate: Available }) {
           {down && `${shortNameOf(down.biomarkerId)} pulled the estimate down most (${formatYears(-down.years)}). `}
           {up && `${shortNameOf(up.biomarkerId)} pulled it up most (${formatYears(up.years)}).`}
         </p>
-        <p className="text-sm text-fg-secondary">
+        <p className="text-sm text-fg-primary">
           Your biomarkers look most like those of a typical {Math.round(estimate.value)}-year-old in the reference population. That
           population averages {average}, so each marker adds to or subtracts from {average}.
         </p>

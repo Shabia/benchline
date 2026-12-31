@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Card, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import {
+  Card,
+  EditedMark,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  RangeBar,
+  StatusBadge,
+  Table,
+  TrendChart,
+  TrendText,
+  Value,
+  type TableColumn,
+} from "@ds/components";
 import { AppHeader } from "@/components/AppHeader";
-import { EditedMark } from "@/components/EditedMark";
-import { RangeBar } from "@/components/RangeBar";
-import { TrendChart } from "@/components/TrendChart";
-import { TrendText } from "@/components/TrendText";
-import { Value } from "@/components/Value";
 import { badgeStatus, decimalsFor, resolveRange, resultsFor, stateLabels, toRows, valueState } from "@/lib/biomarkers";
 import { formatDate, formatRange, formatRelative } from "@/lib/format";
 import type { Measurement, Source } from "@/lib/types";
@@ -18,7 +26,7 @@ import { measurements } from "@/mocks/results";
 import { sources } from "@/mocks/sources";
 import { ResultMessage, SourceMessage, TrendSummary } from "./messages";
 
-const linkClass = "text-fg-link underline underline-offset-2 hover:text-brand-hover";
+const linkClass = "text-fg-primary underline underline-offset-2 hover:text-brand-dark";
 const biologicalAgeInputs = biomarkers.filter((b) => b.usedInBiologicalAge).length;
 
 /** Every page is built ahead of time, so an unknown ID is a real 404 and not a streamed 200. */
@@ -126,7 +134,7 @@ export default async function BiomarkerPage({ params }: PageProps<"/biomarkers/[
                   outside={latest ? isOutside(latest) : false}
                   decimals={decimals}
                 />
-                <p className="text-sm text-fg-secondary">
+                <p className="text-sm text-fg-primary">
                   {latest && (
                     <>
                       <Value value={latest.value} {...units} /> on {formatDate(latest.takenAt)}.{" "}

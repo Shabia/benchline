@@ -1,9 +1,18 @@
 import Link from "next/link";
-import { Button, CategoryIcon, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import {
+  Button,
+  CategoryIcon,
+  Dropdown, EditedMark,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  StatusBadge,
+  Table,
+  TrendText,
+  Value,
+  type TableColumn,
+} from "@ds/components";
 import { CategoryDisclosure } from "./CategoryDisclosure";
-import { EditedMark } from "@/components/EditedMark";
-import { TrendText } from "@/components/TrendText";
-import { Value } from "@/components/Value";
 import {
   badgeStatus,
   categoryLabels,
@@ -23,10 +32,9 @@ import { person } from "@/mocks/person";
 import { measurements } from "@/mocks/results";
 import { sources } from "@/mocks/sources";
 
-const linkClass = "text-fg-link underline underline-offset-2 hover:text-brand-hover";
-const fieldClass = "h-10 rounded-full border border-line-input bg-surface-raised px-4 text-sm text-fg-primary";
+const linkClass = "text-fg-primary underline underline-offset-2 hover:text-brand-dark";
 const categoryClass =
-  "flex min-h-9 items-center gap-2 rounded-full px-3 text-sm hover:bg-glass-tile aria-[current=true]:bg-surface-raised aria-[current=true]:font-semibold";
+  "flex min-h-9 items-center gap-2 rounded-full px-3 text-sm hover:bg-glass-fill aria-[current=true]:bg-surface-raised aria-[current=true]:font-semibold";
 const sourceNames = new Map(sources.map((s) => [s.id, s.name]));
 const usedCategories = (Object.keys(categoryLabels) as Category[]).filter((c) => biomarkers.some((b) => b.category === c));
 
@@ -102,7 +110,7 @@ export async function BiomarkerList({ searchParams }: { searchParams: PageProps<
                   <Link
                     href={href({ category, state: s })}
                     aria-current={state === s ? "true" : undefined}
-                    className="flex h-full flex-wrap items-center justify-between gap-x-2 rounded-lg border border-transparent bg-glass-tile px-2.5 py-1 sm:flex-col sm:flex-nowrap sm:items-start sm:justify-start sm:gap-2 sm:py-2.5 hover:bg-surface-raised aria-[current=true]:border-brand-default aria-[current=true]:bg-surface-raised"
+                    className="flex h-full flex-wrap items-center justify-between gap-x-2 rounded-lg border border-transparent bg-glass-fill px-2.5 py-1 sm:flex-col sm:flex-nowrap sm:items-start sm:justify-start sm:gap-2 sm:py-2.5 hover:bg-surface-raised aria-[current=true]:border-brand-default aria-[current=true]:bg-surface-raised"
                   >
                     <span className="text-2xl sm:text-3xl">{counts[s]}</span>
                     <StatusBadge status={badgeStatus(s)} label={stateLabels[s]} />
@@ -120,18 +128,14 @@ export async function BiomarkerList({ searchParams }: { searchParams: PageProps<
           </h2>
           <form action="/biomarkers" method="get" className="flex flex-wrap items-center gap-3 p-4">
             {category && <input type="hidden" name="category" value={category} />}
-            <label htmlFor="state" className="text-sm font-semibold">
-              State
-            </label>
             {/* The key resets the choice when a link changes the state. */}
-            <select key={state ?? "all"} id="state" name="state" defaultValue={state ?? ""} className={fieldClass}>
-              <option value="">All states</option>
-              {statePriority.map((s) => (
-                <option key={s} value={s}>
-                  {stateLabels[s]}
-                </option>
-              ))}
-            </select>
+            <Dropdown
+              key={state ?? "all"}
+              label="State"
+              name="state"
+              defaultValue={state ?? ""}
+              options={[{ value: "", label: "All states" }, ...statePriority.map((s) => ({ value: s, label: stateLabels[s] }))]}
+            />
             <Button type="submit">Apply filters</Button>
             {filtered && (
               <Link href="/biomarkers" className={`${linkClass} text-sm`}>

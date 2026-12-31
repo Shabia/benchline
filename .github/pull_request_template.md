@@ -9,6 +9,7 @@
 
 ## Design system
 - Components used:
+- New UI kit components (added in this PR, checked on mobile, tablet and desktop):
 - Proposed design-system changes (not built):
 
 ## UX self-review
@@ -23,4 +24,4 @@
 - [ ] `npm run lint`
 - [ ] `npm run build`
 
-> The designer reviews. Agents merge only when Shabia asks.
+> The designer reviews. Agents merge only when Shabia asks. Ticket pull requests go into `working`, not `main`.
