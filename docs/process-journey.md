@@ -11,16 +11,19 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 | # | Date (2026) | What changed | Why | How it's going |
 | --- | --- | --- | --- | --- |
 | 0 | 15 December | Started with a written workflow | To see how far AI agents can go on real design work | Still the core of how we work |
-| 1 | 16 December | Tickets moved into Linear, started by a chat message | To learn each step by doing it by hand | Works, but isn't automatic |
+| 1 | 16 December | Tickets moved into Linear, started by a chat message | To learn each step by doing it by hand | Works. Pick-up was manual until change 11 |
 | 2 | 16 December | Review happens in the running app | Shabia wanted to see what was built | Used for every screen since |
 | 3 | 16 December | New product, same workflow | Shabia didn't want a lab instrument app | The workflow carried over, the first screen didn't |
 | 4 | 16 December | One set of rules for every AI agent | Shabia wanted to use Claude and Codex together | Not tested with Codex yet |
 | 5 | 24 December | Choose a look from options before building it | Shabia asked for options | Took two rounds |
 | 6 | 24 December | Claude merges when Shabia asks | Shabia asked for it | Worked, and it's now the written rule |
-| 7 | 29 December | Every merge publishes a live site | To look at the app on a phone | Live |
+| 7 | 29 December | Every merge publishes a live site | To look at the app on a phone | Live. Changed by 13 |
 | 8 | 29 December | Finish the basic app, then refine the UX | The pages worked, but the UX wasn't great | Basic app done, refinement not started |
 | 9 | 29 December | Feedback becomes problem tickets, not instant fixes | To choose between solutions instead of taking the first one | Tickets written, no solutions chosen yet |
 | 10 | 29 December | Each ticket is tagged by kind of problem | To tell UI, UX, product and engineering problems apart | Too early to say |
+| 11 | 29 December | Claude checks Linear every hour and starts tickets in Todo | So moving a ticket is enough to start it | Just set up, no ticket picked up yet |
+| 12 | 29 December | New reusable UI goes into the UI kit | So it can be used on mobile, tablet and desktop, and updated in one place | Just agreed, not used yet |
+| 13 | 29 December | Review locally, then deploy everything in one go | To stop wasting deployments | Just set up, nothing deployed this way yet |
 
 ## Major issues we found
 
@@ -34,7 +37,7 @@ Problems big enough to change how we work. The entry for the change itself is ad
 
 **What it affects:** the dark theme is paused, because it would copy the same problem.
 
-**What happens next:** set baseline guidelines for the UI kit, then fix the colours. The problem is recorded as BL-17 (PLA-18 in Linear), and no solution has been chosen yet.
+**What happened next:** BL-17 cut the kit from 51 colours to 17, each written once, with a check that stops lookalikes coming back ([PR 12](https://github.com/Shabia/benchline/pull/12)).
 
 ## 0. Where we started: 15 December
 
@@ -64,7 +67,7 @@ Problems big enough to change how we work. The entry for the change itself is ad
 
 **What didn't**
 - Moving a ticket doesn't start anything by itself. The chat message does.
-- We looked at assigning tickets to a "Claude" user in Linear, with an hourly check to pick them up. It hasn't been set up.
+- We looked at assigning tickets to a "Claude" user in Linear, with an hourly check to pick them up. It wasn't set up then. The hourly check came on 29 December, in change 11.
 
 **Shabia's view:** To add.
 
@@ -151,7 +154,7 @@ Problems big enough to change how we work. The entry for the change itself is ad
 **Why:** Shabia wanted to look at it on their phone.
 
 **What worked**
-- Pull requests now also get their own preview site.
+- Pull requests also got their own preview site, until change 13 turned those off.
 
 **What didn't**
 - Shabia asked on 25 December and it went live on 29 December. Publishing needed Shabia to sign in and confirm their identity, which Claude couldn't do for them.
@@ -200,6 +203,54 @@ Problems big enough to change how we work. The entry for the change itself is ad
 
 **What didn't**
 - Nothing yet. Product hasn't been used, so that definition is untested.
+
+**Shabia's view:** To add.
+
+## 11. Tickets in Todo start by themselves: 29 December
+
+**What changed:** Claude checks Linear every hour. If Shabia has moved a BL ticket to Todo, Claude starts it, one ticket at a time. A chat message still starts a ticket straight away. The rules are in [AGENTS.md](../AGENTS.md#how-tickets-are-picked-up).
+
+**Why:** until now, moving a ticket did nothing until Shabia also said so in chat. Shabia agreed to the hourly check: "when I move a ticket to do, you then action it".
+
+**How the order is decided:** Shabia asked, "do I need to put it in order, or will you look at all the tickets and figure out which order makes sense?" Claude's answer was that Shabia decides and Claude advises. Claude takes the top ticket in Todo, unless it depends on something that isn't built yet. It starts nothing new until the last ticket has been reviewed and merged (into the working branch, since change 13).
+
+**What worked**
+- Too early to say. No ticket has been picked up this way yet.
+
+**What didn't**
+- Too early to say. One known limit is that a ticket can wait up to an hour.
+
+**Shabia's view:** To add.
+
+## 12. New reusable UI goes into the UI kit: 29 December
+
+**What changed:** any new piece of UI that could be reused is now built as a component in the UI kit and used from there. It has to work on mobile, tablet and desktop. Before this, Claude could only propose new components and had to use the closest existing one. The rule is in [AGENTS.md](../AGENTS.md), section 2.
+
+**Why:** Shabia wants new UI to be "a thing that could be used across all platforms", and said "I can update the style library whenever I want".
+
+**How it fits with approval:** Claude names new components in the plan and lists them in the pull request, where Shabia approves or changes them. New colours, type and spacing, and changes to existing components, are still proposed first, because they affect other screens. (That split is Claude's suggestion.)
+
+**What worked**
+- Too early to say. No component has been added under this rule yet.
+
+**What didn't**
+- Too early to say. Under the old rule, the two charts were built in `src/components/`, outside the kit. Moving them in is now part of [BL-11](tickets/BL-11/ticket.md).
+
+**Shabia's view:** To add.
+
+## 13. Review locally, then deploy everything in one go: 29 December
+
+**What changed:** Shabia reviews each ticket on their own computer. Approved tickets collect on a shared branch called `working`, and go to the live site together when Shabia says to deploy. Vercel now builds only the main branch. The rules are in [AGENTS.md](../AGENTS.md#how-work-ships).
+
+**Why:** Vercel was building a preview site on every push and the live site on every merge. Shabia called that "kind of a waste of deployment space" and said "we should just do it in one go when we're ready to deploy".
+
+**How it works:** the shared branch was Claude's suggestion. Work is still pushed to GitHub, because that's how it reaches Shabia's computer and stays safe.
+
+**What worked**
+- The first two pushes after the change created no preview builds. Before it, every push did.
+
+**What didn't**
+- Too early to say. Some limits are known: there are no preview links to open on a phone, and a bigger batch makes it harder to tell which ticket caused a problem on the live site.
 
 **Shabia's view:** To add.
 
