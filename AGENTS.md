@@ -14,11 +14,13 @@ If the ticket conflicts with the knowledge base, the knowledge base wins. Raise 
 
 ## 2. Use the UI kit, and add to it in the open
 
-The UI kit is `design-system/`, shown in Storybook. It is a living library: Shabia can change it at any time, and a change there carries through to every screen that uses it.
+The UI kit is `design-system/`, shown at `/design-system` in the app and in Storybook. It is a living library: Shabia can change it at any time, and a change there carries through to every screen that uses it.
 
 - Build UI only from `@ds/components` and token-based Tailwind classes (`bg-surface-raised`, `text-fg-muted`, `text-status-danger-fg`...). Tailwind's default palette is switched off on purpose.
 - No arbitrary values (`text-[13px]`, `bg-[#fff]`, `p-[7px]`), no inline `style` for visual properties, no new CSS files.
 - Layout utilities (flex, grid, gap, width, padding from the spacing scale) are fine.
+- **Check shadcn/ui first.** If it has the component, add it in our look, following `design-system/README.md`. Design our own only for a problem shadcn/ui doesn't solve.
+- **Both themes, one component.** Use token classes, never `dark:` classes, and check every new component in light and dark.
 - **New reusable UI goes into the UI kit.** Use an existing component if one fits. If none does and the new piece could be used on another screen, build it as a component in `design-system/components/`, with its stories, export and a row in `design-system/README.md`. The screen imports it from `@ds/components`. Don't build it inside the screen.
 - **Every new component works on mobile, tablet and desktop.** Check it at 320px, 768px and 1280px wide, by touch, mouse and keyboard. Add Storybook stories for the sizes where its layout changes.
 - **Keep it general.** Name it for what it does, not the screen it came from, and pass content in as props.
