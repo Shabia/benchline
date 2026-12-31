@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppFooter } from "@/components/AppFooter";
+import { InlineScript } from "@/components/InlineScript";
+import { themeScript } from "@/lib/theme";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -10,7 +12,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${fontVariables} h-full antialiased`}>
+    <html lang="en-GB" className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <InlineScript html={themeScript} />
+      </head>
       <body className="flex min-h-full flex-col bg-surface-page text-fg-primary">
         <a
           href="#main"

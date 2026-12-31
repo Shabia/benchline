@@ -1,18 +1,18 @@
 /* GENERATED FILE. Do not edit. Source: tokens.json. Run `npm run tokens`. */
 :root {
-  --palette-green: #00625E;
-  --palette-green-dark: #003330;
-  --palette-green-light: #DDF1EC;
-  --palette-green-divider: #9CC4C0;
-  --palette-grey: #5E6260;
-  --palette-white: #FFFFFF;
-  --palette-cream: #FCF9F4;
-  --palette-red: #B42318;
-  --palette-red-light: #FBDCD8;
-  --palette-amber: #8A4B00;
-  --palette-amber-light: #FCE9C4;
-  --palette-blue: #1D4ED8;
-  --palette-blue-light: #DCE7FC;
+  --palette-green: light-dark(#00625E, #B4F0DF);
+  --palette-green-dark: light-dark(#003330, #E4FBF4);
+  --palette-green-light: light-dark(#DDF1EC, #173B4C);
+  --palette-green-divider: light-dark(#9CC4C0, #35657A);
+  --palette-grey: light-dark(#5E6260, #9DB0BA);
+  --palette-white: light-dark(#FFFFFF, #13293D);
+  --palette-cream: light-dark(#FCF9F4, #0A1826);
+  --palette-red: light-dark(#B42318, #FFA99E);
+  --palette-red-light: light-dark(#FBDCD8, #4B2226);
+  --palette-amber: light-dark(#8A4B00, #FFD59A);
+  --palette-amber-light: light-dark(#FCE9C4, #453212);
+  --palette-blue: light-dark(#1D4ED8, #A9C8FF);
+  --palette-blue-light: light-dark(#DCE7FC, #1F3A78);
   --palette-mint: #7ADBC4;
   --palette-coral: #FF8A5C;
   --palette-sun: #FFC94D;
@@ -29,18 +29,18 @@
   --color-brand-light: var(--palette-green-light);
   --color-fg-primary: var(--palette-green);
   --color-fg-muted: var(--palette-grey);
-  --color-fg-inverse: var(--palette-white);
+  --color-fg-inverse: light-dark(var(--palette-white), var(--palette-cream));
   --color-surface-page: var(--palette-cream);
   --color-surface-raised: var(--palette-white);
-  --color-surface-overlay: color-mix(in srgb, var(--palette-green-dark) 70%, transparent);
+  --color-surface-overlay: light-dark(color-mix(in srgb, var(--palette-green-dark) 70%, transparent), color-mix(in srgb, var(--palette-cream) 80%, transparent));
   --color-line-default: var(--palette-green-divider);
   --color-focus-ring: var(--palette-blue);
   --color-danger-default: var(--palette-red);
   --color-danger-dark: color-mix(in srgb, var(--palette-red), black 25%);
   --color-glass-fill: color-mix(in srgb, var(--palette-white) 78%, transparent);
   --color-glass-edge: color-mix(in srgb, var(--palette-green) 25%, transparent);
-  --color-art-sea: var(--palette-green);
-  --color-art-sea-deep: var(--palette-green-dark);
+  --color-art-sea: light-dark(var(--palette-green), var(--palette-green-divider));
+  --color-art-sea-deep: light-dark(var(--palette-green-dark), color-mix(in srgb, var(--palette-green-divider), black 30%));
   --color-art-mint: var(--palette-mint);
   --color-art-mint-deep: color-mix(in srgb, var(--palette-mint), black 15%);
   --color-art-coral: var(--palette-coral);
@@ -49,6 +49,7 @@
   --color-art-sun-deep: color-mix(in srgb, var(--palette-sun), black 15%);
   --color-art-blush: var(--palette-blush);
   --color-art-blush-deep: color-mix(in srgb, var(--palette-blush), black 15%);
+  --color-art-outline: light-dark(var(--palette-green), var(--palette-cream));
   --color-status-success-fg: var(--palette-green);
   --color-status-success-bg: var(--palette-green-light);
   --color-status-info-fg: var(--palette-blue);
@@ -59,6 +60,9 @@
   --color-status-danger-bg: var(--palette-red-light);
   --color-status-neutral-fg: var(--palette-grey);
   --color-status-neutral-bg: var(--palette-cream);
+  --shadow-raised: 0 1px 2px 0 light-dark(color-mix(in srgb, var(--palette-green) 10%, transparent), color-mix(in srgb, var(--palette-cream) 40%, transparent));
+  --shadow-overlay: 0 8px 24px -4px light-dark(color-mix(in srgb, var(--palette-green-dark) 20%, transparent), color-mix(in srgb, var(--palette-cream) 90%, transparent));
+  --shadow-glass: inset 0 1px 0 light-dark(color-mix(in srgb, var(--palette-white) 75%, transparent), color-mix(in srgb, var(--palette-green) 15%, transparent)), 0 24px 60px -24px light-dark(color-mix(in srgb, var(--palette-green) 35%, transparent), color-mix(in srgb, var(--palette-cream) 90%, transparent));
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -90,8 +94,5 @@
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;
   --radius-full: 9999px;
-  --shadow-raised: 0 1px 2px 0 color-mix(in srgb, var(--palette-green) 10%, transparent);
-  --shadow-overlay: 0 8px 24px -4px color-mix(in srgb, var(--palette-green-dark) 20%, transparent);
-  --shadow-glass: inset 0 1px 0 color-mix(in srgb, var(--palette-white) 75%, transparent), 0 24px 60px -24px color-mix(in srgb, var(--palette-green) 35%, transparent);
   --blur-glass: 22px;
 }

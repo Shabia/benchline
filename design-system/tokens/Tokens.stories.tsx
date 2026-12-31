@@ -1,11 +1,11 @@
 import preview from "../../.storybook/preview";
-import { jobs } from "./colours.mjs";
+import { jobs, paletteIn } from "./colours.mjs";
 import tokens from "./tokens.json";
 
 function Swatch({ name, value }: { name: string; value: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="h-8 w-8 shrink-0 rounded-md border border-line-default" style={{ background: value }} />
+      <span className="h-8 w-8 shrink-0 rounded-md border border-line-default" style={{ background: `var(--palette-${name})` }} />
       <span className="text-sm">
         <code className="font-mono text-fg-primary">{name}</code>
         <span className="ml-2 text-fg-muted">{value}</span>
@@ -15,14 +15,15 @@ function Swatch({ name, value }: { name: string; value: string }) {
 }
 
 function Tokens() {
-  const palette = Object.entries(tokens.palette).filter(([k]) => !k.startsWith("$"));
+  const dark = paletteIn(tokens, "dark");
+  const palette = Object.entries(paletteIn(tokens, "light"));
   return (
     <div className="flex flex-col gap-8 text-fg-primary">
       <section>
         <h2 className="mb-4 text-xl font-semibold">Colour</h2>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {palette.map(([k, v]) => (
-            <Swatch key={k} name={k} value={v} />
+            <Swatch key={k} name={k} value={dark[k] === v ? v : `${v} light, ${dark[k]} dark`} />
           ))}
         </div>
       </section>

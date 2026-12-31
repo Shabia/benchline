@@ -3,11 +3,12 @@ import { test } from "node:test";
 import { colourProblems, lookalikes, toCss } from "../../design-system/tokens/colours.mjs";
 
 /** A small, valid design system. Each test breaks one thing. */
-const tokens = (palette = {}, colour = {}) => ({
+const tokens = (palette = {}, colour = {}, dark = {}) => ({
   palette: { green: "#00625E", white: "#FFFFFF", ...palette },
   color: { fg: { primary: "{green}" }, surface: { raised: "{white}", ...colour } },
   status: {},
   shadow: {},
+  dark: { palette: { green: "#B4F0DF", white: "#13293D" }, jobs: {}, ...dark },
 });
 const file = (text: string) => [{ path: "Page.tsx", text: `<p className="text-fg-primary bg-surface-raised">\n${text}` }];
 
@@ -40,4 +41,21 @@ test("shades are worked out from the palette", () => {
   assert.equal(toCss("{green}"), "var(--palette-green)");
   assert.equal(toCss("0 1px {green}/10%"), "0 1px color-mix(in srgb, var(--palette-green) 10%, transparent)");
   assert.equal(toCss("{coral}+15%"), "color-mix(in srgb, var(--palette-coral), black 15%)");
+});
+
+test("a job that points elsewhere in the dark has both colours", () => {
+  assert.equal(toCss("{white}", "{cream}"), "light-dark(var(--palette-white), var(--palette-cream))");
+  assert.equal(
+    toCss("0 1px {green}/10%", "0 1px {cream}/40%"),
+    "0 1px light-dark(color-mix(in srgb, var(--palette-green) 10%, transparent), color-mix(in srgb, var(--palette-cream) 40%, transparent))",
+  );
+});
+
+test("the dark theme follows the same rules", () => {
+  const problems = (dark: object) => colourProblems(tokens({}, {}, dark), file("")).join();
+  assert.match(problems({ palette: { green: "#13293D", white: "#152B3F" } }), /Dark theme: "green" and "white" look alike/);
+  assert.match(problems({ palette: { navy: "#13293D" } }), /"navy" isn't a colour in the light theme/);
+  assert.match(problems({ palette: { green: "#00625E" } }), /"green" is the same as the light theme/);
+  assert.match(problems({ jobs: { "fg-primary": "{white}", "fg-other": "{white}" } }), /"fg-other" isn't a job/);
+  assert.match(problems({ jobs: { "fg-primary": "2px {white}" } }), /can only change its colours/);
 });

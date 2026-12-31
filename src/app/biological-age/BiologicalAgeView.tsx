@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { Card, EmptyState, GlassPanel, HelixArt, StatusBadge, Table, type TableColumn } from "@ds/components";
+import {
+  Card,
+  ContributionBar,
+  EditedMark,
+  EmptyState,
+  GlassPanel,
+  HelixArt,
+  StatusBadge,
+  Table,
+  Value,
+  type TableColumn,
+} from "@ds/components";
 import { AppHeader } from "@/components/AppHeader";
-import { ContributionBar } from "@/components/ContributionBar";
-import { EditedMark } from "@/components/EditedMark";
-import { Value } from "@/components/Value";
 import { estimateBiologicalAge, MAX_INPUT_AGE_DAYS, MIN_INPUTS } from "@/lib/biological-age";
 import { badgeStatus, stateLabels, toRows, type BiomarkerRow } from "@/lib/biomarkers";
 import { formatDate, formatList, formatNumber, formatRelative, formatYears, inSentence } from "@/lib/format";

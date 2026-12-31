@@ -2,6 +2,19 @@
 @import "../../design-system/tokens/tokens.css";
 
 @layer base {
+  /* Light or dark: the device decides until the person uses the switch (src/lib/theme.ts). */
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   html {
     background: var(--color-surface-page);
     color: var(--color-fg-primary);
@@ -12,10 +25,6 @@
   :focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
-  }
-
-  dialog::backdrop {
-    background: var(--color-surface-overlay);
   }
 
   /* Solid panels for people who ask for less transparency. */

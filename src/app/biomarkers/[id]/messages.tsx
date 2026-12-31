@@ -1,4 +1,4 @@
-import { Value } from "@/components/Value";
+import { Value } from "@ds/components";
 import type { TrendInfo } from "@/lib/biomarkers";
 import { deriveTrend } from "@/lib/biomarkers";
 import { formatDate, formatNumber, formatRange, formatRelative, inSentence } from "@/lib/format";
