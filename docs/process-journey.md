@@ -22,8 +22,9 @@ This is the history of how Shabia (designer, product manager and reviewer) and C
 | 9 | 29 December | Feedback becomes problem tickets, not instant fixes | To choose between solutions instead of taking the first one | Tickets written, no solutions chosen yet |
 | 10 | 29 December | Each ticket is tagged by kind of problem | To tell UI, UX, product and engineering problems apart | Too early to say |
 | 11 | 29 December | Claude checks Linear every hour and starts tickets in Todo | So moving a ticket is enough to start it | Just set up, no ticket picked up yet |
-| 12 | 29 December | New reusable UI goes into the UI kit | So it can be used on mobile, tablet and desktop, and updated in one place | Just agreed, not used yet |
+| 12 | 29 December | New reusable UI goes into the UI kit | So it can be used on mobile, tablet and desktop, and updated in one place | Used for the first time in change 14 |
 | 13 | 29 December | Review locally, then deploy everything in one go | To stop wasting deployments | Just set up, nothing deployed this way yet |
+| 14 | 30 December | The design system has colour rules, a fixed structure and two themes | The first version was "an absolute mess" | In use on every page |
 
 ## Major issues we found
 
@@ -35,7 +36,7 @@ Problems big enough to change how we work. The entry for the change itself is ad
 
 **Why it happened:** the kit had rules for using colours, but none for how many there should be or when a new one is justified. Shabia's view is that "there should be one color amongst them all that gets reused over and over". (The cause is Claude's reading.)
 
-**What it affects:** the dark theme is paused, because it would copy the same problem.
+**What it affected:** the dark theme was paused, because it would have copied the same problem.
 
 **What happened next:** BL-17 cut the kit from 51 colours to 17, each written once, with a check that stops lookalikes coming back ([PR 12](https://github.com/Shabia/benchline/pull/12)).
 
@@ -231,10 +232,10 @@ Problems big enough to change how we work. The entry for the change itself is ad
 **How it fits with approval:** Claude names new components in the plan and lists them in the pull request, where Shabia approves or changes them. New colours, type and spacing, and changes to existing components, are still proposed first, because they affect other screens. (That split is Claude's suggestion.)
 
 **What worked**
-- Too early to say. No component has been added under this rule yet.
+- The dropdown, text box and switch were the first components added under this rule, on 30 December.
 
 **What didn't**
-- Too early to say. Under the old rule, the two charts were built in `src/components/`, outside the kit. Moving them in is now part of [BL-11](tickets/BL-11/ticket.md).
+- Too early to say. Under the old rule, the two charts were built in `src/components/`, outside the kit. They moved in with [BL-11](tickets/BL-11/ticket.md).
 
 **Shabia's view:** To add.
 
@@ -251,6 +252,28 @@ Problems big enough to change how we work. The entry for the change itself is ad
 
 **What didn't**
 - Too early to say. Some limits are known: there are no preview links to open on a phone, and a bigger batch makes it harder to tell which ticket caused a problem on the live site.
+
+**Shabia's view:** To add.
+
+## 14. A design system with rules: 30 December
+
+**What changed:**
+- **Colour:** 17 colours, each written once. The build stops if a new one looks like another, isn't used or skips the list.
+- **Structure:** standard components come from shadcn/ui, in Optimal's look. Optimal's own components are only for problems shadcn/ui doesn't solve.
+- **Themes:** every colour has a light and a dark value under one name, so a screen is built once and works in both.
+
+The rules are in the [design system README](../design-system/README.md).
+
+**Why:** Shabia asked for a main green, a darker one and a lighter one, and no "code slop that's repeated 100 million times with 100 hexes for similar colors". On components, they said "we should just skin whatever's in" shadcn/ui, "and then we have like our own components".
+
+**What worked**
+- Fixing the colours before building the dark theme meant the dark theme only had to change values, not components.
+- The colour check caught two pairs of lookalikes in the dark theme before review.
+- Shabia chose the dark theme from three options shown on real screens.
+
+**What didn't**
+- Claude's first three palette options for BL-17 weren't what Shabia wanted. They described the greens they had in mind instead.
+- Storybook is still here. The design system page is meant to replace it, but doesn't show every state yet.
 
 **Shabia's view:** To add.
 

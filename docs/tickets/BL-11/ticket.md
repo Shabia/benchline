@@ -1,7 +1,7 @@
 # BL-11 Create the UI kit with light and dark themes
 
 **Project:** Optimal · **Linear:** PLA-12 · **Tag:** UI kit
-**Status:** Backlog
+**Status:** Done
 **Replaces:** BL-8 (PLA-9)
 
 ## Goal
